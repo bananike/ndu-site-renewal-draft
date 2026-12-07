@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>앤듀소프트 드론 시스템</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<script>
+	// 처음 그릴 때 깜빡이지 않도록 저장한 테마를 먼저 적용한다
+	try { const t = localStorage.getItem('ndu-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 배치: 글은 왼쪽 정렬, 첫 화면 오른쪽에 돌려 볼 수 있는 기체 3D. 회사 자주색은 버튼·연결선·순서 표시에만 쓴다 */
+:root {
+	--paper: #f2f4f1;
+	--panel: #ffffff;
+	--ink: #1d2120;
+	--muted: #59615e;
+	--rule: #d5dbd6;
+	--brand: #912c42;
+	--brand-fill: #912c42;
+	--brand-hover: #6f2032;
+	--on-brand: #ffffff;
+	--photo: #2b2d2f;
+	--check: #a06a10;
+	--note-bg: #fff6e3;
+	--note-ink: #6b4a10;
+	--sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--paper: #141617; --panel: #1b1e20; --ink: #e7ebe8; --muted: #a2aba6; --rule: #30363a;
+		--brand: #d9738a; --brand-fill: #a3374f; --brand-hover: #b84862; --on-brand: #ffffff;
+		--photo: #232527; --check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--paper: #141617; --panel: #1b1e20; --ink: #e7ebe8; --muted: #a2aba6; --rule: #30363a;
+	--brand: #d9738a; --brand-fill: #a3374f; --brand-hover: #b84862; --on-brand: #ffffff;
+	--photo: #232527; --check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 var(--sans); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.wrap { width: min(1200px, 100%); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+
+/* 검토 표시 */
+.check { text-decoration: underline dashed var(--check); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.draftbar { background: var(--note-bg); color: var(--note-ink); font-size: 14px; }
+.draftbar .wrap { padding-block: 8px; }
+
+/* 머리 */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.top .bar { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+.logo img { height: 30px; width: auto; }
+:root[data-theme="dark"] .logo img { filter: brightness(1.6) saturate(.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo img { filter: brightness(1.6) saturate(.9); } }
+.nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+.nav a:hover { color: var(--ink); }
+.tools { display: flex; gap: 10px; }
+.theme { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
+.theme svg { width: 16px; height: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font: 600 16px/1 var(--sans); text-decoration: none; border: 1.5px solid var(--brand-fill); }
+.btn.solid { background: var(--brand-fill); color: var(--on-brand); }
+.btn.solid:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+.btn.line { color: var(--brand); border-color: var(--brand); background: transparent; }
+.top .btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
+
+/* 전시 안내 띠 */
+.show { border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+.show .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.show strong { color: var(--ink); font-weight: 600; }
+
+/* 첫 화면 */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 56px 72px; }
+.hero h1 .nw { white-space: nowrap; }
+.hero h1 { margin: 0 0 22px; font-size: clamp(30px, 4.1vw, 54px); line-height: 1.18; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+.hero p { margin: 0 0 32px; max-width: 34em; color: var(--muted); font-size: 19px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.viewer { position: relative; margin: 0; }
+.stage { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--panel), var(--paper) 72%); border: 1px solid var(--rule); touch-action: none; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.stage .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--photo); }
+.stage.live .fallback { display: none; }
+.stage .hint { position: absolute; left: 16px; bottom: 14px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.stage:not(.live) .hint { display: none; }
+.viewer figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* 연결 구조 */
+.link { background: var(--panel); border-block: 1px solid var(--rule); }
+.link .wrap { padding-block: 88px; }
+.head { max-width: 40em; margin-bottom: 44px; }
+.head h2 { margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.3; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+.head p { margin: 0; color: var(--muted); }
+.chain { width: 100%; height: auto; overflow: visible; }
+.chain .mesh { fill: none; stroke: var(--muted); stroke-width: .7; }
+.chain .range { fill: color-mix(in srgb, var(--brand) 6%, transparent); stroke: var(--brand); stroke-width: 1; stroke-dasharray: 3 5; opacity: .55; }
+.chain .drop { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
+.chain .foot { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.chain .bld-fill, .chain .gcsbox-fill { fill: var(--panel); opacity: .92; }
+.chain .bld, .chain .gcsbox { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.chain .bld-hid, .chain .gcsbox-hid { fill: none; stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 4; }
+.chain .bld-grid { fill: none; stroke: var(--muted); stroke-width: .7; }
+.chain .mast { stroke: var(--ink); stroke-width: 2; }
+.chain .wave { fill: none; stroke: var(--brand); stroke-width: 1.5; }
+.chain .gap { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 6; }
+.chain .gap-far { opacity: .35; }
+.chain .block { stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
+.chain .wire-glow { fill: none; stroke: var(--brand); stroke-width: 9; opacity: .12; stroke-linejoin: round; }
+.chain .wire { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-dasharray: 8 7; stroke-linejoin: round; }
+.chain .packet { fill: var(--brand); }
+.chain .quad .arm { stroke: var(--ink); stroke-width: 2; }
+.chain .quad .rotor { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.chain .quad .hub { stroke: var(--ink); stroke-width: 1.4; }
+.chain .quad .body { fill: var(--panel); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.chain text { font: 650 17px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 6px; stroke-linejoin: round; }
+.chain .sub { font-weight: 400; font-size: 14px; fill: var(--muted); }
+.chain .warn { fill: var(--brand); font-weight: 600; }
+.chain .relay { fill: var(--brand); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+	.chain .wire { animation: flow 1.4s linear infinite; }
+	@keyframes flow { to { stroke-dashoffset: -30; } }
+}
+@media (prefers-reduced-motion: reduce) { .chain .packet { display: none; } }
+.chain-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.chain-mobile { display: none; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; border-top: 2px solid var(--ink); }
+.trio > div { padding: 22px 28px 4px 0; }
+.trio > div + div { padding-left: 28px; border-left: 1px solid var(--rule); }
+.trio h3 { margin: 0 0 4px; font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+.trio .kind { margin: 0 0 12px; color: var(--brand); font-weight: 600; font-size: 15px; }
+.trio p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* GCS */
+.gcs .wrap { padding-block: 96px; }
+.shot { margin: 0; }
+.shot .frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: var(--panel); box-shadow: 0 30px 60px -44px rgb(0 0 0 / .55); }
+.shot .for-dark { display: none; }
+:root[data-theme="dark"] .shot .for-dark { display: block; }
+:root[data-theme="dark"] .shot .for-light { display: none; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .shot .for-dark { display: block; }
+	:root:not([data-theme="light"]) .shot .for-light { display: none; }
+}
+.shot figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.features h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+.features p { margin: 0; font-size: 15px; color: var(--muted); }
+.flow { margin: 56px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: step; }
+.flow li { counter-increment: step; padding: 18px 24px 18px 0; border-top: 2px solid var(--brand); }
+.flow li + li { padding-left: 24px; }
+.flow li::before { content: counter(step); display: block; font-weight: 800; color: var(--brand); font-size: 15px; margin-bottom: 4px; }
+.flow strong { display: block; font-size: 18px; }
+.flow span { color: var(--muted); font-size: 15px; }
+
+/* 특수드론: 바탕은 밝게, 사진만 짙은 판 */
+.drone .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 88px; border-top: 1px solid var(--rule); }
+.drone figure { margin: 0; background: var(--photo); border-radius: 10px; overflow: hidden; }
+.drone figcaption { padding: 10px 16px; font-size: 13px; color: #b9c0bc; }
+.spec { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; border-top: 2px solid var(--ink); padding-top: 22px; }
+.spec dt { color: var(--muted); font-size: 15px; }
+.spec dd { margin: 0; font-weight: 500; }
+.status { display: inline-block; margin-top: 26px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 4px; font-size: 14px; }
+
+/* 적용 분야 */
+.uses { background: var(--panel); border-block: 1px solid var(--rule); }
+.uses .wrap { padding-block: 88px; }
+.uselist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.uselist article { padding: 22px 28px 0 0; }
+.uselist article + article { padding-left: 28px; border-left: 1px solid var(--rule); }
+.uselist h3 { margin: 0 0 8px; font-size: 21px; }
+.uselist p { margin: 0; color: var(--muted); font-size: 16px; }
+.note { margin-top: 26px; font-size: 14px; color: var(--muted); }
+
+/* 제공 범위 */
+.scope .wrap { padding-block: 88px; }
+.scopelist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.scopelist section { padding: 0 28px 0 0; }
+.scopelist section + section { padding-left: 28px; border-left: 1px solid var(--rule); }
+.scopelist h3 { margin: 0 0 10px; font-size: 18px; }
+.scopelist ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 16px; }
+.scopelist li + li { margin-top: 6px; }
+
+/* 운용 환경 */
+.env { background: var(--panel); border-block: 1px solid var(--rule); }
+.env .wrap { padding-block: 80px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; }
+.env ul { margin: 0; padding: 0; list-style: none; }
+.env li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.env li strong { display: block; }
+.env li span { color: var(--muted); font-size: 16px; }
+
+/* 회사·문의 */
+.company .wrap { padding-block: 88px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+.company h2 { margin: 0 0 14px; font-size: 28px; letter-spacing: -0.02em; }
+.company p { margin: 0 0 14px; color: var(--muted); }
+.contact { background: var(--brand-fill); color: var(--on-brand); border-radius: 10px; padding: 36px; }
+.contact h2 { color: var(--on-brand); }
+.contact p { color: rgb(255 255 255 / .85); }
+.contact .btn { background: #fff; color: #912c42; border-color: #fff; margin-top: 8px; }
+.contact dl { margin: 22px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; }
+.contact dt { color: rgb(255 255 255 / .72); }
+.contact dd { margin: 0; }
+.contact .check { text-decoration-color: rgb(255 255 255 / .75); }
+footer { border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+/* 좁은 화면: 메뉴는 아래 줄로 내려 옆으로 넘기고, 테마·문의 버튼은 남긴다 */
+@media (max-width: 960px) {
+	.top .bar { flex-wrap: wrap; gap: 12px; }
+	.tools { margin-left: auto; }
+	.nav { order: 3; width: 100%; margin: 0; gap: 20px; overflow-x: auto; padding: 0 0 10px; scrollbar-width: none; }
+	.hero .wrap, .drone .wrap, .env .wrap, .company .wrap { grid-template-columns: 1fr; gap: 32px; }
+	.hero .wrap { padding-block: 36px 56px; }
+	.features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.uselist, .scopelist { grid-template-columns: 1fr; }
+	.uselist article, .uselist article + article, .scopelist section, .scopelist section + section { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+	body { font-size: 16px; }
+	.theme span { display: none; }
+	.trio, .flow { grid-template-columns: 1fr; }
+	.trio > div, .trio > div + div { padding: 18px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+	.flow li, .flow li + li { padding-left: 0; }
+	.features { grid-template-columns: 1fr; gap: 18px; }
+	.chain-wrap { display: none; }
+	.chain-mobile { display: block; margin: 0; padding: 0 0 0 24px; list-style: none; border-left: 3px dashed var(--brand); }
+	.chain-mobile li { position: relative; padding: 0 0 20px; }
+	.chain-mobile li:last-child { padding-bottom: 0; }
+	.chain-mobile li::before { content: ""; position: absolute; left: -34px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ink); }
+	.chain-mobile li:first-child::before { border-radius: 3px; background: var(--ink); }
+	.chain-mobile strong { display: block; }
+	.chain-mobile span { color: var(--muted); font-size: 15px; }
+	.link .wrap, .gcs .wrap, .drone .wrap, .uses .wrap, .scope .wrap, .company .wrap { padding-block: 56px; }
+	.head { margin-bottom: 28px; }
+	.contact { padding: 26px; }
+}
+/* 문의 팝업 */
+html:has(.ask[open]) { overflow: hidden; }
+.ask { width: min(640px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.ask::backdrop { background: rgb(10 12 12 / .55); }
+.ask header { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; gap: 16px; padding: 24px 28px 16px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+.ask header h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+.ask header p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.ask .x { margin-left: auto; flex: none; width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.ask form, .ask .done { padding: 20px 28px 28px; }
+.ask .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.ask .full { grid-column: 1 / -1; }
+.ask label > span, .ask legend { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.ask .req::after { content: " *"; color: var(--brand); }
+.ask input[type=text], .ask input[type=tel], .ask input[type=email], .ask select, .ask textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+.ask textarea { min-height: 120px; resize: vertical; }
+.ask input:focus-visible, .ask select:focus-visible, .ask textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.ask [aria-invalid=true] { border-color: var(--brand); }
+.ask fieldset { margin: 0; padding: 0; border: 0; }
+.ask .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask .chips label { position: relative; }
+.ask .chips input { position: absolute; opacity: 0; inset: 0; }
+.ask .chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; cursor: pointer; }
+.ask .chips input:checked + span { border-color: var(--brand-fill); background: var(--brand-fill); color: var(--on-brand); }
+.ask .chips input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ask .agree { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 6px; font-size: 14px; }
+.ask .agree label { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.ask .agree input { width: 20px; height: 20px; accent-color: var(--brand-fill); }
+.ask details { margin-top: 8px; color: var(--muted); }
+.ask summary { cursor: pointer; }
+.ask details ul { margin: 6px 0 0; padding-left: 18px; }
+.ask .err { margin: 14px 0 0; color: var(--brand); font-size: 14px; font-weight: 600; }
+.ask .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+.ask .actions .btn { cursor: pointer; }
+.ask .draftnote { margin: 14px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--note-bg); color: var(--note-ink); font-size: 13px; }
+.ask .done h3 { margin: 0 0 8px; font-size: 20px; }
+.ask .done p { margin: 0 0 8px; color: var(--muted); }
+@media (max-width: 640px) {
+	.ask { width: 100%; max-width: none; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; border: 0; }
+	.ask header { padding: 18px 20px 14px; }
+	.ask form, .ask .done { padding: 18px 20px 28px; }
+	.ask .grid { grid-template-columns: 1fr; }
+	.ask .actions { position: sticky; bottom: 0; margin: 22px -20px -28px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--rule); }
+	.ask .actions .btn { flex: 1; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+	"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+	"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div class="draftbar"><div class="wrap">리뉴얼 초안. 점선 밑줄은 회사 확인 필요. 기체 사진은 AI 보정 참고 이미지(실물과 질감·윤곽 차이 있음), 관제 화면은 가상 기체 테스트 화면.</div></div>
+
+<header class="top"><div class="wrap bar">
+	<a class="logo" href="#"><img src="img/ndu_logo.svg" alt="앤듀소프트"></a>
+	<nav class="nav" aria-label="주 메뉴">
+		<a href="#system">드론 시스템</a>
+		<a href="#gcs">NDU GCS</a>
+		<a href="#uses">적용 분야</a>
+		<a href="#company">회사 소개</a>
+	</nav>
+	<div class="tools">
+		<button class="theme" id="themeBtn" type="button" aria-label="테마 바꾸기">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+			<span id="themeLabel">어두운 테마</span>
+		</button>
+		<a class="btn solid" href="#contact" data-ask>시연·협력 문의</a>
+	</div>
+</div></header>
+
+<div class="show"><div class="wrap">
+	<strong>드론쇼코리아 2027 <span class="check">출품 예정</span></strong>
+	<span>2027년 2월 24일~26일, 부산 벡스코 제1전시장. 부스에서 관제 화면 직접 조작 체험.</span>
+</div></div>
+
+<main>
+<section class="hero"><div class="wrap">
+	<div>
+		<h1><span class="nw">현장에 필요한 드론,</span><br><span class="nw">기체부터 관제·통신까지</span></h1>
+		<p>공공 안전·재난 대응·시설 경비 현장을 위한 드론 기체, 다중 드론 관제 소프트웨어, 기체 간 데이터링크를 함께 개발합니다.</p>
+		<div class="actions">
+			<a class="btn solid" href="#system">드론 시스템 살펴보기</a>
+			<a class="btn line" href="#contact" data-ask>시연·협력 문의</a>
+		</div>
+	</div>
+	<figure class="viewer">
+		<div class="stage" id="stage" role="img" aria-label="특수드론 3D 모형. 끌어서 회전">
+			<img class="fallback" src="img/drone_front.jpg" alt="" width="1600" height="1066">
+			<span class="hint" id="hint">끌어서 회전</span>
+		</div>
+		<figcaption>특수드론 <span class="check">(정식 명칭 확인)</span>. 실물 사진 기반 참고 모형(설계 도면 아님).</figcaption>
+	</figure>
+</div></section>
+
+<section class="link" id="system"><div class="wrap">
+	<div class="head">
+		<h2>기체·관제·통신, 한 회사에서</h2>
+		<p>셋이 맞물려 동작하도록 처음부터 함께 설계.</p>
+	</div>
+	<div class="chain-wrap">
+	<svg class="chain" viewBox="0 0 1100 360" role="img" aria-label="건물에 막혀 관제 장비와 직접 닿지 않는 기체 3에, 기체 1과 기체 2가 신호를 이어 전달하는 개념도">
+		<path class="mesh" style="opacity:0.55" d="M-80.0 349.4L-31.5 350.4M-80.0 349.4L-55.9 328.6M-80.0 349.4L-9.3 329.5M-31.5 350.4L16.9 350.9M-31.5 350.4L-9.3 329.5M16.9 350.9L-9.3 329.5M16.9 350.9L65.4 350.7M16.9 350.9L37.3 329.8M16.9 350.9L83.9 329.7M65.4 350.7L113.8 349.8M65.4 350.7L83.9 329.7M113.8 349.8L83.9 329.7M113.8 349.8L162.3 348.4M113.8 349.8L130.5 329.0M113.8 349.8L177.1 327.8M162.3 348.4L210.8 346.4M162.3 348.4L177.1 327.8M210.8 346.4L177.1 327.8M210.8 346.4L259.2 343.9M210.8 346.4L223.7 326.2M210.8 346.4L270.3 324.2M259.2 343.9L307.7 341.1M259.2 343.9L270.3 324.2M307.7 341.1L270.3 324.2M307.7 341.1L356.2 338.1M307.7 341.1L316.9 321.9M307.7 341.1L363.6 319.5M356.2 338.1L404.6 335.0M356.2 338.1L363.6 319.5M404.6 335.0L363.6 319.5M404.6 335.0L453.1 331.9M404.6 335.0L410.2 317.0M404.6 335.0L456.8 314.5M453.1 331.9L501.5 329.0M453.1 331.9L456.8 314.5M501.5 329.0L456.8 314.5M501.5 329.0L550.0 326.4M501.5 329.0L503.4 312.1M501.5 329.0L550.0 310.0M550.0 326.4L598.5 324.2M550.0 326.4L550.0 310.0M598.5 324.2L550.0 310.0M598.5 324.2L646.9 322.6M598.5 324.2L596.6 308.3M598.5 324.2L643.2 306.9M646.9 322.6L695.4 321.5M646.9 322.6L643.2 306.9M695.4 321.5L643.2 306.9M695.4 321.5L743.8 321.1M695.4 321.5L689.8 306.0M695.4 321.5L736.4 305.7M743.8 321.1L792.3 321.3M743.8 321.1L736.4 305.7M792.3 321.3L736.4 305.7M792.3 321.3L840.8 322.2M792.3 321.3L783.1 305.9M792.3 321.3L829.7 306.6M840.8 322.2L889.2 323.7M840.8 322.2L829.7 306.6M889.2 323.7L829.7 306.6M889.2 323.7L937.7 325.7M889.2 323.7L876.3 307.8M889.2 323.7L922.9 309.4M937.7 325.7L986.2 328.2M937.7 325.7L922.9 309.4M986.2 328.2L922.9 309.4M986.2 328.2L1034.6 331.0M986.2 328.2L969.5 311.4M986.2 328.2L1016.1 313.7M1034.6 331.0L1083.1 334.0M1034.6 331.0L1016.1 313.7M1083.1 334.0L1016.1 313.7M1083.1 334.0L1131.5 337.2M1083.1 334.0L1062.7 316.2M1083.1 334.0L1109.3 318.7M1131.5 337.2L1180.0 340.2M1131.5 337.2L1109.3 318.7M1180.0 340.2L1109.3 318.7M1180.0 340.2L1155.9 321.2M-55.9 328.6L-9.3 329.5M-55.9 328.6L-31.9 307.2M-9.3 329.5L-31.9 307.2M-9.3 329.5L37.3 329.8M-9.3 329.5L12.9 307.8M-9.3 329.5L57.6 308.0M37.3 329.8L83.9 329.7M37.3 329.8L57.6 308.0M83.9 329.7L57.6 308.0M83.9 329.7L130.5 329.0M83.9 329.7L102.4 307.8M83.9 329.7L147.2 307.3M130.5 329.0L177.1 327.8M130.5 329.0L147.2 307.3M177.1 327.8L147.2 307.3M177.1 327.8L223.7 326.2M177.1 327.8L191.9 306.5M177.1 327.8L236.7 305.4M223.7 326.2L270.3 324.2M223.7 326.2L236.7 305.4M270.3 324.2L236.7 305.4M270.3 324.2L316.9 321.9M270.3 324.2L281.4 304.0M270.3 324.2L326.2 302.5M316.9 321.9L363.6 319.5M316.9 321.9L326.2 302.5M363.6 319.5L326.2 302.5M363.6 319.5L410.2 317.0M363.6 319.5L371.0 300.8M363.6 319.5L415.7 299.0M410.2 317.0L456.8 314.5M410.2 317.0L415.7 299.0M456.8 314.5L415.7 299.0M456.8 314.5L503.4 312.1M456.8 314.5L460.5 297.3M456.8 314.5L505.2 295.6M503.4 312.1L550.0 310.0M503.4 312.1L505.2 295.6M550.0 310.0L505.2 295.6M550.0 310.0L596.6 308.3M550.0 310.0L550.0 294.1M550.0 310.0L594.8 292.8M596.6 308.3L643.2 306.9M596.6 308.3L594.8 292.8M643.2 306.9L594.8 292.8M643.2 306.9L689.8 306.0M643.2 306.9L639.5 291.9M643.2 306.9L684.3 291.2M689.8 306.0L736.4 305.7M689.8 306.0L684.3 291.2M736.4 305.7L684.3 291.2M736.4 305.7L783.1 305.9M736.4 305.7L729.0 290.9M736.4 305.7L773.8 291.1M783.1 305.9L829.7 306.6M783.1 305.9L773.8 291.1M829.7 306.6L773.8 291.1M829.7 306.6L876.3 307.8M829.7 306.6L818.6 291.5M829.7 306.6L863.3 292.4M876.3 307.8L922.9 309.4M876.3 307.8L863.3 292.4M922.9 309.4L863.3 292.4M922.9 309.4L969.5 311.4M922.9 309.4L908.1 293.5M922.9 309.4L952.8 295.0M969.5 311.4L1016.1 313.7M969.5 311.4L952.8 295.0M1016.1 313.7L952.8 295.0M1016.1 313.7L1062.7 316.2M1016.1 313.7L997.6 296.6M1016.1 313.7L1042.4 298.4M1062.7 316.2L1109.3 318.7M1062.7 316.2L1042.4 298.4M1109.3 318.7L1042.4 298.4M1109.3 318.7L1155.9 321.2M1109.3 318.7L1087.1 300.2M1109.3 318.7L1131.9 302.0M1155.9 321.2L1131.9 302.0M-31.9 307.2L12.9 307.8M-31.9 307.2L-7.8 285.3M-31.9 307.2L35.1 285.5M12.9 307.8L57.6 308.0M12.9 307.8L35.1 285.5M57.6 308.0L35.1 285.5M57.6 308.0L102.4 307.8M57.6 308.0L78.0 285.6M57.6 308.0L120.9 285.4M102.4 307.8L147.2 307.3M102.4 307.8L120.9 285.4M147.2 307.3L120.9 285.4M147.2 307.3L191.9 306.5M147.2 307.3L163.8 285.2M147.2 307.3L206.7 284.8M191.9 306.5L236.7 305.4M191.9 306.5L206.7 284.8M236.7 305.4L206.7 284.8M236.7 305.4L281.4 304.0M236.7 305.4L249.6 284.2M236.7 305.4L292.5 283.6M281.4 304.0L326.2 302.5M281.4 304.0L292.5 283.6M326.2 302.5L292.5 283.6M326.2 302.5L371.0 300.8M326.2 302.5L335.4 282.8M326.2 302.5L378.4 282.0M371.0 300.8L415.7 299.0M371.0 300.8L378.4 282.0M415.7 299.0L378.4 282.0M415.7 299.0L460.5 297.3M415.7 299.0L421.3 281.0M415.7 299.0L464.2 280.1M460.5 297.3L505.2 295.6M460.5 297.3L464.2 280.1M505.2 295.6L464.2 280.1M505.2 295.6L550.0 294.1M505.2 295.6L507.1 279.2M505.2 295.6L550.0 278.4M550.0 294.1L594.8 292.8M550.0 294.1L550.0 278.4M594.8 292.8L550.0 278.4M594.8 292.8L639.5 291.9M594.8 292.8L592.9 277.7M594.8 292.8L635.8 277.1M639.5 291.9L684.3 291.2M639.5 291.9L635.8 277.1M684.3 291.2L635.8 277.1M684.3 291.2L729.0 290.9M684.3 291.2L678.7 276.6M684.3 291.2L721.6 276.4M729.0 290.9L773.8 291.1M729.0 290.9L721.6 276.4M773.8 291.1L721.6 276.4M773.8 291.1L818.6 291.5M773.8 291.1L764.6 276.4M773.8 291.1L807.5 276.6M818.6 291.5L863.3 292.4M818.6 291.5L807.5 276.6M863.3 292.4L807.5 276.6M863.3 292.4L908.1 293.5M863.3 292.4L850.4 277.0M863.3 292.4L893.3 277.7M908.1 293.5L952.8 295.0M908.1 293.5L893.3 277.7M952.8 295.0L893.3 277.7M952.8 295.0L997.6 296.6M952.8 295.0L936.2 278.5M952.8 295.0L979.1 279.5M997.6 296.6L1042.4 298.4M997.6 296.6L979.1 279.5M1042.4 298.4L979.1 279.5M1042.4 298.4L1087.1 300.2M1042.4 298.4L1022.0 280.5M1042.4 298.4L1064.9 281.6M1087.1 300.2L1131.9 302.0M1087.1 300.2L1064.9 281.6M1131.9 302.0L1064.9 281.6M1131.9 302.0L1107.8 282.6M-7.8 285.3L35.1 285.5M-7.8 285.3L16.2 263.2M35.1 285.5L16.2 263.2M35.1 285.5L78.0 285.6M35.1 285.5L57.3 263.0M35.1 285.5L98.3 262.8M78.0 285.6L120.9 285.4M78.0 285.6L98.3 262.8M120.9 285.4L98.3 262.8M120.9 285.4L163.8 285.2M120.9 285.4L139.4 262.7M120.9 285.4L180.5 262.6M163.8 285.2L206.7 284.8M163.8 285.2L180.5 262.6M206.7 284.8L180.5 262.6M206.7 284.8L249.6 284.2M206.7 284.8L221.5 262.6M206.7 284.8L262.6 262.8M249.6 284.2L292.5 283.6M249.6 284.2L262.6 262.8M292.5 283.6L262.6 262.8M292.5 283.6L335.4 282.8M292.5 283.6L303.6 262.9M292.5 283.6L344.7 263.0M335.4 282.8L378.4 282.0M335.4 282.8L344.7 263.0M378.4 282.0L344.7 263.0M378.4 282.0L421.3 281.0M378.4 282.0L385.8 263.1M378.4 282.0L426.8 263.0M421.3 281.0L464.2 280.1M421.3 281.0L426.8 263.0M464.2 280.1L426.8 263.0M464.2 280.1L507.1 279.2M464.2 280.1L467.9 263.0M464.2 280.1L508.9 262.8M507.1 279.2L550.0 278.4M507.1 279.2L508.9 262.8M550.0 278.4L508.9 262.8M550.0 278.4L592.9 277.7M550.0 278.4L550.0 262.6M550.0 278.4L591.1 262.4M592.9 277.7L635.8 277.1M592.9 277.7L591.1 262.4M635.8 277.1L591.1 262.4M635.8 277.1L678.7 276.6M635.8 277.1L632.1 262.1M635.8 277.1L673.2 261.8M678.7 276.6L721.6 276.4M678.7 276.6L673.2 261.8M721.6 276.4L673.2 261.8M721.6 276.4L764.6 276.4M721.6 276.4L714.2 261.5M721.6 276.4L755.3 261.3M764.6 276.4L807.5 276.6M764.6 276.4L755.3 261.3M807.5 276.6L755.3 261.3M807.5 276.6L850.4 277.0M807.5 276.6L796.4 261.2M807.5 276.6L837.4 261.2M850.4 277.0L893.3 277.7M850.4 277.0L837.4 261.2M893.3 277.7L837.4 261.2M893.3 277.7L936.2 278.5M893.3 277.7L878.5 261.4M893.3 277.7L919.5 261.7M936.2 278.5L979.1 279.5M936.2 278.5L919.5 261.7M979.1 279.5L919.5 261.7M979.1 279.5L1022.0 280.5M979.1 279.5L960.6 262.0M979.1 279.5L1001.7 262.4M1022.0 280.5L1064.9 281.6M1022.0 280.5L1001.7 262.4M1064.9 281.6L1001.7 262.4M1064.9 281.6L1107.8 282.6M1064.9 281.6L1042.7 262.8M1064.9 281.6L1083.8 263.1M1107.8 282.6L1083.8 263.1"/>
+		<path class="mesh" style="opacity:0.38" d="M16.2 263.2L57.3 263.0M16.2 263.2L40.3 241.2M16.2 263.2L79.5 240.5M57.3 263.0L98.3 262.8M57.3 263.0L79.5 240.5M98.3 262.8L79.5 240.5M98.3 262.8L139.4 262.7M98.3 262.8L118.7 240.0M98.3 262.8L157.9 239.7M139.4 262.7L180.5 262.6M139.4 262.7L157.9 239.7M180.5 262.6L157.9 239.7M180.5 262.6L221.5 262.6M180.5 262.6L197.1 239.8M180.5 262.6L236.3 240.3M221.5 262.6L262.6 262.8M221.5 262.6L236.3 240.3M262.6 262.8L236.3 240.3M262.6 262.8L303.6 262.9M262.6 262.8L275.5 241.1M262.6 262.8L314.7 242.1M303.6 262.9L344.7 263.0M303.6 262.9L314.7 242.1M344.7 263.0L314.7 242.1M344.7 263.0L385.8 263.1M344.7 263.0L354.0 243.1M344.7 263.0L393.2 244.1M385.8 263.1L426.8 263.0M385.8 263.1L393.2 244.1M426.8 263.0L393.2 244.1M426.8 263.0L467.9 263.0M426.8 263.0L432.4 244.9M426.8 263.0L471.6 245.6M467.9 263.0L508.9 262.8M467.9 263.0L471.6 245.6M508.9 262.8L471.6 245.6M508.9 262.8L550.0 262.6M508.9 262.8L510.8 246.2M508.9 262.8L550.0 246.5M550.0 262.6L591.1 262.4M550.0 262.6L550.0 246.5M591.1 262.4L550.0 246.5M591.1 262.4L632.1 262.1M591.1 262.4L589.2 246.6M591.1 262.4L628.4 246.5M632.1 262.1L673.2 261.8M632.1 262.1L628.4 246.5M673.2 261.8L628.4 246.5M673.2 261.8L714.2 261.5M673.2 261.8L667.6 246.2M673.2 261.8L706.8 245.7M714.2 261.5L755.3 261.3M714.2 261.5L706.8 245.7M755.3 261.3L706.8 245.7M755.3 261.3L796.4 261.2M755.3 261.3L746.0 245.2M755.3 261.3L785.3 244.7M796.4 261.2L837.4 261.2M796.4 261.2L785.3 244.7M837.4 261.2L785.3 244.7M837.4 261.2L878.5 261.4M837.4 261.2L824.5 244.3M837.4 261.2L863.7 244.1M878.5 261.4L919.5 261.7M878.5 261.4L863.7 244.1M919.5 261.7L863.7 244.1M919.5 261.7L960.6 262.0M919.5 261.7L902.9 243.9M919.5 261.7L942.1 243.9M960.6 262.0L1001.7 262.4M960.6 262.0L942.1 243.9M1001.7 262.4L942.1 243.9M1001.7 262.4L1042.7 262.8M1001.7 262.4L981.3 243.8M1001.7 262.4L1020.5 243.7M1042.7 262.8L1083.8 263.1M1042.7 262.8L1020.5 243.7M1083.8 263.1L1020.5 243.7M1083.8 263.1L1059.7 243.5M40.3 241.2L79.5 240.5M40.3 241.2L64.3 219.4M79.5 240.5L64.3 219.4M79.5 240.5L118.7 240.0M79.5 240.5L101.7 218.1M79.5 240.5L139.0 217.2M118.7 240.0L157.9 239.7M118.7 240.0L139.0 217.2M157.9 239.7L139.0 217.2M157.9 239.7L197.1 239.8M157.9 239.7L176.4 216.8M157.9 239.7L213.8 217.1M197.1 239.8L236.3 240.3M197.1 239.8L213.8 217.1M236.3 240.3L213.8 217.1M236.3 240.3L275.5 241.1M236.3 240.3L251.1 218.0M236.3 240.3L288.5 219.5M275.5 241.1L314.7 242.1M275.5 241.1L288.5 219.5M314.7 242.1L288.5 219.5M314.7 242.1L354.0 243.1M314.7 242.1L325.8 221.3M314.7 242.1L363.2 223.2M354.0 243.1L393.2 244.1M354.0 243.1L363.2 223.2M393.2 244.1L363.2 223.2M393.2 244.1L432.4 244.9M393.2 244.1L400.6 225.0M393.2 244.1L437.9 226.7M432.4 244.9L471.6 245.6M432.4 244.9L437.9 226.7M471.6 245.6L437.9 226.7M471.6 245.6L510.8 246.2M471.6 245.6L475.3 228.1M471.6 245.6L512.6 229.2M510.8 246.2L550.0 246.5M510.8 246.2L512.6 229.2M550.0 246.5L512.6 229.2M550.0 246.5L589.2 246.6M550.0 246.5L550.0 229.9M550.0 246.5L587.4 230.2M589.2 246.6L628.4 246.5M589.2 246.6L587.4 230.2M628.4 246.5L587.4 230.2M628.4 246.5L667.6 246.2M628.4 246.5L624.7 230.0M628.4 246.5L662.1 229.5M667.6 246.2L706.8 245.7M667.6 246.2L662.1 229.5M706.8 245.7L662.1 229.5M706.8 245.7L746.0 245.2M706.8 245.7L699.4 228.7M706.8 245.7L736.8 227.7M746.0 245.2L785.3 244.7M746.0 245.2L736.8 227.7M785.3 244.7L736.8 227.7M785.3 244.7L824.5 244.3M785.3 244.7L774.2 226.8M785.3 244.7L811.5 226.0M824.5 244.3L863.7 244.1M824.5 244.3L811.5 226.0M863.7 244.1L811.5 226.0M863.7 244.1L902.9 243.9M863.7 244.1L848.9 225.5M863.7 244.1L886.2 225.2M902.9 243.9L942.1 243.9M902.9 243.9L886.2 225.2M942.1 243.9L886.2 225.2M942.1 243.9L981.3 243.8M942.1 243.9L923.6 224.9M942.1 243.9L961.0 224.7M981.3 243.8L1020.5 243.7M981.3 243.8L961.0 224.7M1020.5 243.7L961.0 224.7M1020.5 243.7L1059.7 243.5M1020.5 243.7L998.3 224.3M1020.5 243.7L1035.7 223.8M1059.7 243.5L1035.7 223.8M64.3 219.4L101.7 218.1M64.3 219.4L88.4 198.1M64.3 219.4L123.9 196.3M101.7 218.1L139.0 217.2M101.7 218.1L123.9 196.3M139.0 217.2L123.9 196.3M139.0 217.2L176.4 216.8M139.0 217.2L159.4 195.0M139.0 217.2L194.9 194.4M176.4 216.8L213.8 217.1M176.4 216.8L194.9 194.4M213.8 217.1L194.9 194.4M213.8 217.1L251.1 218.0M213.8 217.1L230.4 194.8M213.8 217.1L265.9 196.1M251.1 218.0L288.5 219.5M251.1 218.0L265.9 196.1M288.5 219.5L265.9 196.1M288.5 219.5L325.8 221.3M288.5 219.5L301.4 198.2M288.5 219.5L336.9 200.7M325.8 221.3L363.2 223.2M325.8 221.3L336.9 200.7M363.2 223.2L336.9 200.7M363.2 223.2L400.6 225.0M363.2 223.2L372.5 203.4M363.2 223.2L408.0 206.0M400.6 225.0L437.9 226.7M400.6 225.0L408.0 206.0M437.9 226.7L408.0 206.0M437.9 226.7L475.3 228.1M437.9 226.7L443.5 208.3M437.9 226.7L479.0 210.3M475.3 228.1L512.6 229.2M475.3 228.1L479.0 210.3M512.6 229.2L479.0 210.3M512.6 229.2L550.0 229.9M512.6 229.2L514.5 211.7M512.6 229.2L550.0 212.7M550.0 229.9L587.4 230.2M550.0 229.9L550.0 212.7M587.4 230.2L550.0 212.7M587.4 230.2L624.7 230.0M587.4 230.2L585.5 213.0M587.4 230.2L621.0 212.7M624.7 230.0L662.1 229.5M624.7 230.0L621.0 212.7M662.1 229.5L621.0 212.7M662.1 229.5L699.4 228.7M662.1 229.5L656.5 211.8M662.1 229.5L692.0 210.5M699.4 228.7L736.8 227.7M699.4 228.7L692.0 210.5M736.8 227.7L692.0 210.5M736.8 227.7L774.2 226.8M736.8 227.7L727.5 209.0M736.8 227.7L763.1 207.7M774.2 226.8L811.5 226.0M774.2 226.8L763.1 207.7M811.5 226.0L763.1 207.7M811.5 226.0L848.9 225.5M811.5 226.0L798.6 206.6M811.5 226.0L834.1 205.9M848.9 225.5L886.2 225.2M848.9 225.5L834.1 205.9M886.2 225.2L834.1 205.9M886.2 225.2L923.6 224.9M886.2 225.2L869.6 205.6M886.2 225.2L905.1 205.4M923.6 224.9L961.0 224.7M923.6 224.9L905.1 205.4M961.0 224.7L905.1 205.4M961.0 224.7L998.3 224.3M961.0 224.7L940.6 205.2M961.0 224.7L976.1 204.9M998.3 224.3L1035.7 223.8M998.3 224.3L976.1 204.9M1035.7 223.8L976.1 204.9M1035.7 223.8L1011.6 204.2M88.4 198.1L123.9 196.3M88.4 198.1L112.4 177.8M123.9 196.3L112.4 177.8M123.9 196.3L159.4 195.0M123.9 196.3L146.1 175.5M123.9 196.3L179.8 173.9M159.4 195.0L194.9 194.4M159.4 195.0L179.8 173.9M194.9 194.4L179.8 173.9M194.9 194.4L230.4 194.8M194.9 194.4L213.4 173.1M194.9 194.4L247.1 173.5M230.4 194.8L265.9 196.1M230.4 194.8L247.1 173.5M265.9 196.1L247.1 173.5M265.9 196.1L301.4 198.2M265.9 196.1L280.7 175.1M265.9 196.1L314.4 177.6M301.4 198.2L336.9 200.7M301.4 198.2L314.4 177.6M336.9 200.7L314.4 177.6M336.9 200.7L372.5 203.4M336.9 200.7L348.0 180.8M336.9 200.7L381.7 184.1M372.5 203.4L408.0 206.0M372.5 203.4L381.7 184.1M408.0 206.0L381.7 184.1M408.0 206.0L443.5 208.3M408.0 206.0L415.4 187.2M408.0 206.0L449.0 190.0M443.5 208.3L479.0 210.3M443.5 208.3L449.0 190.0M479.0 210.3L449.0 190.0M479.0 210.3L514.5 211.7M479.0 210.3L482.7 192.2M479.0 210.3L516.3 193.9M514.5 211.7L550.0 212.7M514.5 211.7L516.3 193.9M550.0 212.7L516.3 193.9M550.0 212.7L585.5 213.0M550.0 212.7L550.0 194.9M550.0 212.7L583.7 195.2M585.5 213.0L621.0 212.7M585.5 213.0L583.7 195.2M621.0 212.7L583.7 195.2M621.0 212.7L656.5 211.8M621.0 212.7L617.3 194.7M621.0 212.7L651.0 193.5M656.5 211.8L692.0 210.5M656.5 211.8L651.0 193.5M692.0 210.5L651.0 193.5M692.0 210.5L727.5 209.0M692.0 210.5L684.6 191.8M692.0 210.5L718.3 189.9M727.5 209.0L763.1 207.7M727.5 209.0L718.3 189.9M763.1 207.7L718.3 189.9M763.1 207.7L798.6 206.6M763.1 207.7L752.0 188.2M763.1 207.7L785.6 186.9M798.6 206.6L834.1 205.9M798.6 206.6L785.6 186.9M834.1 205.9L785.6 186.9M834.1 205.9L869.6 205.6M834.1 205.9L819.3 186.2M834.1 205.9L852.9 186.0M869.6 205.6L905.1 205.4M869.6 205.6L852.9 186.0M905.1 205.4L852.9 186.0M905.1 205.4L940.6 205.2M905.1 205.4L886.6 185.9M905.1 205.4L920.2 185.9M940.6 205.2L976.1 204.9M940.6 205.2L920.2 185.9M976.1 204.9L920.2 185.9M976.1 204.9L1011.6 204.2M976.1 204.9L953.9 185.6M976.1 204.9L987.6 185.1M1011.6 204.2L987.6 185.1"/>
+		<path class="mesh" style="opacity:0.22" d="M112.4 177.8L146.1 175.5M112.4 177.8L136.5 158.7M112.4 177.8L168.3 156.2M146.1 175.5L179.8 173.9M146.1 175.5L168.3 156.2M179.8 173.9L168.3 156.2M179.8 173.9L213.4 173.1M179.8 173.9L200.1 154.3M179.8 173.9L231.9 153.4M213.4 173.1L247.1 173.5M213.4 173.1L231.9 153.4M247.1 173.5L231.9 153.4M247.1 173.5L280.7 175.1M247.1 173.5L263.7 153.8M247.1 173.5L295.5 155.5M280.7 175.1L314.4 177.6M280.7 175.1L295.5 155.5M314.4 177.6L295.5 155.5M314.4 177.6L348.0 180.8M314.4 177.6L327.3 158.3M314.4 177.6L359.1 161.7M348.0 180.8L381.7 184.1M348.0 180.8L359.1 161.7M381.7 184.1L359.1 161.7M381.7 184.1L415.4 187.2M381.7 184.1L391.0 165.3M381.7 184.1L422.8 168.7M415.4 187.2L449.0 190.0M415.4 187.2L422.8 168.7M449.0 190.0L422.8 168.7M449.0 190.0L482.7 192.2M449.0 190.0L454.6 171.7M449.0 190.0L486.4 174.1M482.7 192.2L516.3 193.9M482.7 192.2L486.4 174.1M516.3 193.9L486.4 174.1M516.3 193.9L550.0 194.9M516.3 193.9L518.2 175.8M516.3 193.9L550.0 176.9M550.0 194.9L583.7 195.2M550.0 194.9L550.0 176.9M583.7 195.2L550.0 176.9M583.7 195.2L617.3 194.7M583.7 195.2L581.8 177.1M583.7 195.2L613.6 176.5M617.3 194.7L651.0 193.5M617.3 194.7L613.6 176.5M651.0 193.5L613.6 176.5M651.0 193.5L684.6 191.8M651.0 193.5L645.4 175.2M651.0 193.5L677.2 173.3M684.6 191.8L718.3 189.9M684.6 191.8L677.2 173.3M718.3 189.9L677.2 173.3M718.3 189.9L752.0 188.2M718.3 189.9L709.0 171.3M718.3 189.9L740.9 169.5M752.0 188.2L785.6 186.9M752.0 188.2L740.9 169.5M785.6 186.9L740.9 169.5M785.6 186.9L819.3 186.2M785.6 186.9L772.7 168.1M785.6 186.9L804.5 167.4M819.3 186.2L852.9 186.0M819.3 186.2L804.5 167.4M852.9 186.0L804.5 167.4M852.9 186.0L886.6 185.9M852.9 186.0L836.3 167.2M852.9 186.0L868.1 167.2M886.6 185.9L920.2 185.9M886.6 185.9L868.1 167.2M920.2 185.9L868.1 167.2M920.2 185.9L953.9 185.6M920.2 185.9L899.9 167.3M920.2 185.9L931.7 167.1M953.9 185.6L987.6 185.1M953.9 185.6L931.7 167.1M987.6 185.1L931.7 167.1M987.6 185.1L963.5 166.5M136.5 158.7L168.3 156.2M136.5 158.7L160.5 140.9M168.3 156.2L160.5 140.9M168.3 156.2L200.1 154.3M168.3 156.2L190.5 138.4M168.3 156.2L220.5 136.6M200.1 154.3L231.9 153.4M200.1 154.3L220.5 136.6M231.9 153.4L220.5 136.6M231.9 153.4L263.7 153.8M231.9 153.4L250.4 135.7M231.9 153.4L280.4 136.1M263.7 153.8L295.5 155.5M263.7 153.8L280.4 136.1M295.5 155.5L280.4 136.1M295.5 155.5L327.3 158.3M295.5 155.5L310.3 137.7M295.5 155.5L340.3 140.5M327.3 158.3L359.1 161.7M327.3 158.3L340.3 140.5M359.1 161.7L340.3 140.5M359.1 161.7L391.0 165.3M359.1 161.7L370.3 143.8M359.1 161.7L400.2 147.3M391.0 165.3L422.8 168.7M391.0 165.3L400.2 147.3M422.8 168.7L400.2 147.3M422.8 168.7L454.6 171.7M422.8 168.7L430.2 150.6M422.8 168.7L460.1 153.5M454.6 171.7L486.4 174.1M454.6 171.7L460.1 153.5M486.4 174.1L460.1 153.5M486.4 174.1L518.2 175.8M486.4 174.1L490.1 155.8M486.4 174.1L520.0 157.5M518.2 175.8L550.0 176.9M518.2 175.8L520.0 157.5M550.0 176.9L520.0 157.5M550.0 176.9L581.8 177.1M550.0 176.9L550.0 158.6M550.0 176.9L580.0 158.9M581.8 177.1L613.6 176.5M581.8 177.1L580.0 158.9M613.6 176.5L580.0 158.9M613.6 176.5L645.4 175.2M613.6 176.5L609.9 158.4M613.6 176.5L639.9 157.2M645.4 175.2L677.2 173.3M645.4 175.2L639.9 157.2M677.2 173.3L639.9 157.2M677.2 173.3L709.0 171.3M677.2 173.3L669.8 155.5M677.2 173.3L699.8 153.6M709.0 171.3L740.9 169.5M709.0 171.3L699.8 153.6M740.9 169.5L699.8 153.6M740.9 169.5L772.7 168.1M740.9 169.5L729.7 151.9M740.9 169.5L759.7 150.6M772.7 168.1L804.5 167.4M772.7 168.1L759.7 150.6M804.5 167.4L759.7 150.6M804.5 167.4L836.3 167.2M804.5 167.4L789.7 149.9M804.5 167.4L819.6 149.6M836.3 167.2L868.1 167.2M836.3 167.2L819.6 149.6M868.1 167.2L819.6 149.6M868.1 167.2L899.9 167.3M868.1 167.2L849.6 149.6M868.1 167.2L879.5 149.5M899.9 167.3L931.7 167.1M899.9 167.3L879.5 149.5M931.7 167.1L879.5 149.5M931.7 167.1L963.5 166.5M931.7 167.1L909.5 149.3M931.7 167.1L939.5 148.7M963.5 166.5L939.5 148.7M160.5 140.9L190.5 138.4M160.5 140.9L184.6 124.4M160.5 140.9L212.7 122.2M190.5 138.4L220.5 136.6M190.5 138.4L212.7 122.2M220.5 136.6L212.7 122.2M220.5 136.6L250.4 135.7M220.5 136.6L240.8 120.6M220.5 136.6L268.9 119.8M250.4 135.7L280.4 136.1M250.4 135.7L268.9 119.8M280.4 136.1L268.9 119.8M280.4 136.1L310.3 137.7M280.4 136.1L297.0 120.2M280.4 136.1L325.1 121.6M310.3 137.7L340.3 140.5M310.3 137.7L325.1 121.6M340.3 140.5L325.1 121.6M340.3 140.5L370.3 143.8M340.3 140.5L353.2 124.0M340.3 140.5L381.4 126.9M370.3 143.8L400.2 147.3M370.3 143.8L381.4 126.9M400.2 147.3L381.4 126.9M400.2 147.3L430.2 150.6M400.2 147.3L409.5 130.0M400.2 147.3L437.6 132.9M430.2 150.6L460.1 153.5M430.2 150.6L437.6 132.9M460.1 153.5L437.6 132.9M460.1 153.5L490.1 155.8M460.1 153.5L465.7 135.4M460.1 153.5L493.8 137.5M490.1 155.8L520.0 157.5M490.1 155.8L493.8 137.5M520.0 157.5L493.8 137.5M520.0 157.5L550.0 158.6M520.0 157.5L521.9 139.1M520.0 157.5L550.0 140.1M550.0 158.6L580.0 158.9M550.0 158.6L550.0 140.1M580.0 158.9L550.0 140.1M580.0 158.9L609.9 158.4M580.0 158.9L578.1 140.5M580.0 158.9L606.2 140.2M609.9 158.4L639.9 157.2M609.9 158.4L606.2 140.2M639.9 157.2L606.2 140.2M639.9 157.2L669.8 155.5M639.9 157.2L634.3 139.3M639.9 157.2L662.4 138.1M669.8 155.5L699.8 153.6M669.8 155.5L662.4 138.1M699.8 153.6L662.4 138.1M699.8 153.6L729.7 151.9M699.8 153.6L690.5 136.6M699.8 153.6L718.6 135.2M729.7 151.9L759.7 150.6M729.7 151.9L718.6 135.2M759.7 150.6L718.6 135.2M759.7 150.6L789.7 149.9M759.7 150.6L746.8 134.1M759.7 150.6L774.9 133.4M789.7 149.9L819.6 149.6M789.7 149.9L774.9 133.4M819.6 149.6L774.9 133.4M819.6 149.6L849.6 149.6M819.6 149.6L803.0 133.0M819.6 149.6L831.1 132.8M849.6 149.6L879.5 149.5M849.6 149.6L831.1 132.8M879.5 149.5L831.1 132.8M879.5 149.5L909.5 149.3M879.5 149.5L859.2 132.5M879.5 149.5L887.3 132.1M909.5 149.3L939.5 148.7M909.5 149.3L887.3 132.1M939.5 148.7L887.3 132.1M939.5 148.7L915.4 131.5M184.6 124.4L212.7 122.2M212.7 122.2L240.8 120.6M240.8 120.6L268.9 119.8M268.9 119.8L297.0 120.2M297.0 120.2L325.1 121.6M325.1 121.6L353.2 124.0M353.2 124.0L381.4 126.9M381.4 126.9L409.5 130.0M409.5 130.0L437.6 132.9M437.6 132.9L465.7 135.4M465.7 135.4L493.8 137.5M493.8 137.5L521.9 139.1M521.9 139.1L550.0 140.1M550.0 140.1L578.1 140.5M578.1 140.5L606.2 140.2M606.2 140.2L634.3 139.3M634.3 139.3L662.4 138.1M662.4 138.1L690.5 136.6M690.5 136.6L718.6 135.2M718.6 135.2L746.8 134.1M746.8 134.1L774.9 133.4M774.9 133.4L803.0 133.0M803.0 133.0L831.1 132.8M831.1 132.8L859.2 132.5M859.2 132.5L887.3 132.1M887.3 132.1L915.4 131.5"/>
+		<path class="range" d="M458.0 312.7L458.3 307.6L457.1 302.6L454.5 297.9L450.5 293.4L445.2 289.3L438.8 285.6L431.3 282.3L422.9 279.6L413.8 277.4L404.0 275.8L393.6 274.8L382.8 274.6L371.8 275.1L360.6 276.4L349.3 278.4L338.2 281.2L327.4 284.6L317.1 288.8L307.4 293.5L298.4 298.7L290.5 304.2L283.7 310.1L278.2 316.1L274.1 322.1L271.6 328.0L270.8 333.7L271.7 339.0L274.4 343.9L278.8 348.3L285.0 352.0L292.7 355.1L301.9 357.5L312.4 359.2L324.0 360.2L336.3 360.4L349.3 359.8L362.5 358.6L375.8 356.6L388.7 354.0L401.2 350.8L412.8 347.0L423.4 342.8L432.9 338.3L441.0 333.4L447.6 328.3L452.7 323.1L456.1 317.9Z"/>
+		<path class="range" d="M806.6 278.7L802.5 274.2L797.2 269.7L790.7 265.3L783.1 261.1L774.6 257.2L765.4 253.6L755.7 250.5L745.6 247.8L735.3 245.8L724.9 244.3L714.5 243.5L704.3 243.3L694.3 243.8L684.8 244.9L675.8 246.5L667.4 248.7L659.7 251.5L652.9 254.6L647.0 258.1L642.2 262.0L638.6 266.1L636.2 270.3L635.1 274.7L635.5 279.2L637.4 283.6L640.7 287.9L645.5 292.0L651.7 295.9L659.3 299.5L668.2 302.7L678.2 305.5L689.2 307.9L700.8 309.8L713.0 311.1L725.4 311.9L737.8 312.2L749.9 311.9L761.5 311.0L772.2 309.6L781.9 307.7L790.5 305.3L797.6 302.4L803.1 299.2L807.1 295.5L809.4 291.6L810.1 287.5L809.1 283.1Z"/>
+		<path class="range" d="M913.1 154.9L906.0 149.7L898.1 144.6L889.5 139.8L880.4 135.3L871.0 131.1L861.5 127.4L852.1 124.2L842.9 121.5L834.0 119.3L825.7 117.8L817.8 116.9L810.7 116.7L804.2 117.1L798.5 118.2L793.7 119.9L789.6 122.2L786.5 125.0L784.3 128.3L783.1 132.1L782.8 136.2L783.6 140.6L785.4 145.3L788.2 150.3L792.1 155.4L797.0 160.6L802.9 165.8L809.8 170.9L817.5 175.9L826.1 180.6L835.3 184.8L845.0 188.6L855.0 191.8L865.2 194.4L875.3 196.3L885.2 197.4L894.5 197.7L903.2 197.3L910.9 196.2L917.5 194.3L922.8 191.7L926.8 188.5L929.2 184.7L930.2 180.4L929.6 175.7L927.5 170.7L924.0 165.5L919.2 160.2Z"/>
+		<path class="range" d="M201.5 297.4L205.1 290.9L207.3 284.5L207.9 278.3L207.1 272.4L205.0 266.8L201.4 261.8L196.6 257.3L190.6 253.5L183.5 250.5L175.3 248.2L166.2 246.9L156.3 246.4L145.6 246.9L134.4 248.3L122.7 250.5L110.7 253.6L98.6 257.5L86.6 262.0L74.8 267.2L63.5 272.8L52.9 278.9L43.1 285.3L34.5 291.8L27.2 298.5L21.4 305.1L17.2 311.6L14.8 317.9L14.3 323.7L15.6 329.2L18.9 334.0L24.0 338.3L30.8 341.8L39.3 344.6L49.2 346.5L60.3 347.6L72.4 347.9L85.2 347.3L98.5 345.9L111.9 343.7L125.2 340.7L138.2 337.0L150.5 332.6L162.0 327.7L172.5 322.2L181.8 316.4L189.8 310.2L196.3 303.9Z"/>
+		<path class="drop" d="M366.1 243.3L366.1 317.5"/>
+		<ellipse class="foot" cx="366.1" cy="317.5" rx="8.6" ry="2.9"/>
+		<path class="drop" d="M721.0 196.9L721.0 278.5"/>
+		<ellipse class="foot" cx="721.0" cy="278.5" rx="8.0" ry="2.7"/>
+		<path class="drop" d="M852.6 110.4L852.6 155.1"/>
+		<ellipse class="foot" cx="852.6" cy="155.1" rx="5.7" ry="1.9"/>
+		<path class="bld-fill" d="M558.7 210.2L611.1 210.2L607.5 190.4L607.5 63.7L558.2 63.9L558.7 75.7Z"/>
+		<path class="bld" d="M558.7 210.2L611.1 210.2M611.1 210.2L607.5 190.4M558.7 75.7L611.1 75.7M611.1 75.7L607.5 63.7M607.5 63.7L558.2 63.9M558.2 63.9L558.7 75.7M558.7 210.2L558.7 75.7M611.1 210.2L611.1 75.7M607.5 190.4L607.5 63.7"/>
+		<path class="bld-hid" d="M607.5 190.4L558.2 190.6M558.2 190.6L558.7 210.2M558.2 190.6L558.2 63.9"/>
+		<path class="bld-grid" d="M558.7 191.0L611.1 191.0L607.5 172.3M558.7 171.7L611.1 171.7L607.5 154.2M558.7 152.5L611.1 152.5L607.5 136.1M558.7 133.3L611.1 133.3L607.5 118.0M558.7 114.1L611.1 114.1L607.5 99.9M558.7 94.9L611.1 94.9L607.5 81.8M576.2 210.3L576.2 75.8M593.6 210.3L593.6 75.8"/>
+		<path class="gap" d="M130.7 211.2L584.9 140.2"/>
+		<path class="gap gap-far" d="M584.9 140.2L852.6 98.4"/>
+		<path class="block" d="M577.9 133.2L591.9 147.2M591.9 133.2L577.9 147.2"/>
+		<path class="gcsbox-fill" d="M66.4 309.6L144.2 309.0L160.7 287.1L160.7 256.9L86.1 257.3L66.4 278.1Z"/>
+		<path class="gcsbox" d="M66.4 309.6L144.2 309.0M144.2 309.0L160.7 287.1M66.4 278.1L144.2 277.5M144.2 277.5L160.7 256.9M160.7 256.9L86.1 257.3M86.1 257.3L66.4 278.1M66.4 309.6L66.4 278.1M144.2 309.0L144.2 277.5M160.7 287.1L160.7 256.9"/>
+		<path class="gcsbox-hid" d="M160.7 287.1L86.1 287.5M86.1 287.5L66.4 309.6M86.1 287.5L86.1 257.3"/>
+		<path class="mast" d="M130.7 267.5L130.7 211.2"/>
+		<path class="wave" d="M136.2 203.2A10 10 0 0 1 136.2 219.2"/>
+		<path class="wave" d="M140.0 197.6A17 17 0 0 1 140.0 224.8"/>
+		<path class="wire-glow" d="M130.7 211.2L366.1 231.3L721.0 184.9L852.6 98.4"/>
+		<path class="wire" id="relayPath" d="M130.7 211.2L366.1 231.3L721.0 184.9L852.6 98.4"/>
+		<circle class="packet" r="5"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto"><mpath href="#relayPath"/></animateMotion></circle>
+		<g class="quad" transform="translate(366.1 231.3) scale(1.05)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
+		<g class="quad" transform="translate(721.0 184.9) scale(1.04)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
+		<g class="quad" transform="translate(852.6 98.4) scale(0.97)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
+		<text x="114.4" y="332.5" text-anchor="middle">NDU GCS</text>
+		<text class="sub" x="114.4" y="352.5" text-anchor="middle">관제 장비</text>
+		<text x="366.1" y="205.3" text-anchor="middle">기체 1</text>
+		<text x="721.0" y="158.9" text-anchor="middle">기체 2</text>
+		<text x="852.6" y="54.4" text-anchor="middle">기체 3</text>
+		<text class="sub" x="852.6" y="74.4" text-anchor="middle">관제 장비에서 먼 기체</text>
+		<text class="sub warn" x="583.1" y="49.7" text-anchor="middle">직접 연결 어려움</text>
+		<text class="sub relay" x="543.5" y="238.1" text-anchor="middle">기체가 신호를 이어 전달</text>
+	</svg>
+	</div>
+	<ol class="chain-mobile">
+		<li><strong>NDU GCS</strong><span>관제 장비. 기체 3과는 건물·지형에 막혀 직접 연결 불가.</span></li>
+		<li><strong>기체 1</strong><span>신호를 이어 전달</span></li>
+		<li><strong>기체 2</strong><span>신호를 이어 전달</span></li>
+		<li><strong>기체 3</strong><span>관제 장비에서 먼 기체</span></li>
+	</ol>
+	<p class="chain-note">중계 연결 개념도. 실제 연결은 배치·전파 환경에 따라 다름.</p>
+	<div class="trio">
+		<div>
+			<h3>특수드론</h3>
+			<p class="kind">기체</p>
+			<p>적외선 영상 센서와 임무 컴퓨터를 실은 10인치급 쿼드콥터.</p>
+		</div>
+		<div>
+			<h3><span class="check">NDU GCS</span></h3>
+			<p class="kind">관제 소프트웨어</p>
+			<p>운용자 한 명이 지도 위에서 여러 기체를 보고 명령.</p>
+		</div>
+		<div>
+			<h3>NDULR</h3>
+			<p class="kind">데이터링크</p>
+			<p>이동통신망·인터넷 없이 관제 통신. 직접 닿지 않는 기체는 다른 기체가 중계.</p>
+		</div>
+	</div>
+</div></section>
+
+<section class="gcs" id="gcs"><div class="wrap">
+	<div class="head">
+		<h2>여러 기체를 한 화면에서</h2>
+		<p>지도 위 기체별 위치·상태 표시, 명령 전송, 전송 상태 확인까지.</p>
+	</div>
+	<figure class="shot">
+		<div class="frame">
+			<img class="for-light" src="img/gcs_light.jpg" alt="밝은 테마의 관제 화면. 지도 위에 여러 기체가 있고 왼쪽에 기체 목록, 오른쪽에 상태 요약이 있다" width="2400" height="1350" loading="lazy">
+			<img class="for-dark" src="img/gcs_dark.jpg" alt="어두운 테마의 관제 화면. 기체 한 대를 골라 전압, 위치, 고도, 속도를 보는 모습" width="2400" height="1350" loading="lazy">
+		</div>
+		<figcaption>가상 기체 테스트 화면(실제 운용 기록 아님).</figcaption>
+	</figure>
+	<div class="features">
+		<div><h3>여러 기체 함께 선택</h3><p>지도나 목록에서 여러 기체를 골라 명령. 가능한 명령은 연결 장비·연동 상태에 따라 다름.</p></div>
+		<div><h3>그룹 구성</h3><p>기체를 그룹으로 묶어 운용. 왕복 순찰은 테스트 모드에서 체험 가능.</p></div>
+		<div><h3>제한 구역 표시</h3><p>지도에 구역을 그려 두고 운용 중 확인.</p></div>
+		<div><h3>인터넷 없는 지도</h3><p>지역 지도를 미리 저장해 현장에서 오프라인 사용.</p></div>
+	</div>
+	<ol class="flow">
+		<li><strong>기체 선택</strong><span>지도나 목록에서 한 대 또는 여러 대.</span></li>
+		<li><strong>명령 지정</strong><span>목적지 지정 또는 귀환 등 명령 선택.</span></li>
+		<li><strong>전송 상태 확인</strong><span>명령 접수 여부 확인. 수신 확인 가능한 명령은 결과까지 표시.</span></li>
+	</ol>
+</div></section>
+
+<section class="drone"><div class="wrap">
+	<figure>
+		<img src="img/drone_side.jpg" alt="무광 회색 몸체에 프로펠러 네 개가 달린 쿼드콥터를 비스듬히 찍은 사진" width="1600" height="1066" loading="lazy">
+		<figcaption>실물 사진을 AI로 보정한 참고 이미지</figcaption>
+	</figure>
+	<div>
+		<div class="head" style="margin-bottom:28px">
+			<h2>특수드론</h2>
+			<p>공공 현장 임무에 맞춘 기체. 관제 소프트웨어·데이터링크와 함께 개발.</p>
+		</div>
+		<dl class="spec">
+			<dt>형태</dt><dd>10인치급 쿼드콥터</dd>
+			<dt>영상 센서</dt><dd>적외선 영상 센서, 글로벌 셔터, 초당 90장</dd>
+			<dt>탑재</dt><dd>임무 컴퓨터</dd>
+			<dt>관제</dt><dd>NDU GCS</dd>
+		</dl>
+		<span class="status"><span class="check">KC 인증 진행 중</span></span>
+	</div>
+</div></section>
+
+<section class="uses" id="uses"><div class="wrap">
+	<div class="head">
+		<h2>이런 현장을 위해</h2>
+		<p>현장별 운용 목적과 환경에 맞춰 기능 검토.</p>
+	</div>
+	<div class="uselist">
+		<article><h3>공공 안전</h3><p>넓은 구역을 여러 기체로 나눠 감시, 상황 발생 지점에 가까운 기체 투입.</p></article>
+		<article><h3>재난 대응</h3><p>통신 기반이 부족한 현장에서 기체 간 중계 활용.</p></article>
+		<article><h3>시설 경비</h3><p>여러 기체로 시설 주변을 나눠 순찰, 한 화면에서 모두 확인.</p></article>
+	</div>
+	<p class="note">적용 제안이며 실증 실적 아님. 시범 운용 협력 기관 모집 중.</p>
+</div></section>
+
+<section class="scope"><div class="wrap">
+	<div class="head">
+		<h2>지금 보여 드릴 수 있는 것</h2>
+		<p>개발 중인 시스템. 바로 시연 가능한 것과 확인 중인 것을 나눠 안내.</p>
+	</div>
+	<div class="scopelist">
+		<section>
+			<h3>바로 시연</h3>
+			<ul><li>가상 기체로 돌리는 관제 화면 조작</li><li>지도 선택, 그룹, 제한 구역 표시</li><li>기체 실물과 3D 모형</li></ul>
+		</section>
+		<section>
+			<h3><span class="check">실장비 연동 확인 중</span></h3>
+			<ul><li>이동·귀환 같은 명령의 기체 수신과 실행</li><li>데이터링크 중계 범위</li></ul>
+		</section>
+		<section>
+			<h3>협의해서 정하는 것</h3>
+			<ul><li>임무에 맞춘 탑재 장비</li><li>운용 장비와 설치 환경</li><li>시범 운용 범위와 일정</li></ul>
+		</section>
+	</div>
+</div></section>
+
+<section class="env"><div class="wrap">
+	<div class="head" style="margin:0">
+		<h2>운용 장비에 설치해 사용</h2>
+		<p>인터넷 없는 현장 기준 설계. 관제 소프트웨어는 지원 운용 장비에 설치.</p>
+	</div>
+	<ul>
+		<li><strong>설치 환경</strong><span>Windows, macOS, Ubuntu, NVIDIA Jetson <span class="check">(지원 버전 확인)</span></span></li>
+		<li><strong>관제 통신</strong><span>NDULR 관제 통신은 이동통신망·인터넷 불필요.</span></li>
+		<li><strong>오프라인 지도</strong><span>지역 지도를 미리 저장해 인터넷 없이 사용.</span></li>
+		<li><strong>서버 카메라 영상</strong><span>관제 서버에 연결한 USB 카메라 영상을 별도 창으로 확인.</span></li>
+	</ul>
+</div></section>
+
+<section class="company" id="company"><div class="wrap">
+	<div>
+		<h2>앤듀소프트</h2>
+		<p>남양부직포(주) 소프트웨어 사업부, 경기도 성남시 판교. 드론 기체와 관제·통신 소프트웨어 개발, <span class="check">공공기관 운용자 대상 드론 조종 교육</span> 진행.</p>
+		<p>웹·업무 시스템 개발도 계속. <span class="check">대기 관리 시스템, 업무용 ERP 등 개발 사례</span>는 별도 페이지에서 소개.</p>
+	</div>
+	<div class="contact" id="contact">
+		<h2>시연·협력 문의</h2>
+		<p>운용 지역·목적, 예상 기체 수, 보유 장비를 알려 주시면 시연 일정과 검토 방향을 안내해 드립니다.</p>
+		<a class="btn" href="mailto:support@ndusoft.com" data-ask>문의하기</a>
+		<dl>
+			<dt>전화</dt><dd><span class="check">031-698-3891 (변경 예정)</span></dd>
+			<dt>메일</dt><dd>support@ndusoft.com</dd>
+			<dt>주소</dt><dd><span class="check">경기도 성남시 분당구 판교역로 240 삼환하이펙스 A동 507호 (변경 예정)</span></dd>
+		</dl>
+	</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+	<span>남양부직포(주) 앤듀소프트사업부</span>
+	<span>사업자등록번호 152-85-00666</span>
+	<span>© 2025-2026 NDUSOFT</span>
+</div></footer>
+
+<dialog class="ask" id="ask" aria-labelledby="askTitle">
+	<header>
+		<div>
+			<h2 id="askTitle">시연·협력 문의</h2>
+			<p>담당자가 확인 후 연락드립니다.</p>
+		</div>
+		<button class="x" type="button" data-close aria-label="닫기">×</button>
+	</header>
+	<form id="askForm" novalidate>
+		<div class="grid">
+			<fieldset class="full">
+				<legend>문의 유형</legend>
+				<div class="chips">
+					<label><input type="radio" name="kind" value="시연 요청" checked><span>시연 요청</span></label>
+					<label><input type="radio" name="kind" value="시범 운용 협력"><span>시범 운용 협력</span></label>
+					<label><input type="radio" name="kind" value="제품 문의"><span>제품 문의</span></label>
+					<label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+				</div>
+			</fieldset>
+			<label><span class="req">기관·회사명</span><input type="text" name="org" required autocomplete="organization"></label>
+			<label><span class="req">담당자</span><input type="text" name="name" required autocomplete="name"></label>
+			<label><span class="req">연락처</span><input type="tel" name="tel" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></label>
+			<label><span class="req">이메일</span><input type="email" name="email" required autocomplete="email"></label>
+			<label><span>운용 목적</span><select name="purpose"><option value="">선택</option><option>공공 안전</option><option>재난 대응</option><option>시설 경비</option><option>기타·미정</option></select></label>
+			<label><span>예상 기체 수</span><select name="count"><option value="">선택</option><option>1~2대</option><option>3~5대</option><option>6대 이상</option><option>미정</option></select></label>
+			<label><span>운용 지역</span><input type="text" name="area" placeholder="예: 경기 남부 산림 지역"></label>
+			<label><span>보유 장비</span><input type="text" name="gear" placeholder="예: 기존 드론 2대, 관제 노트북"></label>
+			<label class="full"><span class="req">문의 내용</span><textarea name="body" required placeholder="운용 목적, 희망 일정 등"></textarea></label>
+		</div>
+		<div class="agree">
+			<label><input type="checkbox" name="agree" required> <span class="req">개인정보 수집·이용 동의</span></label>
+			<details>
+				<summary>내용 보기</summary>
+				<ul>
+					<li>항목: 기관·회사명, 담당자, 연락처, 이메일</li>
+					<li>목적: 문의 확인과 회신</li>
+					<li>보유 기간: <span class="check">문의 처리 후 1년</span></li>
+				</ul>
+			</details>
+		</div>
+		<p class="err" id="askErr" role="alert" hidden></p>
+		<p class="draftnote">초안 동작: 접수 서버가 없어 메일 앱으로 내용을 넘깁니다. 정식 오픈 때 서버 접수로 교체.</p>
+		<div class="actions">
+			<button class="btn line" type="button" data-close>취소</button>
+			<button class="btn solid" type="submit">문의 보내기</button>
+		</div>
+	</form>
+	<div class="done" id="askDone" hidden>
+		<h3>메일 앱에서 보내기를 눌러 주세요</h3>
+		<p>작성한 내용이 메일 앱에 채워졌습니다. 메일이 열리지 않았다면 support@ndusoft.com 으로 보내 주세요.</p>
+		<div class="actions"><button class="btn solid" type="button" data-close>닫기</button></div>
+	</div>
+</dialog>
+
+<script>
+	// 테마 버튼: 지금 보이는 테마의 반대로 바꾸고 기억한다
+	(() => {
+		const root = document.documentElement, btn = document.getElementById('themeBtn'), label = document.getElementById('themeLabel');
+		const mq = matchMedia('(prefers-color-scheme: dark)');
+		const current = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
+		const paint = () => { label.textContent = current() === 'dark' ? '밝은 테마' : '어두운 테마'; window.dispatchEvent(new CustomEvent('ndu-theme', { detail: current() })); };
+		btn.addEventListener('click', () => {
+			const next = current() === 'dark' ? 'light' : 'dark';
+			root.dataset.theme = next;
+			try { localStorage.setItem('ndu-theme', next); } catch (e) {}
+			paint();
+		});
+		mq.addEventListener('change', paint);
+		paint();
+	})();
+</script>
+<script>
+	// 문의 팝업: 문의 버튼을 누르면 열고, 보내기는 지금은 메일 앱으로 넘긴다
+	(() => {
+		const dlg = document.getElementById('ask'), form = document.getElementById('askForm');
+		const err = document.getElementById('askErr'), done = document.getElementById('askDone');
+		if (!dlg.showModal) return;
+		const open = (e) => {
+			e.preventDefault();
+			form.hidden = false; done.hidden = true; err.hidden = true;
+			dlg.showModal();
+			form.querySelector('[name=org]').focus();
+		};
+		document.querySelectorAll('[data-ask]').forEach(a => a.addEventListener('click', open));
+		dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+		const labels = { org: '기관·회사명', name: '담당자', tel: '연락처', email: '이메일', body: '문의 내용', agree: '개인정보 동의' };
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const bad = [...form.elements].filter(el => el.required && !el.checkValidity());
+			form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+			if (bad.length) {
+				bad.forEach(el => el.setAttribute('aria-invalid', 'true'));
+				err.textContent = bad.map(el => labels[el.name]).join(', ') + ' 확인 필요';
+				err.hidden = false;
+				bad[0].focus();
+				return;
+			}
+			err.hidden = true;
+			const d = Object.fromEntries(new FormData(form));
+			const lines = [
+				['문의 유형', d.kind], ['기관·회사명', d.org], ['담당자', d.name], ['연락처', d.tel], ['이메일', d.email],
+				['운용 목적', d.purpose], ['예상 기체 수', d.count], ['운용 지역', d.area], ['보유 장비', d.gear],
+			].filter(([, v]) => v).map(([k, v]) => k + ': ' + v);
+			const text = lines.join('\n') + '\n\n' + d.body;
+			location.href = 'mailto:support@ndusoft.com?subject=' + encodeURIComponent('[' + d.kind + '] ' + d.org) + '&body=' + encodeURIComponent(text);
+			form.hidden = true; done.hidden = false;
+			done.querySelector('button').focus();
+		});
+	})();
+</script>
+<script type="module">
+	// 특수드론 3D 모형: 끌어서 돌리고, 손을 떼면 천천히 돈다. 3D를 못 쓰면 사진을 그대로 둔다
+	import * as THREE from 'three';
+	import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+	const stage = document.getElementById('stage');
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+	const LOOKS = {
+		light: { body: 0xeef0ed, edge: 0x1d2120, key: 1.6, fill: 0.9 },
+		dark: { body: 0x45494c, edge: 0xc9cfcb, key: 2.2, fill: 0.7 },
+	};
+
+	try {
+		const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+		renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+		stage.appendChild(renderer.domElement);
+		const scene = new THREE.Scene();
+		const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
+		const hemi = new THREE.HemisphereLight(0xffffff, 0x8a908c, 0.9);
+		const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2, 3, 2);
+		const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(-3, 1.5, -2);
+		scene.add(hemi, key, rim);
+
+		const bodyMat = new THREE.MeshStandardMaterial({ color: 0xeef0ed, roughness: 0.82, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+		const edgeMat = new THREE.LineBasicMaterial({ color: 0x1d2120, transparent: true, opacity: 0.55 });
+		const look = (name) => {
+			const L = LOOKS[name] || LOOKS.light;
+			bodyMat.color.setHex(L.body); edgeMat.color.setHex(L.edge); key.intensity = L.key; hemi.intensity = L.fill;
+		};
+		look(themeNow());
+		addEventListener('ndu-theme', (e) => look(e.detail));
+
+		const controls = new OrbitControls(camera, renderer.domElement);
+		controls.enableDamping = true; controls.enablePan = false;
+		controls.autoRotate = !reduce; controls.autoRotateSpeed = 1.2;
+		controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.75;
+
+		new GLTFLoader().load('model/ndu_drone.glb', (gltf) => {
+			const root = gltf.scene;
+			root.traverse((o) => {
+				if (!o.isMesh) return;
+				o.material = bodyMat;
+				o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), edgeMat));
+			});
+			// 모형 크기에 맞춰 가운데 놓고 카메라 거리를 잡는다
+			const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+			root.position.sub(center);
+			scene.add(root);
+			const r = size.length() / 2;
+			camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
+			controls.minDistance = r * 1.4; controls.maxDistance = r * 4.5;
+			camera.position.set(r * 1.6, r * 0.95, r * 2.05);
+			controls.target.set(0, -r * 0.05, 0);
+			root.traverse((o) => { if (/^Prop_\d/.test(o.name)) props.push(o); });
+			stage.classList.add('live');
+			stage.dataset.ready = '1';
+		}, undefined, () => { stage.dataset.ready = 'fail'; });
+
+		// 프로펠러: 가끔 돌았다가 멈춘다. 대각선끼리 같은 방향, 이웃끼리 반대 방향
+		const props = [];
+		const DIRS = [1, -1, 1, -1];
+		const MAX = 24, UP = 1.1, DOWN = 2.4;
+		const spin = { phase: 'idle', t: 0, wait: 2.5, hold: 2, v: 0 };		const stepProps = (dt) => {
+			if (reduce || !props.length) return;
+			spin.t += dt;
+			if (spin.phase === 'idle' && spin.t >= spin.wait) Object.assign(spin, { phase: 'up', t: 0 });
+			if (spin.phase === 'up') {
+				const k = Math.min(spin.t / UP, 1);
+				spin.v = MAX * k * k;
+				if (k === 1) Object.assign(spin, { phase: 'hold', t: 0, hold: 1.5 + Math.random() * 2 });
+			} else if (spin.phase === 'hold' && spin.t >= spin.hold) {
+				Object.assign(spin, { phase: 'down', t: 0 });
+			} else if (spin.phase === 'down') {
+				const k = Math.min(spin.t / DOWN, 1);
+				spin.v = MAX * (1 - k) * (1 - k);
+				if (k === 1) Object.assign(spin, { phase: 'idle', t: 0, v: 0, wait: 6 + Math.random() * 6 });
+			}
+			if (spin.v) props.forEach((p, i) => { p.rotation.y += DIRS[i % 4] * spin.v * dt; });
+		};
+
+		const fit = () => {
+			const w = stage.clientWidth, h = stage.clientHeight;
+			renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+		};
+		new ResizeObserver(fit).observe(stage); fit();
+		let seen = true;
+		new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(stage);
+		controls.addEventListener('start', () => { document.getElementById('hint').hidden = true; });
+		const clock = new THREE.Clock();
+		renderer.setAnimationLoop(() => {
+			const dt = Math.min(clock.getDelta(), 0.05);
+			if (!seen) return;
+			stepProps(dt);
+			controls.update(); renderer.render(scene, camera);
+		});
+	} catch (err) {
+		stage.dataset.ready = 'fail';
+	}
+</script>
+</body>
+</html>
