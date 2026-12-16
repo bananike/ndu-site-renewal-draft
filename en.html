@@ -160,6 +160,18 @@ figcaption, .chain-note { color: var(--muted); font-size: 14px; margin-top: 12px
 .chain .bld, .chain .gcsbox { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
 .chain .bld-hid, .chain .gcsbox-hid { fill: none; stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 4; }
 .chain .bld-grid { fill: none; stroke: var(--muted); stroke-width: .7; }
+.chain .case-seam { fill: none; stroke: var(--ink); stroke-width: .9; opacity: .8; }
+.chain .case-rib { fill: none; stroke: var(--muted); stroke-width: .9; }
+.chain .case-screen { fill: color-mix(in srgb, var(--ink) 8%, var(--panel)); stroke: var(--ink); stroke-width: 1.1; }
+.chain .case-ui { fill: none; stroke: var(--muted); stroke-width: .7; }
+.chain .case-route { fill: none; stroke: var(--brand); stroke-width: 1.1; stroke-dasharray: 3 2; }
+.chain .case-ui-dot { fill: var(--brand); }
+.chain .case-hinge, .chain .case-foot { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+.chain .case-latch rect { fill: var(--panel); stroke: var(--ink); stroke-width: 1.2; }
+.chain .case-latch path { stroke: var(--ink); stroke-width: .9; }
+.chain .case-handle { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.chain .case-valve { fill: none; stroke: var(--ink); stroke-width: 1; }
+.chain .case-mount { fill: var(--panel); stroke: var(--ink); stroke-width: 1.1; }
 .chain .mast { stroke: var(--ink); stroke-width: 2; }
 .chain .wave { fill: none; stroke: var(--brand); stroke-width: 1.5; }
 .chain .gap { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 6; }
@@ -451,11 +463,24 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		<path class="gap gap-far" d="M584.9 140.2L852.6 98.4"/>
 		<path class="block" d="M577.9 133.2L591.9 147.2M591.9 133.2L577.9 147.2"/>
 		<path class="gcsbox-fill" d="M86.1 257.3L160.7 256.9L163.7 226.0L89.1 226.4Z"/>
-		<path class="gcsbox" d="M86.1 257.3L89.1 226.4L163.7 226.0L160.7 256.9M93.0 252.2L95.2 231.4L158.5 231.0L156.6 251.8Z"/>
+		<path class="gcsbox" d="M86.1 257.3L88.8 229.4Q89.1 226.4 92.1 226.4L160.7 226.0Q163.7 226.0 163.4 229.0L160.7 256.9"/>
+		<path class="case-seam" d="M89.6 255.0L91.6 230.1Q91.8 228.6 93.3 228.6L159.6 228.3Q161.1 228.3 160.9 229.8L158.8 254.6"/>
+		<path class="case-screen" d="M93.0 252.2L95.2 231.4L158.5 231.0L156.6 251.8Z"/>
+		<path class="case-ui" d="M96.0 246.2L155.0 245.7 M97.0 238.0L156.0 237.5"/>
+		<path class="case-route" d="M100.5 246.5L112.0 240.5L127.0 243.0L141.5 236.0"/>
+		<circle class="case-ui-dot" cx="112.0" cy="240.5" r="1.4"/><circle class="case-ui-dot" cx="127.0" cy="243.0" r="1.4"/><circle class="case-ui-dot" cx="141.5" cy="236.0" r="1.4"/>
+		<path class="case-hinge" d="M95.5 257.2V254.4H103.5V257.2 M143.5 257.0V254.2H151.5V257.0"/>
 		<path class="gcsbox-fill" d="M66.4 309.6L144.2 309.0L160.7 287.1L160.7 256.9L86.1 257.3L66.4 278.1Z"/>
-		<path class="gcsbox" d="M66.4 309.6L144.2 309.0M144.2 309.0L160.7 287.1M66.4 278.1L144.2 277.5M144.2 277.5L160.7 256.9M160.7 256.9L86.1 257.3M86.1 257.3L66.4 278.1M66.4 309.6L66.4 278.1M144.2 309.0L144.2 277.5M160.7 287.1L160.7 256.9"/>
+		<path class="gcsbox" d="M69.4 309.6L141.2 309.0Q144.2 309.0 144.2 306.0L144.2 280.5Q144.2 277.5 141.2 277.5L69.4 278.1Q66.4 278.1 66.4 281.1L66.4 306.6Q66.4 309.6 69.4 309.6Z M144.2 306.6L160.7 285.1L160.7 256.9 M141.6 277.5L160.7 256.9 M86.1 257.3L160.7 256.9 M86.1 257.3L67.4 277.4"/>
 		<path class="gcsbox-hid" d="M160.7 287.1L86.1 287.5M86.1 287.5L66.4 309.6M86.1 287.5L86.1 257.3"/>
-		<path class="mast" d="M130.7 267.5L130.7 211.2"/>
+		<path class="case-seam" d="M66.4 282.6L144.2 282.1L160.7 261.4"/>
+		<path class="case-rib" d="M149.6 283.6L149.6 300.2 M155.3 276.4L155.3 292.9 M70.0 300.0L70.0 286.5 M140.6 299.6L140.6 286.0"/>
+		<g class="case-latch"><rect x="78.5" y="281.2" width="10" height="11" rx="1.6"/><path d="M80.5 288.6H86.5"/><rect x="121.5" y="280.9" width="10" height="11" rx="1.6"/><path d="M123.5 288.3H129.5"/></g>
+		<path class="case-handle" d="M96.0 286.4Q96.0 289.8 99.4 289.8L111.1 289.7Q114.5 289.7 114.5 286.3 M98.6 283.6V286.4 M111.9 283.5V286.3"/>
+		<circle class="case-valve" cx="75.6" cy="301.4" r="2.4"/>
+		<path class="case-foot" d="M70.4 309.6V312.2H78.4V309.6 M132.2 309.1V311.7H140.2V309.1"/>
+		<path class="mast" d="M130.7 226.2L130.7 211.2"/>
+		<rect class="case-mount" x="127.2" y="223.4" width="7" height="3.2" rx="1"/>
 		<path class="wave" d="M136.2 203.2A10 10 0 0 1 136.2 219.2"/>
 		<path class="wave" d="M140.0 197.6A17 17 0 0 1 140.0 224.8"/>
 		<path class="wire-glow" d="M130.7 211.2L366.1 231.3L721.0 184.9L852.6 98.4"/>
@@ -522,8 +547,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	</div>
 	<figure class="shot">
 		<div class="frame">
-			<img class="for-light" src="img/gcs_light.jpg?v=20261215" alt="Control screen in light theme: several drones on a map, the drone list on the left and a per-drone status log on the right" width="2400" height="1350" loading="lazy">
-			<img class="for-dark" src="img/gcs_dark.jpg?v=20261215" alt="Control screen in dark theme: one drone selected, showing voltage, position, altitude and speed" width="2400" height="1350" loading="lazy">
+			<img class="for-light" src="img/gcs_light.jpg?v=20261216b" alt="Control screen in light theme: several drones on a map, the drone list on the left, a per-drone status log on the right, and the selected drone's details below" width="2400" height="1350" loading="lazy">
+			<img class="for-dark" src="img/gcs_dark.jpg?v=20261216b" alt="Control screen in dark theme: one drone selected, showing voltage, altitude and speed" width="2400" height="1350" loading="lazy">
 		</div>
 		<figcaption>Simulated drones in test mode (not real operation records).</figcaption>
 	</figure>
@@ -1076,8 +1101,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	const motion = matchMedia('(prefers-reduced-motion: reduce)');
 	const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	const LOOKS = {
-		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261215' },
-		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261215' },
+		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261216b' },
+		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261216b' },
 	};
 	const fail = () => { stage.dataset.ready = 'fail'; document.getElementById('kit').hidden = true; };
 
