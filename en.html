@@ -223,12 +223,6 @@ main > section:not(.hero) { padding-block: clamp(72px, 8vw, 128px); }
 .gcs, .scope, .company, footer { background: var(--paper); color: var(--ink); }
 .gcs .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); }
 .frame { outline: 1px solid var(--rule); }
-/* 관제 화면은 3D 기체처럼 살짝 비스듬히 놓는다 */
-.shot { perspective: 1800px; }
-.shot .frame { transform: rotateY(-9deg) rotateX(4deg) rotateZ(.6deg); transform-origin: 40% 50%; box-shadow: 28px 34px 60px -28px color-mix(in srgb, var(--ink) 38%, transparent); transition: transform .6s cubic-bezier(.23, 1, .32, 1); }
-@media (hover: hover) and (pointer: fine) { .shot:hover .frame { transform: rotateY(-4deg) rotateX(2deg); } }
-@media (max-width: 760px) { .shot .frame { transform: rotateY(-5deg) rotateX(2deg); } }
-@media (prefers-reduced-motion: reduce) { .shot .frame { transition: none; } }
 .features { align-self: center; }
 .features > div + div { margin-top: 24px; }
 .features h3, .flow strong { font-size: 21px; }
@@ -553,8 +547,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	</div>
 	<figure class="shot">
 		<div class="frame">
-			<img class="for-light" src="img/gcs_light.jpg?v=20261216c" alt="Control screen in light theme: several drones on a map, the drone list on the left, a per-drone status log on the right, and the selected drone's details and command buttons below" width="2400" height="1350" loading="lazy">
-			<img class="for-dark" src="img/gcs_dark.jpg?v=20261216c" alt="Control screen in dark theme: one drone selected, showing voltage, altitude and speed" width="2400" height="1350" loading="lazy">
+			<img class="for-light" src="img/gcs_light.jpg?v=20261216d" alt="Control screen in light theme: several drones on a map, the drone list on the left, a per-drone status log on the right, and the selected drone's details and command buttons below" width="2400" height="1350" loading="lazy">
+			<img class="for-dark" src="img/gcs_dark.jpg?v=20261216d" alt="Control screen in dark theme: one drone selected, showing voltage, altitude and speed" width="2400" height="1350" loading="lazy">
 		</div>
 		<figcaption>Simulated drones in test mode (not real operation records).</figcaption>
 	</figure>
@@ -1107,8 +1101,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	const motion = matchMedia('(prefers-reduced-motion: reduce)');
 	const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	const LOOKS = {
-		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261216c' },
-		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261216c' },
+		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261216d' },
+		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261216d' },
 	};
 	const fail = () => { stage.dataset.ready = 'fail'; document.getElementById('kit').hidden = true; };
 
