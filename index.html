@@ -547,8 +547,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	</div>
 	<figure class="shot">
 		<div class="frame">
-			<img class="for-light" src="img/gcs_light.jpg?v=20261216d" alt="밝은 테마의 관제 화면. 지도 위에 여러 기체가 있고 왼쪽에 기체 목록, 오른쪽에 기체별 상태 기록, 아래에 고른 기체의 정보와 명령 버튼이 있다" width="2400" height="1350" loading="lazy">
-			<img class="for-dark" src="img/gcs_dark.jpg?v=20261216d" alt="어두운 테마의 관제 화면. 기체 한 대를 골라 전압, 고도, 속도를 보는 모습" width="2400" height="1350" loading="lazy">
+			<img class="for-light" src="img/gcs_light.jpg?v=20261216e" alt="밝은 테마의 관제 화면. 비스듬히 기운 지도 위에 여러 기체가 고도와 함께 3D로 떠 있고 왼쪽에 기체 목록, 오른쪽에 기체별 상태 기록, 아래에 고른 기체의 정보와 명령 버튼이 있다" width="2400" height="1350" loading="lazy">
+			<img class="for-dark" src="img/gcs_dark.jpg?v=20261216e" alt="어두운 테마의 관제 화면. 비스듬히 기운 지도 위 3D 기체 가운데 한 대를 골라 전압, 고도, 속도를 보는 모습" width="2400" height="1350" loading="lazy">
 		</div>
 		<figcaption>가상 기체 테스트 화면(실제 운용 기록 아님).</figcaption>
 	</figure>
@@ -1101,8 +1101,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	const motion = matchMedia('(prefers-reduced-motion: reduce)');
 	const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	const LOOKS = {
-		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261216d' },
-		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261216d' },
+		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261216e' },
+		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261216e' },
 	};
 	const fail = () => { stage.dataset.ready = 'fail'; document.getElementById('kit').hidden = true; };
 

@@ -46,7 +46,7 @@ try {
   await s('Emulation.setDeviceMetricsOverride', { width: 1600, height: 900, deviceScaleFactor: 1.5, mobile: false })
   await s('Page.navigate', { url: URL_ })
   await sleep(1500)
-  await run(`localStorage.setItem('ndugcs.uiMode', 'normal'); true`) // 최신 「일반」 화면 모드
+  await run(`localStorage.setItem('ndugcs.uiMode', 'normal'); localStorage.setItem('ndu-gcs.map-drone-icon.v1', 'model3d'); true`) // 최신 「일반」 화면 모드, 지도 드론 아이콘은 「3D 기체」
   await s('Page.reload')
   await sleep(9000)
 
@@ -103,6 +103,7 @@ try {
   if (!await run(`(() => { const c = [...document.querySelectorAll('*')].find(e => !e.children.length && /^G\\d+D\\d+$/.test(e.textContent.trim())); c && c.click(); return !!c })()`)) throw new Error('기체 목록을 못 찾음')
   await sleep(1500)
   if (await run(`!!document.querySelector('[role=menu], .command_menu')`)) throw new Error('명령 메뉴가 열려 있음')
+  if (!await run(`!!document.querySelector('.map_drone_3d, [class*="map_drone_3d"]')`)) throw new Error('지도에 3D 기체 아이콘이 없음')
   await shot('LITE', 'gcs_light')
   await shot('DARK', 'gcs_dark')
 } finally {

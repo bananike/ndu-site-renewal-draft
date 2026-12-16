@@ -547,8 +547,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	</div>
 	<figure class="shot">
 		<div class="frame">
-			<img class="for-light" src="img/gcs_light.jpg?v=20261216d" alt="Control screen in light theme: several drones on a map, the drone list on the left, a per-drone status log on the right, and the selected drone's details and command buttons below" width="2400" height="1350" loading="lazy">
-			<img class="for-dark" src="img/gcs_dark.jpg?v=20261216d" alt="Control screen in dark theme: one drone selected, showing voltage, altitude and speed" width="2400" height="1350" loading="lazy">
+			<img class="for-light" src="img/gcs_light.jpg?v=20261216e" alt="Control screen in light theme: several 3D drones with altitude labels on a tilted map, the drone list on the left, a per-drone status log on the right, and the selected drone's details and command buttons below" width="2400" height="1350" loading="lazy">
+			<img class="for-dark" src="img/gcs_dark.jpg?v=20261216e" alt="Control screen in dark theme: one of the 3D drones on a tilted map selected, showing voltage, altitude and speed" width="2400" height="1350" loading="lazy">
 		</div>
 		<figcaption>Simulated drones in test mode (not real operation records).</figcaption>
 	</figure>
@@ -1101,8 +1101,8 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	const motion = matchMedia('(prefers-reduced-motion: reduce)');
 	const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	const LOOKS = {
-		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261216d' },
-		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261216d' },
+		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261216e' },
+		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261216e' },
 	};
 	const fail = () => { stage.dataset.ready = 'fail'; document.getElementById('kit').hidden = true; };
 
