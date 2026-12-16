@@ -64,7 +64,7 @@ try {
     await sleep(2500)
     await run(`document.querySelectorAll('[class*="toast"] button, [class*="alert"] button[aria-label*="닫"]').forEach(b => b.click()); true`)
     await sleep(600)
-    if (!await run(`!!document.querySelector('.drone_console_action') && !!document.querySelector('.drone_telemetry_gps dd')`)) throw new Error('가릴 대상(명령 버튼·좌표 칸)을 못 찾음')
+    if (!await run(`!!document.querySelector('.drone_console_action') && !!document.querySelector('.drone_telemetry_gps dd')`)) throw new Error('명령 버튼판이나 가릴 좌표 칸을 못 찾음')
     const { data } = await s('Page.captureScreenshot', { format: 'png' })
     const png = join(profile, `${file}.png`)
     writeFileSync(png, Buffer.from(data, 'base64'))
@@ -74,9 +74,8 @@ try {
   // 두 장 모두 목록 첫 기체(G1D2 같은 번호)를 골라 상세 정보와 명령 버튼이 보이게 한다
   if (!await run(`(() => { const c = [...document.querySelectorAll('*')].find(e => !e.children.length && /^G\\d+D\\d+$/.test(e.textContent.trim())); c && c.click(); return !!c })()`)) throw new Error('기체 목록을 못 찾음')
   await sleep(1500)
-  // 홈페이지 공개용: 명령 버튼판은 비워 두고, 좌표·무선 주파수·무선 모듈 번호는 흐리게 가린다
+  // 홈페이지 공개용: 명령 버튼판은 그대로 보이고, 좌표·무선 주파수·무선 모듈 번호만 흐리게 가린다
   await run(`(() => { const st = document.createElement('style'); st.textContent = \`
-    .drone_console_action { visibility: hidden !important; }
     .drone_telemetry_gps dd, .node_list_frequency, [data-site-blur] { filter: blur(5px) !important; }
   \`; document.head.append(st); return true })()`)
   // 드론 로그의 무선 모듈 번호(SiK-AE29A4 같은 글자)는 클래스가 따로 없어 글자로 찾아 표시한다
