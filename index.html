@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="앤듀소프트는 공공 안전·재난 대응·시설 경비 현장을 위한 드론 기체, 다중 드론 관제 소프트웨어, 기체 간 데이터링크를 함께 개발합니다.">
 <title>앤듀소프트 드론 시스템</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
@@ -13,21 +14,28 @@
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 배치: 글은 왼쪽 정렬, 첫 화면 오른쪽에 돌려 볼 수 있는 기체 3D. 회사 자주색은 버튼·연결선·순서 표시에만 쓴다 */
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: brand · redesign: full · draw: 246e9a
+ * paper: #edf0f2 · accent: #912c42 · display: Pretendard · body: Pretendard · hero: Stage · nav: balanced · footer: mast · signature: 특수드론 회전 모형
+ * axes: light/grotesk-sans/warm · posture: Stage · brand: 앤듀소프트 · fold: unverified · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V4 · weakest: E, place rotation controls outside the moving canvas */
+/* Hallmark · hero-review: in-thread, source only · finish-review: recapture needed, Chrome unavailable */
 :root {
-	--paper: #f2f4f1;
+	--gap: 40px;
+	--scrim: rgb(12 16 20 / .6);
+	--ground: rgb(24 31 38 / .18);
+	--field: #83868a;
+	--paper: #edf0f2;
 	--panel: #ffffff;
 	--ink: #1d2120;
-	--muted: #59615e;
+	--muted: #505962;
 	--rule: #d5dbd6;
 	--brand: #912c42;
 	--brand-fill: #912c42;
 	--brand-hover: #6f2032;
 	--on-brand: #ffffff;
-	--photo: #2b2d2f;
 	--check: #a06a10;
-	--note-bg: #fff6e3;
-	--note-ink: #6b4a10;
+	--note-bg: #f7f5f1;
+	--note-ink: #645846;
 	--sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 	color-scheme: light;
 }
@@ -35,73 +43,115 @@
 	:root:not([data-theme="light"]) {
 		--paper: #141617; --panel: #1b1e20; --ink: #e7ebe8; --muted: #a2aba6; --rule: #30363a;
 		--brand: #d9738a; --brand-fill: #a3374f; --brand-hover: #b84862; --on-brand: #ffffff;
-		--photo: #232527; --check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; color-scheme: dark;
+		--check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; --ground: rgb(0 0 0 / .65); color-scheme: dark;
 	}
 }
 :root[data-theme="dark"] {
 	--paper: #141617; --panel: #1b1e20; --ink: #e7ebe8; --muted: #a2aba6; --rule: #30363a;
 	--brand: #d9738a; --brand-fill: #a3374f; --brand-hover: #b84862; --on-brand: #ffffff;
-	--photo: #232527; --check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; color-scheme: dark;
+	--check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; --ground: rgb(0 0 0 / .65); color-scheme: dark;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.7 var(--sans); word-break: keep-all; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
-.wrap { width: min(1200px, 100%); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
-
-/* 검토 표시 */
-.check { text-decoration: underline dashed var(--check); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-.draftbar { background: var(--note-bg); color: var(--note-ink); font-size: 14px; }
-.draftbar .wrap { padding-block: 8px; }
-
-/* 머리 */
-.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
-.top .bar { display: flex; align-items: center; gap: 24px; min-height: 68px; }
-.logo img { height: 30px; width: auto; }
 :root[data-theme="dark"] .logo img { filter: brightness(1.6) saturate(.9); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo img { filter: brightness(1.6) saturate(.9); } }
-.nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; }
-.nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
-.nav a:hover { color: var(--ink); }
-.tools { display: flex; gap: 10px; }
-.theme { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
-.theme svg { width: 16px; height: 16px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font: 600 16px/1 var(--sans); text-decoration: none; border: 1.5px solid var(--brand-fill); }
-.btn.solid { background: var(--brand-fill); color: var(--on-brand); }
-.btn.solid:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
-.btn.line { color: var(--brand); border-color: var(--brand); background: transparent; }
-.top .btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 124px; }
+body { margin: 0; font: 400 17px/1.65 var(--sans); color: var(--ink); background: var(--panel); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; min-width: 0; overflow-wrap: break-word; letter-spacing: -.045em; line-height: 1.22; font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(32px, 3.5vw, 52px); }
+h3 { font-size: clamp(21px, 1.8vw, 28px); letter-spacing: -.03em; }
+figure, p, dl, dd, ul, ol { margin: 0; }
+p { color: var(--muted); text-wrap: pretty; }
+img { width: 100%; height: auto; display: block; }
+a, button { color: inherit; text-underline-offset: .3em; }
+button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: fixed; z-index: 12; padding: 12px; background: var(--panel); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.wrap { width: 90%; max-width: 1360px; margin-inline: auto; }
+.check { text-decoration: underline dashed var(--check); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.top { background: var(--paper); position: sticky; top: 0; z-index: 10; }
+.bar, .nav, .tools, .actions, .show .wrap, .rotation { display: flex; align-items: center; }
+.bar { justify-content: space-between; min-height: 88px; }
+.logo img { width: 88px; }
+.nav { gap: clamp(24px, 3.6vw, 64px); font-weight: 600; }
+.nav a, .tools a { white-space: nowrap; display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.tools { gap: 16px; }
+.tools a { color: var(--brand); font-weight: 700; min-width: 44px; justify-content: center; }
+.theme { display: grid; place-items: center; width: 44px; height: 44px; }
+.theme svg { width: 22px; }
+#themeLabel { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: clip; }
+.actions { gap: 24px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; text-decoration: none; background: var(--brand-fill); color: var(--on-brand); font-size: 16px; font-weight: 600; border-radius: 4px; }
+.inquiry { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; font-size: 15px; }
+.inquiry:hover { color: var(--brand); }
+.btn.line { background: none; color: var(--ink); padding: 0; text-decoration: underline; }
+.nav a:hover, .theme:hover, .btn.line:hover, .rotation button:hover, .ask .x:hover { color: var(--brand); }
+.tools a:hover { text-decoration: underline; }
+.tools .lang { color: var(--ink); font-weight: 600; }
+html[lang="en"] :is(h1, h2, h3) { letter-spacing: -.025em; }
+html[lang="en"] .hero .headline-line { white-space: normal; }
+@media (min-width: 961px) { html[lang="en"] .hero h1 { font-size: min(4vw, 68px); } }
+@media (max-width: 960px) { html[lang="en"] .nav { font-size: 14px; } }
+.btn:not(.line):hover { background: var(--brand-hover); }
+button:active, a:active { opacity: .85; }
 
-/* 전시 안내 띠 */
-.show { border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
-.show .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.show strong { color: var(--ink); font-weight: 600; }
+.hero { background: var(--paper); color: var(--ink); }
+.hero { overflow: clip; }
+.hero h1 .headline-line, .hero .wrap > div > p, .hero .actions { transform-origin: 0 100%; will-change: transform, opacity; }
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+	.hero-track { height: calc(200svh - 88px); }
+	.hero { position: sticky; top: 88px; }
+	.hero .wrap { min-height: calc(100svh - 88px); }
+}
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; min-height: clamp(560px, calc(100svh - 160px), 820px); padding-block: 24px 40px; }
+.hero .wrap > div { position: relative; z-index: 1; }
+.headline-line { display: inline-block; max-width: 100%; }
+.hero h1 { font-size: min(4.3vw, 78px); line-height: 1.12; letter-spacing: -.055em; }
+.hero .headline-line { white-space: nowrap; }
+.hero p { font-size: clamp(17px, 1.3vw, 20px); margin-block: 32px 44px; max-width: 23em; }
+.viewer { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 24px; margin-inline: clamp(-56px, -3vw, -16px) calc((min(90vw, 1360px) - 100vw) / 2); padding-inline-end: calc((100vw - min(90vw, 1360px)) / 2); }
+.stage { position: relative; aspect-ratio: 1.3; grid-column: 1 / -1; }
+.stage.live canvas { -webkit-mask-image: radial-gradient(closest-side at 50% 50%, var(--ink) 70%, transparent); mask-image: radial-gradient(closest-side at 50% 50%, var(--ink) 70%, transparent); }
+.stage canvas, .stage .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage.live { cursor: grab; }
+.stage.live canvas { touch-action: pan-y; }
+.stage.live:active { cursor: grabbing; }
+.stage.live .fallback, .stage:not(.live) + .rotation { display: none; }
+.rotation { grid-row: 2; grid-column: 2; gap: 16px; color: var(--muted); font-size: 14px; }
+.rotation button { min-height: 44px; color: var(--ink); text-decoration: underline; }
+.viewer figcaption { grid-row: 2; grid-column: 1; margin-top: 0; }
+figcaption, .chain-note { color: var(--muted); font-size: 14px; margin-top: 12px; }
 
-/* 첫 화면 */
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 56px 72px; }
-.hero h1 .nw { white-space: nowrap; }
-.hero h1 { margin: 0 0 22px; font-size: clamp(30px, 4.1vw, 54px); line-height: 1.18; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
-.hero p { margin: 0 0 32px; max-width: 34em; color: var(--muted); font-size: 19px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.viewer { position: relative; margin: 0; }
-.stage { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--panel), var(--paper) 72%); border: 1px solid var(--rule); touch-action: none; cursor: grab; }
-.stage:active { cursor: grabbing; }
-.stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
-.stage .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--photo); }
-.stage.live .fallback { display: none; }
-.stage .hint { position: absolute; left: 16px; bottom: 14px; font-size: 13px; color: var(--muted); pointer-events: none; }
-.stage:not(.live) .hint { display: none; }
-.viewer figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
-
-/* 연결 구조 */
-.link { background: var(--panel); border-block: 1px solid var(--rule); }
-.link .wrap { padding-block: 88px; }
-.head { max-width: 40em; margin-bottom: 44px; }
-.head h2 { margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.3; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
-.head p { margin: 0; color: var(--muted); }
-.chain { width: 100%; height: auto; overflow: visible; }
+.show { border-bottom: 1px solid var(--rule); }
+.show .wrap { padding-block: 24px; gap: var(--gap); color: var(--muted); font-size: 16px; }
+.show strong { color: var(--brand); font-size: 19px; }
+.draftbar { padding-block: 12px; color: var(--note-ink); background: var(--note-bg); font-size: 14px; }
+@media (max-width: 960px) {
+	:root { --gap: 24px; }
+	.bar { flex-wrap: wrap; min-height: 64px; }
+	.logo img { width: 68px; }
+	.tools { min-height: 60px; }
+	.nav { order: 3; width: 100%; justify-content: space-between; gap: 4px; font-size: clamp(14px, 4vw, 17px); }
+	.hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 44px 32px; min-height: 0; }
+	.hero h1 { font-size: min(9.6vw, 56px); }
+	.hero .headline-line { white-space: normal; }
+	.hero p { margin-block: 20px 28px; max-width: 30em; }
+	.viewer { margin-inline: -5vw; padding-inline: 5vw; }
+	.show .wrap { align-items: start; flex-direction: column; gap: 4px; }
+}
+@media (max-width: 520px) {
+	.actions { gap: 16px; }
+	.btn { padding-inline: 16px; font-size: 15px; min-height: 48px; }
+	.hero p { font-size: 16px; }
+	.viewer { grid-template-columns: minmax(0, 1fr); }
+	.viewer figcaption { grid-row: 3; font-size: 13px; }
+	.rotation { grid-column: 1; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.chain { display: block; width: 100%; height: auto; overflow: clip; }
 .chain .mesh { fill: none; stroke: var(--muted); stroke-width: .7; }
 .chain .range { fill: color-mix(in srgb, var(--brand) 6%, transparent); stroke: var(--brand); stroke-width: 1; stroke-dasharray: 3 5; opacity: .55; }
 .chain .drop { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
@@ -118,32 +168,18 @@ a { color: inherit; }
 .chain .wire-glow { fill: none; stroke: var(--brand); stroke-width: 9; opacity: .12; stroke-linejoin: round; }
 .chain .wire { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-dasharray: 8 7; stroke-linejoin: round; }
 .chain .packet { fill: var(--brand); }
+.chain .packet.back { fill: var(--panel); stroke: var(--brand); stroke-width: 1.6; }
+.chain .wire { animation: chain-flow .9s linear infinite; }
+.chain .wire.direct { stroke-width: 2.2; }
+@keyframes chain-flow { to { stroke-dashoffset: -15; } }
 .chain .quad .arm { stroke: var(--ink); stroke-width: 2; }
 .chain .quad .rotor { fill: none; stroke: var(--ink); stroke-width: 1.3; }
 .chain .quad .hub { stroke: var(--ink); stroke-width: 1.4; }
 .chain .quad .body { fill: var(--panel); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
-.chain text { font: 650 17px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 6px; stroke-linejoin: round; }
-.chain .sub { font-weight: 400; font-size: 14px; fill: var(--muted); }
+.chain text { font: 650 21px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 6px; stroke-linejoin: round; }
+.chain .sub { font-weight: 400; font-size: 18px; fill: var(--muted); }
 .chain .warn { fill: var(--brand); font-weight: 600; }
 .chain .relay { fill: var(--brand); font-weight: 600; }
-@media (prefers-reduced-motion: no-preference) {
-	.chain .wire { animation: flow 1.4s linear infinite; }
-	@keyframes flow { to { stroke-dashoffset: -30; } }
-}
-@media (prefers-reduced-motion: reduce) { .chain .packet { display: none; } }
-.chain-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-.chain-mobile { display: none; }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; border-top: 2px solid var(--ink); }
-.trio > div { padding: 22px 28px 4px 0; }
-.trio > div + div { padding-left: 28px; border-left: 1px solid var(--rule); }
-.trio h3 { margin: 0 0 4px; font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
-.trio .kind { margin: 0 0 12px; color: var(--brand); font-weight: 600; font-size: 15px; }
-.trio p { margin: 0; color: var(--muted); font-size: 16px; }
-
-/* GCS */
-.gcs .wrap { padding-block: 96px; }
-.shot { margin: 0; }
-.shot .frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: var(--panel); box-shadow: 0 30px 60px -44px rgb(0 0 0 / .55); }
 .shot .for-dark { display: none; }
 :root[data-theme="dark"] .shot .for-dark { display: block; }
 :root[data-theme="dark"] .shot .for-light { display: none; }
@@ -151,140 +187,178 @@ a { color: inherit; }
 	:root:not([data-theme="light"]) .shot .for-dark { display: block; }
 	:root:not([data-theme="light"]) .shot .for-light { display: none; }
 }
-.shot figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
-.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
-.features h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
-.features p { margin: 0; font-size: 15px; color: var(--muted); }
-.flow { margin: 56px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: step; }
-.flow li { counter-increment: step; padding: 18px 24px 18px 0; border-top: 2px solid var(--brand); }
-.flow li + li { padding-left: 24px; }
-.flow li::before { content: counter(step); display: block; font-weight: 800; color: var(--brand); font-size: 15px; margin-bottom: 4px; }
-.flow strong { display: block; font-size: 18px; }
-.flow span { color: var(--muted); font-size: 15px; }
 
-/* 특수드론: 바탕은 밝게, 사진만 짙은 판 */
-.drone .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 88px; border-top: 1px solid var(--rule); }
-.drone figure { margin: 0; background: var(--photo); border-radius: 10px; overflow: hidden; }
-.drone figcaption { padding: 10px 16px; font-size: 13px; color: #b9c0bc; }
-.spec { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; border-top: 2px solid var(--ink); padding-top: 22px; }
-.spec dt { color: var(--muted); font-size: 15px; }
-.spec dd { margin: 0; font-weight: 500; }
-.status { display: inline-block; margin-top: 26px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 4px; font-size: 14px; }
-
-/* 적용 분야 */
-.uses { background: var(--panel); border-block: 1px solid var(--rule); }
-.uses .wrap { padding-block: 88px; }
-.uselist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
-.uselist article { padding: 22px 28px 0 0; }
-.uselist article + article { padding-left: 28px; border-left: 1px solid var(--rule); }
-.uselist h3 { margin: 0 0 8px; font-size: 21px; }
-.uselist p { margin: 0; color: var(--muted); font-size: 16px; }
-.note { margin-top: 26px; font-size: 14px; color: var(--muted); }
-
-/* 제공 범위 */
-.scope .wrap { padding-block: 88px; }
-.scopelist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.scopelist section { padding: 0 28px 0 0; }
-.scopelist section + section { padding-left: 28px; border-left: 1px solid var(--rule); }
-.scopelist h3 { margin: 0 0 10px; font-size: 18px; }
-.scopelist ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 16px; }
-.scopelist li + li { margin-top: 6px; }
-
-/* 운용 환경 */
-.env { background: var(--panel); border-block: 1px solid var(--rule); }
-.env .wrap { padding-block: 80px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; }
-.env ul { margin: 0; padding: 0; list-style: none; }
-.env li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.env li strong { display: block; }
-.env li span { color: var(--muted); font-size: 16px; }
-
-/* 회사·문의 */
-.company .wrap { padding-block: 88px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
-.company h2 { margin: 0 0 14px; font-size: 28px; letter-spacing: -0.02em; }
-.company p { margin: 0 0 14px; color: var(--muted); }
-.contact { background: var(--brand-fill); color: var(--on-brand); border-radius: 10px; padding: 36px; }
-.contact h2 { color: var(--on-brand); }
-.contact p { color: rgb(255 255 255 / .85); }
-.contact .btn { background: #fff; color: #912c42; border-color: #fff; margin-top: 8px; }
-.contact dl { margin: 22px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; }
-.contact dt { color: rgb(255 255 255 / .72); }
-.contact dd { margin: 0; }
-.contact .check { text-decoration-color: rgb(255 255 255 / .75); }
-footer { border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
-footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
-
-/* 좁은 화면: 메뉴는 아래 줄로 내려 옆으로 넘기고, 테마·문의 버튼은 남긴다 */
-@media (max-width: 960px) {
-	.top .bar { flex-wrap: wrap; gap: 12px; }
-	.tools { margin-left: auto; }
-	.nav { order: 3; width: 100%; margin: 0; gap: 20px; overflow-x: auto; padding: 0 0 10px; scrollbar-width: none; }
-	.hero .wrap, .drone .wrap, .env .wrap, .company .wrap { grid-template-columns: 1fr; gap: 32px; }
-	.hero .wrap { padding-block: 36px 56px; }
-	.features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.uselist, .scopelist { grid-template-columns: 1fr; }
-	.uselist article, .uselist article + article, .scopelist section, .scopelist section + section { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+/* 관제 장비와 중계 경로 */
+main > section:not(.hero) { padding-block: clamp(72px, 8vw, 128px); }
+.head p, .company p { margin-top: 16px; max-width: 32em; }
+.link .wrap, .gcs .wrap, .drone .wrap, .uses .wrap, .env .wrap, .company .wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: var(--gap);
 }
-@media (max-width: 640px) {
-	body { font-size: 16px; }
-	.theme span { display: none; }
-	.trio, .flow { grid-template-columns: 1fr; }
-	.trio > div, .trio > div + div { padding: 18px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
-	.flow li, .flow li + li { padding-left: 0; }
-	.features { grid-template-columns: 1fr; gap: 18px; }
+.link .head, .gcs .head { grid-column: 1 / -1; }
+.link .chain-wrap { grid-row: 2; grid-column: 2; align-self: center; }
+.chain-note { grid-column: 2; grid-row: 3; margin: 0; }
+.chain-mobile { display: none; }
+.trio { grid-row: 2 / 4; }
+.trio > div { padding-block: 20px; border-top: 1px solid var(--rule); }
+.trio h3, .kind { display: inline; }
+.kind { margin-left: 8px; font-size: 16px; color: var(--brand); }
+.trio p:last-child, .features p { margin-top: 8px; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { .chain .packet { display: none; } .chain .wire { animation: none; } }
+
+/* 관제 화면과 운용 순서 */
+.gcs, .scope, .company, footer { background: var(--paper); color: var(--ink); }
+.gcs .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); }
+.frame { outline: 1px solid var(--rule); }
+.features { align-self: center; }
+.features > div + div { margin-top: 24px; }
+.features h3, .flow strong { font-size: 21px; }
+.flow { list-style: decimal-leading-zero inside; grid-column: 1 / -1; padding: 32px 0 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.flow li::marker { color: var(--brand); font-weight: 650; font-variant-numeric: tabular-nums; }
+.flow span { display: block; margin-top: 8px; color: var(--muted); }
+/* 케이스형 관제 장비 모형 */
+.kit { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap); align-items: center; padding-top: 32px; border-top: 1px solid var(--rule); }
+.kit h3 { font-size: 21px; }
+.kit p { margin-top: 8px; max-width: 24em; }
+.kit-view { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 24px; margin: 0; }
+.kit-view .stage { aspect-ratio: 1.5; }
+.kit-view figcaption { grid-row: 2; grid-column: 1; margin-top: 0; }
+@media (max-width: 520px) {
+	.kit-view { grid-template-columns: minmax(0, 1fr); }
+	.kit-view figcaption { grid-row: 3; font-size: 13px; }
+}
+
+/* 특수드론 */
+.drone .wrap {
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	grid-template-areas: "intro photo" "details photo";
+	column-gap: clamp(40px, 6vw, 96px);
+	row-gap: 32px;
+}
+.drone .head { grid-area: intro; align-self: end; }
+.drone .head p { max-width: 25em; text-wrap: balance; }
+.drone .details { grid-area: details; align-self: start; }
+.drone .spec { margin-block: 0 20px; }
+.drone dt { color: var(--muted); font-size: 15px; align-content: center; }
+.drone dd { color: var(--ink); font-weight: 550; text-wrap: pretty; }
+.drone .status { color: var(--brand); font-weight: 600; font-size: 16px; }
+.drone figure { grid-area: photo; align-self: center; }
+.drone .product {
+	display: grid;
+	place-items: center;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	aspect-ratio: 4 / 3;
+	overflow: clip;
+	background: radial-gradient(ellipse at 50% 40%,
+		color-mix(in srgb, var(--panel) 30%, var(--on-brand)),
+		color-mix(in srgb, var(--paper) 44%, var(--on-brand)) 72%,
+		color-mix(in srgb, var(--rule) 70%, var(--on-brand)));
+}
+.drone .product img {
+	/* 투명 여백만 잘라내고 네 프로펠러 끝은 모두 보인다. */
+	width: 124%;
+	max-width: none;
+	grid-area: 1 / 1;
+	filter: drop-shadow(0 12px 12px color-mix(in srgb, var(--ground) 70%, transparent));
+}
+.drone figcaption { text-wrap: pretty; }
+.spec, .contact dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin-block: 32px 16px; border-top: 1px solid var(--ink); }
+dt, dd { padding-block: 16px; border-bottom: 1px solid var(--rule); }
+dt { padding-right: 32px; font-weight: 600; }
+dd { color: var(--muted); }
+main > section.uses { padding-top: 0; }
+.uses .wrap { border-top: 1px solid var(--rule); padding-top: clamp(64px, 7vw, 112px); }
+.uses .head { grid-row: span 2; }
+.uselist article + article { margin-top: 40px; }
+.uselist h3 { font-size: clamp(28px, 2.6vw, 40px); margin-bottom: 8px; }
+.note { color: var(--brand); font-size: 16px; }
+
+/* 시연 범위와 설치 조건 */
+.scopelist { margin-top: 48px; border-top: 1px solid var(--ink); }
+.scopelist section, .env li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap); padding-block: 28px; border-bottom: 1px solid var(--rule); }
+.scopelist ul, .env ul { padding: 0; list-style: none; }
+.scopelist li + li { margin-top: 4px; }
+.env ul { border-top: 1px solid var(--ink); }
+.env li { padding-block: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.env li span, .scopelist li { color: var(--muted); }
+.company .wrap > div:first-child { max-width: 24em; }
+.contact .btn { margin-top: 24px; }
+footer .wrap { border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 32px; color: var(--muted); font-size: 16px; }
+.copyright { margin-left: auto; font-size: 16px; }
+@media (max-width: 1120px) {
+	.link .wrap, .gcs .wrap, .kit { grid-template-columns: minmax(0, 1fr); }
+	.link .chain-wrap, .chain-note, .trio { grid-column: auto; grid-row: auto; }
+	.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+	.features > div + div { margin: 0; }
+}
+@media (max-width: 960px) {
+	.drone .wrap, .uses .wrap, .env .wrap, .company .wrap { grid-template-columns: minmax(0, 1fr); }
+	.company .wrap { gap: 56px; }
+	.uses .head { grid-row: auto; margin-bottom: 16px; }
+	.drone .wrap { grid-template-areas: "intro" "photo" "details"; row-gap: 24px; }
+	.drone .head p { max-width: none; }
+	.drone .product { aspect-ratio: 16 / 9; }
+	.drone .product img { width: 92%; }
+	footer .wrap { flex-direction: column; }
+	.copyright { margin: 0; }
+}
+@media (max-width: 720px) {
+	.drone .product { aspect-ratio: 4 / 3; }
+	.drone .product img { width: 124%; }
+	.drone dt { align-content: start; font-size: 16px; }
 	.chain-wrap { display: none; }
-	.chain-mobile { display: block; margin: 0; padding: 0 0 0 24px; list-style: none; border-left: 3px dashed var(--brand); }
-	.chain-mobile li { position: relative; padding: 0 0 20px; }
-	.chain-mobile li:last-child { padding-bottom: 0; }
-	.chain-mobile li::before { content: ""; position: absolute; left: -34px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ink); }
-	.chain-mobile li:first-child::before { border-radius: 3px; background: var(--ink); }
-	.chain-mobile strong { display: block; }
-	.chain-mobile span { color: var(--muted); font-size: 15px; }
-	.link .wrap, .gcs .wrap, .drone .wrap, .uses .wrap, .scope .wrap, .company .wrap { padding-block: 56px; }
-	.head { margin-bottom: 28px; }
-	.contact { padding: 26px; }
+	.chain-mobile { display: block; padding: 0; list-style: none; }
+	.chain-mobile li { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding-block: 12px; border-bottom: 1px solid var(--rule); font-size: 16px; }
+	.chain-mobile strong { color: var(--brand); }
+	.scopelist section, .env li, .features, .flow { grid-template-columns: minmax(0, 1fr); }
+	.scopelist section, .env li { gap: 12px; }
+	.scopelist { margin-top: 28px; }
+	dt { padding-right: 16px; }
+	body { font-size: 16px; }
 }
 /* 문의 팝업 */
-html:has(.ask[open]) { overflow: hidden; }
-.ask { width: min(640px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
-.ask::backdrop { background: rgb(10 12 12 / .55); }
-.ask header { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; gap: 16px; padding: 24px 28px 16px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+html:has(.ask[open]) { overflow-y: hidden; }
+.ask { scroll-padding-block: 112px 88px; width: min(640px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.ask::backdrop { background: var(--scrim); }
+.ask header { position: sticky; inset-block-start: 0; z-index: 1; display: flex; align-items: flex-start; gap: 16px; padding: 24px 28px 16px; background: var(--panel); border-bottom: 1px solid var(--rule); }
 .ask header h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
 .ask header p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
-.ask .x { margin-left: auto; flex: none; width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.ask .x { margin-left: auto; flex: none; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 4px; background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
 .ask form, .ask .done { padding: 20px 28px 28px; }
-.ask .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.ask .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
 .ask .full { grid-column: 1 / -1; }
-.ask label > span, .ask legend { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.ask label > span, .ask legend { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
 .ask .req::after { content: " *"; color: var(--brand); }
-.ask input[type=text], .ask input[type=tel], .ask input[type=email], .ask select, .ask textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+.ask input[type=text], .ask input[type=tel], .ask input[type=email], .ask select, .ask textarea { width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--field); border-radius: 4px; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); }
 .ask textarea { min-height: 120px; resize: vertical; }
 .ask input:focus-visible, .ask select:focus-visible, .ask textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .ask [aria-invalid=true] { border-color: var(--brand); }
-.ask fieldset { margin: 0; padding: 0; border: 0; }
+.ask fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .ask .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ask .chips label { position: relative; }
 .ask .chips input { position: absolute; opacity: 0; inset: 0; }
-.ask .chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; cursor: pointer; }
+.ask .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 4px; font-size: 15px; cursor: pointer; }
 .ask .chips input:checked + span { border-color: var(--brand-fill); background: var(--brand-fill); color: var(--on-brand); }
 .ask .chips input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
-.ask .agree { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 6px; font-size: 14px; }
-.ask .agree label { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.ask .agree { margin-top: 20px; padding: 16px; border: 1px solid var(--rule); border-radius: 4px; font-size: 14px; }
+.ask .agree label { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 .ask .agree input { width: 20px; height: 20px; accent-color: var(--brand-fill); }
 .ask details { margin-top: 8px; color: var(--muted); }
 .ask summary { cursor: pointer; }
-.ask details ul { margin: 6px 0 0; padding-left: 18px; }
-.ask .err { margin: 14px 0 0; color: var(--brand); font-size: 14px; font-weight: 600; }
-.ask .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+.ask details ul { margin: 8px 0 0; padding-left: 20px; }
+.ask .err { margin: 16px 0 0; color: var(--brand); font-size: 14px; font-weight: 600; }
+.ask .actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
 .ask .actions .btn { cursor: pointer; }
-.ask .draftnote { margin: 14px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--note-bg); color: var(--note-ink); font-size: 13px; }
+.ask .draftnote { margin: 16px 0 0; padding: 12px; border-radius: 4px; background: var(--note-bg); color: var(--note-ink); font-size: 13px; }
 .ask .done h3 { margin: 0 0 8px; font-size: 20px; }
 .ask .done p { margin: 0 0 8px; color: var(--muted); }
 @media (max-width: 640px) {
 	.ask { width: 100%; max-width: none; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; border: 0; }
-	.ask header { padding: 18px 20px 14px; }
-	.ask form, .ask .done { padding: 18px 20px 28px; }
-	.ask .grid { grid-template-columns: 1fr; }
-	.ask .actions { position: sticky; bottom: 0; margin: 22px -20px -28px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--rule); }
+	.ask header { padding: 20px 20px 16px; }
+	.ask form, .ask .done { padding: 20px 20px 28px; }
+	.ask .grid { grid-template-columns: minmax(0, 1fr); }
+	.ask .actions { position: sticky; bottom: 0; margin: 24px -20px -28px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--rule); }
 	.ask .actions .btn { flex: 1; }
 }
 </style>
@@ -297,7 +371,7 @@ html:has(.ask[open]) { overflow: hidden; }
 </head>
 <body>
 
-<div class="draftbar"><div class="wrap">리뉴얼 초안. 점선 밑줄은 회사 확인 필요. 기체 사진은 AI 보정 참고 이미지(실물과 질감·윤곽 차이 있음), 관제 화면은 가상 기체 테스트 화면.</div></div>
+<a class="skip" href="#main">본문 바로가기</a>
 
 <header class="top"><div class="wrap bar">
 	<a class="logo" href="#"><img src="img/ndu_logo.svg" alt="앤듀소프트"></a>
@@ -308,45 +382,50 @@ html:has(.ask[open]) { overflow: hidden; }
 		<a href="#company">회사 소개</a>
 	</nav>
 	<div class="tools">
-		<button class="theme" id="themeBtn" type="button" aria-label="테마 바꾸기">
+		<button class="theme" id="themeBtn" type="button" aria-labelledby="themeLabel">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
 			<span id="themeLabel">어두운 테마</span>
 		</button>
-		<a class="btn solid" href="#contact" data-ask>시연·협력 문의</a>
+		<a class="lang" href="en.html" hreflang="en" lang="en">EN</a>
+		<a href="#contact" data-ask>문의</a>
 	</div>
 </div></header>
+
+<main id="main">
+<div class="hero-track"><section class="hero"><div class="wrap">
+	<div>
+		<h1><span class="headline-line">현장에 필요한 드론,</span><br><span class="headline-line">기체부터 관제·통신까지</span></h1>
+		<p>공공 안전·재난 대응·시설 경비 현장을 위한 드론 기체, 다중 드론 관제 소프트웨어, 기체 간 데이터링크를 함께 개발합니다.</p>
+		<div class="actions">
+			<a class="btn solid" href="#system">드론 시스템 살펴보기</a>
+			<a class="inquiry" href="#contact" data-ask>시연·협력 문의</a>
+		</div>
+	</div>
+	<figure class="viewer">
+		<div class="stage" id="stage" role="img" aria-label="특수드론 참고 이미지">
+			<img class="fallback" src="img/drone_front.jpg" alt="" width="1600" height="1066">
+		</div>
+		<div class="rotation">
+			<span class="hint" id="hint">끌어서 회전</span>
+			<button id="rotate" type="button" aria-controls="stage">자동 회전 멈춤</button>
+		</div>
+		<figcaption>특수드론 <span class="check">(정식 명칭 확인)</span>. 실물 사진을 보고 만든 참고 모형(설계 도면 아님).</figcaption>
+	</figure>
+</div></section></div>
 
 <div class="show"><div class="wrap">
 	<strong>드론쇼코리아 2027 <span class="check">출품 예정</span></strong>
 	<span>2027년 2월 24일~26일, 부산 벡스코 제1전시장. 부스에서 관제 화면 직접 조작 체험.</span>
 </div></div>
 
-<main>
-<section class="hero"><div class="wrap">
-	<div>
-		<h1><span class="nw">현장에 필요한 드론,</span><br><span class="nw">기체부터 관제·통신까지</span></h1>
-		<p>공공 안전·재난 대응·시설 경비 현장을 위한 드론 기체, 다중 드론 관제 소프트웨어, 기체 간 데이터링크를 함께 개발합니다.</p>
-		<div class="actions">
-			<a class="btn solid" href="#system">드론 시스템 살펴보기</a>
-			<a class="btn line" href="#contact" data-ask>시연·협력 문의</a>
-		</div>
-	</div>
-	<figure class="viewer">
-		<div class="stage" id="stage" role="img" aria-label="특수드론 3D 모형. 끌어서 회전">
-			<img class="fallback" src="img/drone_front.jpg" alt="" width="1600" height="1066">
-			<span class="hint" id="hint">끌어서 회전</span>
-		</div>
-		<figcaption>특수드론 <span class="check">(정식 명칭 확인)</span>. 실물 사진 기반 참고 모형(설계 도면 아님).</figcaption>
-	</figure>
-</div></section>
-
+<div class="draftbar"><div class="wrap">리뉴얼 초안. 점선 밑줄은 회사 확인 필요. 기체 사진은 AI 보정 참고 이미지(실물과 질감·윤곽 차이 있음), 관제 화면은 가상 기체 테스트 화면.</div></div>
 <section class="link" id="system"><div class="wrap">
 	<div class="head">
 		<h2>기체·관제·통신, 한 회사에서</h2>
 		<p>셋이 맞물려 동작하도록 처음부터 함께 설계.</p>
 	</div>
 	<div class="chain-wrap">
-	<svg class="chain" viewBox="0 0 1100 360" role="img" aria-label="건물에 막혀 관제 장비와 직접 닿지 않는 기체 3에, 기체 1과 기체 2가 신호를 이어 전달하는 개념도">
+	<svg class="chain" viewBox="0 0 1100 372" role="img" aria-label="관제 장비 한 대가 기체 여러 대와 함께 연결되고, 건물에 막혀 직접 닿지 않는 기체 3에는 기체 1과 기체 2가 신호를 이어 전달하는 개념도">
 		<path class="mesh" style="opacity:0.55" d="M-80.0 349.4L-31.5 350.4M-80.0 349.4L-55.9 328.6M-80.0 349.4L-9.3 329.5M-31.5 350.4L16.9 350.9M-31.5 350.4L-9.3 329.5M16.9 350.9L-9.3 329.5M16.9 350.9L65.4 350.7M16.9 350.9L37.3 329.8M16.9 350.9L83.9 329.7M65.4 350.7L113.8 349.8M65.4 350.7L83.9 329.7M113.8 349.8L83.9 329.7M113.8 349.8L162.3 348.4M113.8 349.8L130.5 329.0M113.8 349.8L177.1 327.8M162.3 348.4L210.8 346.4M162.3 348.4L177.1 327.8M210.8 346.4L177.1 327.8M210.8 346.4L259.2 343.9M210.8 346.4L223.7 326.2M210.8 346.4L270.3 324.2M259.2 343.9L307.7 341.1M259.2 343.9L270.3 324.2M307.7 341.1L270.3 324.2M307.7 341.1L356.2 338.1M307.7 341.1L316.9 321.9M307.7 341.1L363.6 319.5M356.2 338.1L404.6 335.0M356.2 338.1L363.6 319.5M404.6 335.0L363.6 319.5M404.6 335.0L453.1 331.9M404.6 335.0L410.2 317.0M404.6 335.0L456.8 314.5M453.1 331.9L501.5 329.0M453.1 331.9L456.8 314.5M501.5 329.0L456.8 314.5M501.5 329.0L550.0 326.4M501.5 329.0L503.4 312.1M501.5 329.0L550.0 310.0M550.0 326.4L598.5 324.2M550.0 326.4L550.0 310.0M598.5 324.2L550.0 310.0M598.5 324.2L646.9 322.6M598.5 324.2L596.6 308.3M598.5 324.2L643.2 306.9M646.9 322.6L695.4 321.5M646.9 322.6L643.2 306.9M695.4 321.5L643.2 306.9M695.4 321.5L743.8 321.1M695.4 321.5L689.8 306.0M695.4 321.5L736.4 305.7M743.8 321.1L792.3 321.3M743.8 321.1L736.4 305.7M792.3 321.3L736.4 305.7M792.3 321.3L840.8 322.2M792.3 321.3L783.1 305.9M792.3 321.3L829.7 306.6M840.8 322.2L889.2 323.7M840.8 322.2L829.7 306.6M889.2 323.7L829.7 306.6M889.2 323.7L937.7 325.7M889.2 323.7L876.3 307.8M889.2 323.7L922.9 309.4M937.7 325.7L986.2 328.2M937.7 325.7L922.9 309.4M986.2 328.2L922.9 309.4M986.2 328.2L1034.6 331.0M986.2 328.2L969.5 311.4M986.2 328.2L1016.1 313.7M1034.6 331.0L1083.1 334.0M1034.6 331.0L1016.1 313.7M1083.1 334.0L1016.1 313.7M1083.1 334.0L1131.5 337.2M1083.1 334.0L1062.7 316.2M1083.1 334.0L1109.3 318.7M1131.5 337.2L1180.0 340.2M1131.5 337.2L1109.3 318.7M1180.0 340.2L1109.3 318.7M1180.0 340.2L1155.9 321.2M-55.9 328.6L-9.3 329.5M-55.9 328.6L-31.9 307.2M-9.3 329.5L-31.9 307.2M-9.3 329.5L37.3 329.8M-9.3 329.5L12.9 307.8M-9.3 329.5L57.6 308.0M37.3 329.8L83.9 329.7M37.3 329.8L57.6 308.0M83.9 329.7L57.6 308.0M83.9 329.7L130.5 329.0M83.9 329.7L102.4 307.8M83.9 329.7L147.2 307.3M130.5 329.0L177.1 327.8M130.5 329.0L147.2 307.3M177.1 327.8L147.2 307.3M177.1 327.8L223.7 326.2M177.1 327.8L191.9 306.5M177.1 327.8L236.7 305.4M223.7 326.2L270.3 324.2M223.7 326.2L236.7 305.4M270.3 324.2L236.7 305.4M270.3 324.2L316.9 321.9M270.3 324.2L281.4 304.0M270.3 324.2L326.2 302.5M316.9 321.9L363.6 319.5M316.9 321.9L326.2 302.5M363.6 319.5L326.2 302.5M363.6 319.5L410.2 317.0M363.6 319.5L371.0 300.8M363.6 319.5L415.7 299.0M410.2 317.0L456.8 314.5M410.2 317.0L415.7 299.0M456.8 314.5L415.7 299.0M456.8 314.5L503.4 312.1M456.8 314.5L460.5 297.3M456.8 314.5L505.2 295.6M503.4 312.1L550.0 310.0M503.4 312.1L505.2 295.6M550.0 310.0L505.2 295.6M550.0 310.0L596.6 308.3M550.0 310.0L550.0 294.1M550.0 310.0L594.8 292.8M596.6 308.3L643.2 306.9M596.6 308.3L594.8 292.8M643.2 306.9L594.8 292.8M643.2 306.9L689.8 306.0M643.2 306.9L639.5 291.9M643.2 306.9L684.3 291.2M689.8 306.0L736.4 305.7M689.8 306.0L684.3 291.2M736.4 305.7L684.3 291.2M736.4 305.7L783.1 305.9M736.4 305.7L729.0 290.9M736.4 305.7L773.8 291.1M783.1 305.9L829.7 306.6M783.1 305.9L773.8 291.1M829.7 306.6L773.8 291.1M829.7 306.6L876.3 307.8M829.7 306.6L818.6 291.5M829.7 306.6L863.3 292.4M876.3 307.8L922.9 309.4M876.3 307.8L863.3 292.4M922.9 309.4L863.3 292.4M922.9 309.4L969.5 311.4M922.9 309.4L908.1 293.5M922.9 309.4L952.8 295.0M969.5 311.4L1016.1 313.7M969.5 311.4L952.8 295.0M1016.1 313.7L952.8 295.0M1016.1 313.7L1062.7 316.2M1016.1 313.7L997.6 296.6M1016.1 313.7L1042.4 298.4M1062.7 316.2L1109.3 318.7M1062.7 316.2L1042.4 298.4M1109.3 318.7L1042.4 298.4M1109.3 318.7L1155.9 321.2M1109.3 318.7L1087.1 300.2M1109.3 318.7L1131.9 302.0M1155.9 321.2L1131.9 302.0M-31.9 307.2L12.9 307.8M-31.9 307.2L-7.8 285.3M-31.9 307.2L35.1 285.5M12.9 307.8L57.6 308.0M12.9 307.8L35.1 285.5M57.6 308.0L35.1 285.5M57.6 308.0L102.4 307.8M57.6 308.0L78.0 285.6M57.6 308.0L120.9 285.4M102.4 307.8L147.2 307.3M102.4 307.8L120.9 285.4M147.2 307.3L120.9 285.4M147.2 307.3L191.9 306.5M147.2 307.3L163.8 285.2M147.2 307.3L206.7 284.8M191.9 306.5L236.7 305.4M191.9 306.5L206.7 284.8M236.7 305.4L206.7 284.8M236.7 305.4L281.4 304.0M236.7 305.4L249.6 284.2M236.7 305.4L292.5 283.6M281.4 304.0L326.2 302.5M281.4 304.0L292.5 283.6M326.2 302.5L292.5 283.6M326.2 302.5L371.0 300.8M326.2 302.5L335.4 282.8M326.2 302.5L378.4 282.0M371.0 300.8L415.7 299.0M371.0 300.8L378.4 282.0M415.7 299.0L378.4 282.0M415.7 299.0L460.5 297.3M415.7 299.0L421.3 281.0M415.7 299.0L464.2 280.1M460.5 297.3L505.2 295.6M460.5 297.3L464.2 280.1M505.2 295.6L464.2 280.1M505.2 295.6L550.0 294.1M505.2 295.6L507.1 279.2M505.2 295.6L550.0 278.4M550.0 294.1L594.8 292.8M550.0 294.1L550.0 278.4M594.8 292.8L550.0 278.4M594.8 292.8L639.5 291.9M594.8 292.8L592.9 277.7M594.8 292.8L635.8 277.1M639.5 291.9L684.3 291.2M639.5 291.9L635.8 277.1M684.3 291.2L635.8 277.1M684.3 291.2L729.0 290.9M684.3 291.2L678.7 276.6M684.3 291.2L721.6 276.4M729.0 290.9L773.8 291.1M729.0 290.9L721.6 276.4M773.8 291.1L721.6 276.4M773.8 291.1L818.6 291.5M773.8 291.1L764.6 276.4M773.8 291.1L807.5 276.6M818.6 291.5L863.3 292.4M818.6 291.5L807.5 276.6M863.3 292.4L807.5 276.6M863.3 292.4L908.1 293.5M863.3 292.4L850.4 277.0M863.3 292.4L893.3 277.7M908.1 293.5L952.8 295.0M908.1 293.5L893.3 277.7M952.8 295.0L893.3 277.7M952.8 295.0L997.6 296.6M952.8 295.0L936.2 278.5M952.8 295.0L979.1 279.5M997.6 296.6L1042.4 298.4M997.6 296.6L979.1 279.5M1042.4 298.4L979.1 279.5M1042.4 298.4L1087.1 300.2M1042.4 298.4L1022.0 280.5M1042.4 298.4L1064.9 281.6M1087.1 300.2L1131.9 302.0M1087.1 300.2L1064.9 281.6M1131.9 302.0L1064.9 281.6M1131.9 302.0L1107.8 282.6M-7.8 285.3L35.1 285.5M-7.8 285.3L16.2 263.2M35.1 285.5L16.2 263.2M35.1 285.5L78.0 285.6M35.1 285.5L57.3 263.0M35.1 285.5L98.3 262.8M78.0 285.6L120.9 285.4M78.0 285.6L98.3 262.8M120.9 285.4L98.3 262.8M120.9 285.4L163.8 285.2M120.9 285.4L139.4 262.7M120.9 285.4L180.5 262.6M163.8 285.2L206.7 284.8M163.8 285.2L180.5 262.6M206.7 284.8L180.5 262.6M206.7 284.8L249.6 284.2M206.7 284.8L221.5 262.6M206.7 284.8L262.6 262.8M249.6 284.2L292.5 283.6M249.6 284.2L262.6 262.8M292.5 283.6L262.6 262.8M292.5 283.6L335.4 282.8M292.5 283.6L303.6 262.9M292.5 283.6L344.7 263.0M335.4 282.8L378.4 282.0M335.4 282.8L344.7 263.0M378.4 282.0L344.7 263.0M378.4 282.0L421.3 281.0M378.4 282.0L385.8 263.1M378.4 282.0L426.8 263.0M421.3 281.0L464.2 280.1M421.3 281.0L426.8 263.0M464.2 280.1L426.8 263.0M464.2 280.1L507.1 279.2M464.2 280.1L467.9 263.0M464.2 280.1L508.9 262.8M507.1 279.2L550.0 278.4M507.1 279.2L508.9 262.8M550.0 278.4L508.9 262.8M550.0 278.4L592.9 277.7M550.0 278.4L550.0 262.6M550.0 278.4L591.1 262.4M592.9 277.7L635.8 277.1M592.9 277.7L591.1 262.4M635.8 277.1L591.1 262.4M635.8 277.1L678.7 276.6M635.8 277.1L632.1 262.1M635.8 277.1L673.2 261.8M678.7 276.6L721.6 276.4M678.7 276.6L673.2 261.8M721.6 276.4L673.2 261.8M721.6 276.4L764.6 276.4M721.6 276.4L714.2 261.5M721.6 276.4L755.3 261.3M764.6 276.4L807.5 276.6M764.6 276.4L755.3 261.3M807.5 276.6L755.3 261.3M807.5 276.6L850.4 277.0M807.5 276.6L796.4 261.2M807.5 276.6L837.4 261.2M850.4 277.0L893.3 277.7M850.4 277.0L837.4 261.2M893.3 277.7L837.4 261.2M893.3 277.7L936.2 278.5M893.3 277.7L878.5 261.4M893.3 277.7L919.5 261.7M936.2 278.5L979.1 279.5M936.2 278.5L919.5 261.7M979.1 279.5L919.5 261.7M979.1 279.5L1022.0 280.5M979.1 279.5L960.6 262.0M979.1 279.5L1001.7 262.4M1022.0 280.5L1064.9 281.6M1022.0 280.5L1001.7 262.4M1064.9 281.6L1001.7 262.4M1064.9 281.6L1107.8 282.6M1064.9 281.6L1042.7 262.8M1064.9 281.6L1083.8 263.1M1107.8 282.6L1083.8 263.1"/>
 		<path class="mesh" style="opacity:0.38" d="M16.2 263.2L57.3 263.0M16.2 263.2L40.3 241.2M16.2 263.2L79.5 240.5M57.3 263.0L98.3 262.8M57.3 263.0L79.5 240.5M98.3 262.8L79.5 240.5M98.3 262.8L139.4 262.7M98.3 262.8L118.7 240.0M98.3 262.8L157.9 239.7M139.4 262.7L180.5 262.6M139.4 262.7L157.9 239.7M180.5 262.6L157.9 239.7M180.5 262.6L221.5 262.6M180.5 262.6L197.1 239.8M180.5 262.6L236.3 240.3M221.5 262.6L262.6 262.8M221.5 262.6L236.3 240.3M262.6 262.8L236.3 240.3M262.6 262.8L303.6 262.9M262.6 262.8L275.5 241.1M262.6 262.8L314.7 242.1M303.6 262.9L344.7 263.0M303.6 262.9L314.7 242.1M344.7 263.0L314.7 242.1M344.7 263.0L385.8 263.1M344.7 263.0L354.0 243.1M344.7 263.0L393.2 244.1M385.8 263.1L426.8 263.0M385.8 263.1L393.2 244.1M426.8 263.0L393.2 244.1M426.8 263.0L467.9 263.0M426.8 263.0L432.4 244.9M426.8 263.0L471.6 245.6M467.9 263.0L508.9 262.8M467.9 263.0L471.6 245.6M508.9 262.8L471.6 245.6M508.9 262.8L550.0 262.6M508.9 262.8L510.8 246.2M508.9 262.8L550.0 246.5M550.0 262.6L591.1 262.4M550.0 262.6L550.0 246.5M591.1 262.4L550.0 246.5M591.1 262.4L632.1 262.1M591.1 262.4L589.2 246.6M591.1 262.4L628.4 246.5M632.1 262.1L673.2 261.8M632.1 262.1L628.4 246.5M673.2 261.8L628.4 246.5M673.2 261.8L714.2 261.5M673.2 261.8L667.6 246.2M673.2 261.8L706.8 245.7M714.2 261.5L755.3 261.3M714.2 261.5L706.8 245.7M755.3 261.3L706.8 245.7M755.3 261.3L796.4 261.2M755.3 261.3L746.0 245.2M755.3 261.3L785.3 244.7M796.4 261.2L837.4 261.2M796.4 261.2L785.3 244.7M837.4 261.2L785.3 244.7M837.4 261.2L878.5 261.4M837.4 261.2L824.5 244.3M837.4 261.2L863.7 244.1M878.5 261.4L919.5 261.7M878.5 261.4L863.7 244.1M919.5 261.7L863.7 244.1M919.5 261.7L960.6 262.0M919.5 261.7L902.9 243.9M919.5 261.7L942.1 243.9M960.6 262.0L1001.7 262.4M960.6 262.0L942.1 243.9M1001.7 262.4L942.1 243.9M1001.7 262.4L1042.7 262.8M1001.7 262.4L981.3 243.8M1001.7 262.4L1020.5 243.7M1042.7 262.8L1083.8 263.1M1042.7 262.8L1020.5 243.7M1083.8 263.1L1020.5 243.7M1083.8 263.1L1059.7 243.5M40.3 241.2L79.5 240.5M40.3 241.2L64.3 219.4M79.5 240.5L64.3 219.4M79.5 240.5L118.7 240.0M79.5 240.5L101.7 218.1M79.5 240.5L139.0 217.2M118.7 240.0L157.9 239.7M118.7 240.0L139.0 217.2M157.9 239.7L139.0 217.2M157.9 239.7L197.1 239.8M157.9 239.7L176.4 216.8M157.9 239.7L213.8 217.1M197.1 239.8L236.3 240.3M197.1 239.8L213.8 217.1M236.3 240.3L213.8 217.1M236.3 240.3L275.5 241.1M236.3 240.3L251.1 218.0M236.3 240.3L288.5 219.5M275.5 241.1L314.7 242.1M275.5 241.1L288.5 219.5M314.7 242.1L288.5 219.5M314.7 242.1L354.0 243.1M314.7 242.1L325.8 221.3M314.7 242.1L363.2 223.2M354.0 243.1L393.2 244.1M354.0 243.1L363.2 223.2M393.2 244.1L363.2 223.2M393.2 244.1L432.4 244.9M393.2 244.1L400.6 225.0M393.2 244.1L437.9 226.7M432.4 244.9L471.6 245.6M432.4 244.9L437.9 226.7M471.6 245.6L437.9 226.7M471.6 245.6L510.8 246.2M471.6 245.6L475.3 228.1M471.6 245.6L512.6 229.2M510.8 246.2L550.0 246.5M510.8 246.2L512.6 229.2M550.0 246.5L512.6 229.2M550.0 246.5L589.2 246.6M550.0 246.5L550.0 229.9M550.0 246.5L587.4 230.2M589.2 246.6L628.4 246.5M589.2 246.6L587.4 230.2M628.4 246.5L587.4 230.2M628.4 246.5L667.6 246.2M628.4 246.5L624.7 230.0M628.4 246.5L662.1 229.5M667.6 246.2L706.8 245.7M667.6 246.2L662.1 229.5M706.8 245.7L662.1 229.5M706.8 245.7L746.0 245.2M706.8 245.7L699.4 228.7M706.8 245.7L736.8 227.7M746.0 245.2L785.3 244.7M746.0 245.2L736.8 227.7M785.3 244.7L736.8 227.7M785.3 244.7L824.5 244.3M785.3 244.7L774.2 226.8M785.3 244.7L811.5 226.0M824.5 244.3L863.7 244.1M824.5 244.3L811.5 226.0M863.7 244.1L811.5 226.0M863.7 244.1L902.9 243.9M863.7 244.1L848.9 225.5M863.7 244.1L886.2 225.2M902.9 243.9L942.1 243.9M902.9 243.9L886.2 225.2M942.1 243.9L886.2 225.2M942.1 243.9L981.3 243.8M942.1 243.9L923.6 224.9M942.1 243.9L961.0 224.7M981.3 243.8L1020.5 243.7M981.3 243.8L961.0 224.7M1020.5 243.7L961.0 224.7M1020.5 243.7L1059.7 243.5M1020.5 243.7L998.3 224.3M1020.5 243.7L1035.7 223.8M1059.7 243.5L1035.7 223.8M64.3 219.4L101.7 218.1M64.3 219.4L88.4 198.1M64.3 219.4L123.9 196.3M101.7 218.1L139.0 217.2M101.7 218.1L123.9 196.3M139.0 217.2L123.9 196.3M139.0 217.2L176.4 216.8M139.0 217.2L159.4 195.0M139.0 217.2L194.9 194.4M176.4 216.8L213.8 217.1M176.4 216.8L194.9 194.4M213.8 217.1L194.9 194.4M213.8 217.1L251.1 218.0M213.8 217.1L230.4 194.8M213.8 217.1L265.9 196.1M251.1 218.0L288.5 219.5M251.1 218.0L265.9 196.1M288.5 219.5L265.9 196.1M288.5 219.5L325.8 221.3M288.5 219.5L301.4 198.2M288.5 219.5L336.9 200.7M325.8 221.3L363.2 223.2M325.8 221.3L336.9 200.7M363.2 223.2L336.9 200.7M363.2 223.2L400.6 225.0M363.2 223.2L372.5 203.4M363.2 223.2L408.0 206.0M400.6 225.0L437.9 226.7M400.6 225.0L408.0 206.0M437.9 226.7L408.0 206.0M437.9 226.7L475.3 228.1M437.9 226.7L443.5 208.3M437.9 226.7L479.0 210.3M475.3 228.1L512.6 229.2M475.3 228.1L479.0 210.3M512.6 229.2L479.0 210.3M512.6 229.2L550.0 229.9M512.6 229.2L514.5 211.7M512.6 229.2L550.0 212.7M550.0 229.9L587.4 230.2M550.0 229.9L550.0 212.7M587.4 230.2L550.0 212.7M587.4 230.2L624.7 230.0M587.4 230.2L585.5 213.0M587.4 230.2L621.0 212.7M624.7 230.0L662.1 229.5M624.7 230.0L621.0 212.7M662.1 229.5L621.0 212.7M662.1 229.5L699.4 228.7M662.1 229.5L656.5 211.8M662.1 229.5L692.0 210.5M699.4 228.7L736.8 227.7M699.4 228.7L692.0 210.5M736.8 227.7L692.0 210.5M736.8 227.7L774.2 226.8M736.8 227.7L727.5 209.0M736.8 227.7L763.1 207.7M774.2 226.8L811.5 226.0M774.2 226.8L763.1 207.7M811.5 226.0L763.1 207.7M811.5 226.0L848.9 225.5M811.5 226.0L798.6 206.6M811.5 226.0L834.1 205.9M848.9 225.5L886.2 225.2M848.9 225.5L834.1 205.9M886.2 225.2L834.1 205.9M886.2 225.2L923.6 224.9M886.2 225.2L869.6 205.6M886.2 225.2L905.1 205.4M923.6 224.9L961.0 224.7M923.6 224.9L905.1 205.4M961.0 224.7L905.1 205.4M961.0 224.7L998.3 224.3M961.0 224.7L940.6 205.2M961.0 224.7L976.1 204.9M998.3 224.3L1035.7 223.8M998.3 224.3L976.1 204.9M1035.7 223.8L976.1 204.9M1035.7 223.8L1011.6 204.2M88.4 198.1L123.9 196.3M88.4 198.1L112.4 177.8M123.9 196.3L112.4 177.8M123.9 196.3L159.4 195.0M123.9 196.3L146.1 175.5M123.9 196.3L179.8 173.9M159.4 195.0L194.9 194.4M159.4 195.0L179.8 173.9M194.9 194.4L179.8 173.9M194.9 194.4L230.4 194.8M194.9 194.4L213.4 173.1M194.9 194.4L247.1 173.5M230.4 194.8L265.9 196.1M230.4 194.8L247.1 173.5M265.9 196.1L247.1 173.5M265.9 196.1L301.4 198.2M265.9 196.1L280.7 175.1M265.9 196.1L314.4 177.6M301.4 198.2L336.9 200.7M301.4 198.2L314.4 177.6M336.9 200.7L314.4 177.6M336.9 200.7L372.5 203.4M336.9 200.7L348.0 180.8M336.9 200.7L381.7 184.1M372.5 203.4L408.0 206.0M372.5 203.4L381.7 184.1M408.0 206.0L381.7 184.1M408.0 206.0L443.5 208.3M408.0 206.0L415.4 187.2M408.0 206.0L449.0 190.0M443.5 208.3L479.0 210.3M443.5 208.3L449.0 190.0M479.0 210.3L449.0 190.0M479.0 210.3L514.5 211.7M479.0 210.3L482.7 192.2M479.0 210.3L516.3 193.9M514.5 211.7L550.0 212.7M514.5 211.7L516.3 193.9M550.0 212.7L516.3 193.9M550.0 212.7L585.5 213.0M550.0 212.7L550.0 194.9M550.0 212.7L583.7 195.2M585.5 213.0L621.0 212.7M585.5 213.0L583.7 195.2M621.0 212.7L583.7 195.2M621.0 212.7L656.5 211.8M621.0 212.7L617.3 194.7M621.0 212.7L651.0 193.5M656.5 211.8L692.0 210.5M656.5 211.8L651.0 193.5M692.0 210.5L651.0 193.5M692.0 210.5L727.5 209.0M692.0 210.5L684.6 191.8M692.0 210.5L718.3 189.9M727.5 209.0L763.1 207.7M727.5 209.0L718.3 189.9M763.1 207.7L718.3 189.9M763.1 207.7L798.6 206.6M763.1 207.7L752.0 188.2M763.1 207.7L785.6 186.9M798.6 206.6L834.1 205.9M798.6 206.6L785.6 186.9M834.1 205.9L785.6 186.9M834.1 205.9L869.6 205.6M834.1 205.9L819.3 186.2M834.1 205.9L852.9 186.0M869.6 205.6L905.1 205.4M869.6 205.6L852.9 186.0M905.1 205.4L852.9 186.0M905.1 205.4L940.6 205.2M905.1 205.4L886.6 185.9M905.1 205.4L920.2 185.9M940.6 205.2L976.1 204.9M940.6 205.2L920.2 185.9M976.1 204.9L920.2 185.9M976.1 204.9L1011.6 204.2M976.1 204.9L953.9 185.6M976.1 204.9L987.6 185.1M1011.6 204.2L987.6 185.1"/>
 		<path class="mesh" style="opacity:0.22" d="M112.4 177.8L146.1 175.5M112.4 177.8L136.5 158.7M112.4 177.8L168.3 156.2M146.1 175.5L179.8 173.9M146.1 175.5L168.3 156.2M179.8 173.9L168.3 156.2M179.8 173.9L213.4 173.1M179.8 173.9L200.1 154.3M179.8 173.9L231.9 153.4M213.4 173.1L247.1 173.5M213.4 173.1L231.9 153.4M247.1 173.5L231.9 153.4M247.1 173.5L280.7 175.1M247.1 173.5L263.7 153.8M247.1 173.5L295.5 155.5M280.7 175.1L314.4 177.6M280.7 175.1L295.5 155.5M314.4 177.6L295.5 155.5M314.4 177.6L348.0 180.8M314.4 177.6L327.3 158.3M314.4 177.6L359.1 161.7M348.0 180.8L381.7 184.1M348.0 180.8L359.1 161.7M381.7 184.1L359.1 161.7M381.7 184.1L415.4 187.2M381.7 184.1L391.0 165.3M381.7 184.1L422.8 168.7M415.4 187.2L449.0 190.0M415.4 187.2L422.8 168.7M449.0 190.0L422.8 168.7M449.0 190.0L482.7 192.2M449.0 190.0L454.6 171.7M449.0 190.0L486.4 174.1M482.7 192.2L516.3 193.9M482.7 192.2L486.4 174.1M516.3 193.9L486.4 174.1M516.3 193.9L550.0 194.9M516.3 193.9L518.2 175.8M516.3 193.9L550.0 176.9M550.0 194.9L583.7 195.2M550.0 194.9L550.0 176.9M583.7 195.2L550.0 176.9M583.7 195.2L617.3 194.7M583.7 195.2L581.8 177.1M583.7 195.2L613.6 176.5M617.3 194.7L651.0 193.5M617.3 194.7L613.6 176.5M651.0 193.5L613.6 176.5M651.0 193.5L684.6 191.8M651.0 193.5L645.4 175.2M651.0 193.5L677.2 173.3M684.6 191.8L718.3 189.9M684.6 191.8L677.2 173.3M718.3 189.9L677.2 173.3M718.3 189.9L752.0 188.2M718.3 189.9L709.0 171.3M718.3 189.9L740.9 169.5M752.0 188.2L785.6 186.9M752.0 188.2L740.9 169.5M785.6 186.9L740.9 169.5M785.6 186.9L819.3 186.2M785.6 186.9L772.7 168.1M785.6 186.9L804.5 167.4M819.3 186.2L852.9 186.0M819.3 186.2L804.5 167.4M852.9 186.0L804.5 167.4M852.9 186.0L886.6 185.9M852.9 186.0L836.3 167.2M852.9 186.0L868.1 167.2M886.6 185.9L920.2 185.9M886.6 185.9L868.1 167.2M920.2 185.9L868.1 167.2M920.2 185.9L953.9 185.6M920.2 185.9L899.9 167.3M920.2 185.9L931.7 167.1M953.9 185.6L987.6 185.1M953.9 185.6L931.7 167.1M987.6 185.1L931.7 167.1M987.6 185.1L963.5 166.5M136.5 158.7L168.3 156.2M136.5 158.7L160.5 140.9M168.3 156.2L160.5 140.9M168.3 156.2L200.1 154.3M168.3 156.2L190.5 138.4M168.3 156.2L220.5 136.6M200.1 154.3L231.9 153.4M200.1 154.3L220.5 136.6M231.9 153.4L220.5 136.6M231.9 153.4L263.7 153.8M231.9 153.4L250.4 135.7M231.9 153.4L280.4 136.1M263.7 153.8L295.5 155.5M263.7 153.8L280.4 136.1M295.5 155.5L280.4 136.1M295.5 155.5L327.3 158.3M295.5 155.5L310.3 137.7M295.5 155.5L340.3 140.5M327.3 158.3L359.1 161.7M327.3 158.3L340.3 140.5M359.1 161.7L340.3 140.5M359.1 161.7L391.0 165.3M359.1 161.7L370.3 143.8M359.1 161.7L400.2 147.3M391.0 165.3L422.8 168.7M391.0 165.3L400.2 147.3M422.8 168.7L400.2 147.3M422.8 168.7L454.6 171.7M422.8 168.7L430.2 150.6M422.8 168.7L460.1 153.5M454.6 171.7L486.4 174.1M454.6 171.7L460.1 153.5M486.4 174.1L460.1 153.5M486.4 174.1L518.2 175.8M486.4 174.1L490.1 155.8M486.4 174.1L520.0 157.5M518.2 175.8L550.0 176.9M518.2 175.8L520.0 157.5M550.0 176.9L520.0 157.5M550.0 176.9L581.8 177.1M550.0 176.9L550.0 158.6M550.0 176.9L580.0 158.9M581.8 177.1L613.6 176.5M581.8 177.1L580.0 158.9M613.6 176.5L580.0 158.9M613.6 176.5L645.4 175.2M613.6 176.5L609.9 158.4M613.6 176.5L639.9 157.2M645.4 175.2L677.2 173.3M645.4 175.2L639.9 157.2M677.2 173.3L639.9 157.2M677.2 173.3L709.0 171.3M677.2 173.3L669.8 155.5M677.2 173.3L699.8 153.6M709.0 171.3L740.9 169.5M709.0 171.3L699.8 153.6M740.9 169.5L699.8 153.6M740.9 169.5L772.7 168.1M740.9 169.5L729.7 151.9M740.9 169.5L759.7 150.6M772.7 168.1L804.5 167.4M772.7 168.1L759.7 150.6M804.5 167.4L759.7 150.6M804.5 167.4L836.3 167.2M804.5 167.4L789.7 149.9M804.5 167.4L819.6 149.6M836.3 167.2L868.1 167.2M836.3 167.2L819.6 149.6M868.1 167.2L819.6 149.6M868.1 167.2L899.9 167.3M868.1 167.2L849.6 149.6M868.1 167.2L879.5 149.5M899.9 167.3L931.7 167.1M899.9 167.3L879.5 149.5M931.7 167.1L879.5 149.5M931.7 167.1L963.5 166.5M931.7 167.1L909.5 149.3M931.7 167.1L939.5 148.7M963.5 166.5L939.5 148.7M160.5 140.9L190.5 138.4M160.5 140.9L184.6 124.4M160.5 140.9L212.7 122.2M190.5 138.4L220.5 136.6M190.5 138.4L212.7 122.2M220.5 136.6L212.7 122.2M220.5 136.6L250.4 135.7M220.5 136.6L240.8 120.6M220.5 136.6L268.9 119.8M250.4 135.7L280.4 136.1M250.4 135.7L268.9 119.8M280.4 136.1L268.9 119.8M280.4 136.1L310.3 137.7M280.4 136.1L297.0 120.2M280.4 136.1L325.1 121.6M310.3 137.7L340.3 140.5M310.3 137.7L325.1 121.6M340.3 140.5L325.1 121.6M340.3 140.5L370.3 143.8M340.3 140.5L353.2 124.0M340.3 140.5L381.4 126.9M370.3 143.8L400.2 147.3M370.3 143.8L381.4 126.9M400.2 147.3L381.4 126.9M400.2 147.3L430.2 150.6M400.2 147.3L409.5 130.0M400.2 147.3L437.6 132.9M430.2 150.6L460.1 153.5M430.2 150.6L437.6 132.9M460.1 153.5L437.6 132.9M460.1 153.5L490.1 155.8M460.1 153.5L465.7 135.4M460.1 153.5L493.8 137.5M490.1 155.8L520.0 157.5M490.1 155.8L493.8 137.5M520.0 157.5L493.8 137.5M520.0 157.5L550.0 158.6M520.0 157.5L521.9 139.1M520.0 157.5L550.0 140.1M550.0 158.6L580.0 158.9M550.0 158.6L550.0 140.1M580.0 158.9L550.0 140.1M580.0 158.9L609.9 158.4M580.0 158.9L578.1 140.5M580.0 158.9L606.2 140.2M609.9 158.4L639.9 157.2M609.9 158.4L606.2 140.2M639.9 157.2L606.2 140.2M639.9 157.2L669.8 155.5M639.9 157.2L634.3 139.3M639.9 157.2L662.4 138.1M669.8 155.5L699.8 153.6M669.8 155.5L662.4 138.1M699.8 153.6L662.4 138.1M699.8 153.6L729.7 151.9M699.8 153.6L690.5 136.6M699.8 153.6L718.6 135.2M729.7 151.9L759.7 150.6M729.7 151.9L718.6 135.2M759.7 150.6L718.6 135.2M759.7 150.6L789.7 149.9M759.7 150.6L746.8 134.1M759.7 150.6L774.9 133.4M789.7 149.9L819.6 149.6M789.7 149.9L774.9 133.4M819.6 149.6L774.9 133.4M819.6 149.6L849.6 149.6M819.6 149.6L803.0 133.0M819.6 149.6L831.1 132.8M849.6 149.6L879.5 149.5M849.6 149.6L831.1 132.8M879.5 149.5L831.1 132.8M879.5 149.5L909.5 149.3M879.5 149.5L859.2 132.5M879.5 149.5L887.3 132.1M909.5 149.3L939.5 148.7M909.5 149.3L887.3 132.1M939.5 148.7L887.3 132.1M939.5 148.7L915.4 131.5M184.6 124.4L212.7 122.2M212.7 122.2L240.8 120.6M240.8 120.6L268.9 119.8M268.9 119.8L297.0 120.2M297.0 120.2L325.1 121.6M325.1 121.6L353.2 124.0M353.2 124.0L381.4 126.9M381.4 126.9L409.5 130.0M409.5 130.0L437.6 132.9M437.6 132.9L465.7 135.4M465.7 135.4L493.8 137.5M493.8 137.5L521.9 139.1M521.9 139.1L550.0 140.1M550.0 140.1L578.1 140.5M578.1 140.5L606.2 140.2M606.2 140.2L634.3 139.3M634.3 139.3L662.4 138.1M662.4 138.1L690.5 136.6M690.5 136.6L718.6 135.2M718.6 135.2L746.8 134.1M746.8 134.1L774.9 133.4M774.9 133.4L803.0 133.0M803.0 133.0L831.1 132.8M831.1 132.8L859.2 132.5M859.2 132.5L887.3 132.1M887.3 132.1L915.4 131.5"/>
@@ -354,6 +433,10 @@ html:has(.ask[open]) { overflow: hidden; }
 		<path class="range" d="M806.6 278.7L802.5 274.2L797.2 269.7L790.7 265.3L783.1 261.1L774.6 257.2L765.4 253.6L755.7 250.5L745.6 247.8L735.3 245.8L724.9 244.3L714.5 243.5L704.3 243.3L694.3 243.8L684.8 244.9L675.8 246.5L667.4 248.7L659.7 251.5L652.9 254.6L647.0 258.1L642.2 262.0L638.6 266.1L636.2 270.3L635.1 274.7L635.5 279.2L637.4 283.6L640.7 287.9L645.5 292.0L651.7 295.9L659.3 299.5L668.2 302.7L678.2 305.5L689.2 307.9L700.8 309.8L713.0 311.1L725.4 311.9L737.8 312.2L749.9 311.9L761.5 311.0L772.2 309.6L781.9 307.7L790.5 305.3L797.6 302.4L803.1 299.2L807.1 295.5L809.4 291.6L810.1 287.5L809.1 283.1Z"/>
 		<path class="range" d="M913.1 154.9L906.0 149.7L898.1 144.6L889.5 139.8L880.4 135.3L871.0 131.1L861.5 127.4L852.1 124.2L842.9 121.5L834.0 119.3L825.7 117.8L817.8 116.9L810.7 116.7L804.2 117.1L798.5 118.2L793.7 119.9L789.6 122.2L786.5 125.0L784.3 128.3L783.1 132.1L782.8 136.2L783.6 140.6L785.4 145.3L788.2 150.3L792.1 155.4L797.0 160.6L802.9 165.8L809.8 170.9L817.5 175.9L826.1 180.6L835.3 184.8L845.0 188.6L855.0 191.8L865.2 194.4L875.3 196.3L885.2 197.4L894.5 197.7L903.2 197.3L910.9 196.2L917.5 194.3L922.8 191.7L926.8 188.5L929.2 184.7L930.2 180.4L929.6 175.7L927.5 170.7L924.0 165.5L919.2 160.2Z"/>
 		<path class="range" d="M201.5 297.4L205.1 290.9L207.3 284.5L207.9 278.3L207.1 272.4L205.0 266.8L201.4 261.8L196.6 257.3L190.6 253.5L183.5 250.5L175.3 248.2L166.2 246.9L156.3 246.4L145.6 246.9L134.4 248.3L122.7 250.5L110.7 253.6L98.6 257.5L86.6 262.0L74.8 267.2L63.5 272.8L52.9 278.9L43.1 285.3L34.5 291.8L27.2 298.5L21.4 305.1L17.2 311.6L14.8 317.9L14.3 323.7L15.6 329.2L18.9 334.0L24.0 338.3L30.8 341.8L39.3 344.6L49.2 346.5L60.3 347.6L72.4 347.9L85.2 347.3L98.5 345.9L111.9 343.7L125.2 340.7L138.2 337.0L150.5 332.6L162.0 327.7L172.5 322.2L181.8 316.4L189.8 310.2L196.3 303.9Z"/>
+		<path class="drop" d="M262.0 107.0L262.0 150.0"/>
+		<ellipse class="foot" cx="262.0" cy="150.0" rx="6.2" ry="2.1"/>
+		<path class="drop" d="M482.0 312.0L482.0 342.0"/>
+		<ellipse class="foot" cx="482.0" cy="342.0" rx="8.8" ry="3"/>
 		<path class="drop" d="M366.1 243.3L366.1 317.5"/>
 		<ellipse class="foot" cx="366.1" cy="317.5" rx="8.6" ry="2.9"/>
 		<path class="drop" d="M721.0 196.9L721.0 278.5"/>
@@ -367,6 +450,8 @@ html:has(.ask[open]) { overflow: hidden; }
 		<path class="gap" d="M130.7 211.2L584.9 140.2"/>
 		<path class="gap gap-far" d="M584.9 140.2L852.6 98.4"/>
 		<path class="block" d="M577.9 133.2L591.9 147.2M591.9 133.2L577.9 147.2"/>
+		<path class="gcsbox-fill" d="M86.1 257.3L160.7 256.9L163.7 226.0L89.1 226.4Z"/>
+		<path class="gcsbox" d="M86.1 257.3L89.1 226.4L163.7 226.0L160.7 256.9M93.0 252.2L95.2 231.4L158.5 231.0L156.6 251.8Z"/>
 		<path class="gcsbox-fill" d="M66.4 309.6L144.2 309.0L160.7 287.1L160.7 256.9L86.1 257.3L66.4 278.1Z"/>
 		<path class="gcsbox" d="M66.4 309.6L144.2 309.0M144.2 309.0L160.7 287.1M66.4 278.1L144.2 277.5M144.2 277.5L160.7 256.9M160.7 256.9L86.1 257.3M86.1 257.3L66.4 278.1M66.4 309.6L66.4 278.1M144.2 309.0L144.2 277.5M160.7 287.1L160.7 256.9"/>
 		<path class="gcsbox-hid" d="M160.7 287.1L86.1 287.5M86.1 287.5L66.4 309.6M86.1 287.5L86.1 257.3"/>
@@ -375,12 +460,26 @@ html:has(.ask[open]) { overflow: hidden; }
 		<path class="wave" d="M140.0 197.6A17 17 0 0 1 140.0 224.8"/>
 		<path class="wire-glow" d="M130.7 211.2L366.1 231.3L721.0 184.9L852.6 98.4"/>
 		<path class="wire" id="relayPath" d="M130.7 211.2L366.1 231.3L721.0 184.9L852.6 98.4"/>
-		<circle class="packet" r="5"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto"><mpath href="#relayPath"/></animateMotion></circle>
+		<path class="wire-glow" d="M130.7 211.2L262.0 96.0"/>
+		<path class="wire direct" id="link4" d="M130.7 211.2L262.0 96.0"/>
+		<path class="wire-glow" d="M130.7 211.2L482.0 300.0"/>
+		<path class="wire direct" id="link5" d="M130.7 211.2L482.0 300.0"/>
+		<circle class="packet" r="5"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite"><mpath href="#relayPath"/></animateMotion></circle>
+		<circle class="packet" r="5"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#relayPath"/></animateMotion></circle>
+		<circle class="packet back" r="3.5"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#relayPath"/></animateMotion></circle>
+		<circle class="packet" r="5"><animateMotion dur="1.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#link4"/></animateMotion></circle>
+		<circle class="packet back" r="3.5"><animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link4"/></animateMotion></circle>
+		<circle class="packet" r="5"><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite"><mpath href="#link5"/></animateMotion></circle>
+		<circle class="packet back" r="3.5"><animateMotion dur="1.8s" begin="1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link5"/></animateMotion></circle>
+		<g class="quad" transform="translate(262.0 96.0) scale(0.92)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
+		<g class="quad" transform="translate(482.0 300.0) scale(1.08)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
 		<g class="quad" transform="translate(366.1 231.3) scale(1.05)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
 		<g class="quad" transform="translate(721.0 184.9) scale(1.04)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
 		<g class="quad" transform="translate(852.6 98.4) scale(0.97)"><path class="arm" d="M0 0L-24 -8M0 0L24 -8M0 0L-24 8M0 0L24 8"/><ellipse class="rotor" cx="-24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M-24 -9v-4"/><ellipse class="rotor" cx="24" cy="-8" rx="13" ry="4.2"/><path class="hub" d="M24 -9v-4"/><ellipse class="rotor" cx="-24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M-24 7v-4"/><ellipse class="rotor" cx="24" cy="8" rx="13" ry="4.2"/><path class="hub" d="M24 7v-4"/><path class="body" d="M-9 -1L0 -6L9 -1L9 4L0 9L-9 4Z M-9 -1L0 4L9 -1 M0 4V9"/></g>
 		<text x="114.4" y="332.5" text-anchor="middle">NDU GCS</text>
-		<text class="sub" x="114.4" y="352.5" text-anchor="middle">관제 장비</text>
+		<text class="sub" x="114.4" y="352.5" text-anchor="middle">관제 장비 한 대로 여러 기체</text>
+		<text x="262.0" y="70.0" text-anchor="middle">기체 4</text>
+		<text x="544.0" y="307.0" text-anchor="start">기체 5</text>
 		<text x="366.1" y="205.3" text-anchor="middle">기체 1</text>
 		<text x="721.0" y="158.9" text-anchor="middle">기체 2</text>
 		<text x="852.6" y="54.4" text-anchor="middle">기체 3</text>
@@ -390,7 +489,8 @@ html:has(.ask[open]) { overflow: hidden; }
 	</svg>
 	</div>
 	<ol class="chain-mobile">
-		<li><strong>NDU GCS</strong><span>관제 장비. 기체 3과는 건물·지형에 막혀 직접 연결 불가.</span></li>
+		<li><strong><abbr>NDU GCS</abbr></strong><span>관제 장비 한 대로 여러 기체를 함께 연결. 기체 3과는 건물·지형에 막혀 직접 연결 불가.</span></li>
+		<li><strong>기체 4·5</strong><span>관제 장비와 직접 연결</span></li>
 		<li><strong>기체 1</strong><span>신호를 이어 전달</span></li>
 		<li><strong>기체 2</strong><span>신호를 이어 전달</span></li>
 		<li><strong>기체 3</strong><span>관제 장비에서 먼 기체</span></li>
@@ -403,7 +503,7 @@ html:has(.ask[open]) { overflow: hidden; }
 			<p>적외선 영상 센서와 임무 컴퓨터를 실은 10인치급 쿼드콥터.</p>
 		</div>
 		<div>
-			<h3><span class="check">NDU GCS</span></h3>
+			<h3><span class="check"><abbr>NDU GCS</abbr></span></h3>
 			<p class="kind">관제 소프트웨어</p>
 			<p>운용자 한 명이 지도 위에서 여러 기체를 보고 명령.</p>
 		</div>
@@ -422,8 +522,8 @@ html:has(.ask[open]) { overflow: hidden; }
 	</div>
 	<figure class="shot">
 		<div class="frame">
-			<img class="for-light" src="img/gcs_light.jpg" alt="밝은 테마의 관제 화면. 지도 위에 여러 기체가 있고 왼쪽에 기체 목록, 오른쪽에 상태 요약이 있다" width="2400" height="1350" loading="lazy">
-			<img class="for-dark" src="img/gcs_dark.jpg" alt="어두운 테마의 관제 화면. 기체 한 대를 골라 전압, 위치, 고도, 속도를 보는 모습" width="2400" height="1350" loading="lazy">
+			<img class="for-light" src="img/gcs_light.jpg?v=20261215" alt="밝은 테마의 관제 화면. 지도 위에 여러 기체가 있고 왼쪽에 기체 목록, 오른쪽에 기체별 상태 기록이 있다" width="2400" height="1350" loading="lazy">
+			<img class="for-dark" src="img/gcs_dark.jpg?v=20261215" alt="어두운 테마의 관제 화면. 기체 한 대를 골라 전압, 위치, 고도, 속도를 보는 모습" width="2400" height="1350" loading="lazy">
 		</div>
 		<figcaption>가상 기체 테스트 화면(실제 운용 기록 아님).</figcaption>
 	</figure>
@@ -438,18 +538,34 @@ html:has(.ask[open]) { overflow: hidden; }
 		<li><strong>명령 지정</strong><span>목적지 지정 또는 귀환 등 명령 선택.</span></li>
 		<li><strong>전송 상태 확인</strong><span>명령 접수 여부 확인. 수신 확인 가능한 명령은 결과까지 표시.</span></li>
 	</ol>
+	<div class="kit" id="kit">
+		<div>
+			<h3>현장으로 들고 가는 관제 장비</h3>
+			<p>화면과 조작부를 운반 케이스 하나에 담은 관제 장비. <span class="check">구성·사양 확인</span></p>
+		</div>
+		<figure class="kit-view">
+			<div class="stage" id="caseStage" role="img" aria-label="케이스형 관제 장비 참고 모형"></div>
+			<div class="rotation">
+				<span class="hint" id="caseHint">끌어서 회전</span>
+				<button id="caseRotate" type="button" aria-controls="caseStage">자동 회전 멈춤</button>
+			</div>
+			<figcaption>케이스형 관제 장비 참고 모형(실물 확정 전 형상, 설계 도면 아님).</figcaption>
+		</figure>
+	</div>
 </div></section>
 
 <section class="drone"><div class="wrap">
+	<div class="head">
+		<h2>특수드론</h2>
+		<p>공공 현장 임무에 맞춘 기체. 관제 소프트웨어·데이터링크와 함께 개발.</p>
+	</div>
 	<figure>
-		<img src="img/drone_side.jpg" alt="무광 회색 몸체에 프로펠러 네 개가 달린 쿼드콥터를 비스듬히 찍은 사진" width="1600" height="1066" loading="lazy">
-		<figcaption>실물 사진을 AI로 보정한 참고 이미지</figcaption>
-	</figure>
-	<div>
-		<div class="head" style="margin-bottom:28px">
-			<h2>특수드론</h2>
-			<p>공공 현장 임무에 맞춘 기체. 관제 소프트웨어·데이터링크와 함께 개발.</p>
+		<div class="product">
+			<img src="img/drone_cutout.png" alt="검은 몸체와 X자형 팔, 프로펠러 네 개, 안테나가 보이는 쿼드콥터" width="1600" height="1066" loading="lazy">
 		</div>
+		<figcaption>실물 촬영본을 바탕으로 AI로 만든 참고 이미지. 프로펠러 등 세부 형상은 실물과 일부 다름.</figcaption>
+	</figure>
+	<div class="details">
 		<dl class="spec">
 			<dt>형태</dt><dd>10인치급 쿼드콥터</dd>
 			<dt>영상 센서</dt><dd>적외선 영상 센서, 글로벌 셔터, 초당 90장</dd>
@@ -495,13 +611,13 @@ html:has(.ask[open]) { overflow: hidden; }
 </div></section>
 
 <section class="env"><div class="wrap">
-	<div class="head" style="margin:0">
+	<div class="head">
 		<h2>운용 장비에 설치해 사용</h2>
 		<p>인터넷 없는 현장 기준 설계. 관제 소프트웨어는 지원 운용 장비에 설치.</p>
 	</div>
 	<ul>
 		<li><strong>설치 환경</strong><span>Windows, macOS, Ubuntu, NVIDIA Jetson <span class="check">(지원 버전 확인)</span></span></li>
-		<li><strong>관제 통신</strong><span>NDULR 관제 통신은 이동통신망·인터넷 불필요.</span></li>
+		<li><strong>관제 통신</strong><span><abbr>NDULR</abbr> 관제 통신은 이동통신망·인터넷 불필요.</span></li>
 		<li><strong>오프라인 지도</strong><span>지역 지도를 미리 저장해 인터넷 없이 사용.</span></li>
 		<li><strong>서버 카메라 영상</strong><span>관제 서버에 연결한 USB 카메라 영상을 별도 창으로 확인.</span></li>
 	</ul>
@@ -510,7 +626,7 @@ html:has(.ask[open]) { overflow: hidden; }
 <section class="company" id="company"><div class="wrap">
 	<div>
 		<h2>앤듀소프트</h2>
-		<p>남양부직포(주) 소프트웨어 사업부, 경기도 성남시 판교. 드론 기체와 관제·통신 소프트웨어 개발, <span class="check">공공기관 운용자 대상 드론 조종 교육</span> 진행.</p>
+		<p>남양부직포(주) 소프트웨어 사업부, 경기도 안산시. 드론 기체와 관제·통신 소프트웨어 개발, <span class="check">공공기관 운용자 대상 드론 조종 교육</span> 진행.</p>
 		<p>웹·업무 시스템 개발도 계속. <span class="check">대기 관리 시스템, 업무용 ERP 등 개발 사례</span>는 별도 페이지에서 소개.</p>
 	</div>
 	<div class="contact" id="contact">
@@ -518,9 +634,9 @@ html:has(.ask[open]) { overflow: hidden; }
 		<p>운용 지역·목적, 예상 기체 수, 보유 장비를 알려 주시면 시연 일정과 검토 방향을 안내해 드립니다.</p>
 		<a class="btn" href="mailto:support@ndusoft.com" data-ask>문의하기</a>
 		<dl>
-			<dt>전화</dt><dd><span class="check">031-698-3891 (변경 예정)</span></dd>
+			<dt>전화</dt><dd><a href="tel:031-8042-3894">031-8042-3894</a></dd>
 			<dt>메일</dt><dd>support@ndusoft.com</dd>
-			<dt>주소</dt><dd><span class="check">경기도 성남시 분당구 판교역로 240 삼환하이펙스 A동 507호 (변경 예정)</span></dd>
+			<dt>주소</dt><dd>경기도 안산시 단원구 산단로68번길 85(초지동)</dd>
 		</dl>
 	</div>
 </div></section>
@@ -529,7 +645,7 @@ html:has(.ask[open]) { overflow: hidden; }
 <footer><div class="wrap">
 	<span>남양부직포(주) 앤듀소프트사업부</span>
 	<span>사업자등록번호 152-85-00666</span>
-	<span>© 2025-2026 NDUSOFT</span>
+	<small class="copyright">© 2025-2026 NDUSOFT</small>
 </div></footer>
 
 <dialog class="ask" id="ask" aria-labelledby="askTitle">
@@ -592,7 +708,11 @@ html:has(.ask[open]) { overflow: hidden; }
 		const root = document.documentElement, btn = document.getElementById('themeBtn'), label = document.getElementById('themeLabel');
 		const mq = matchMedia('(prefers-color-scheme: dark)');
 		const current = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
-		const paint = () => { label.textContent = current() === 'dark' ? '밝은 테마' : '어두운 테마'; window.dispatchEvent(new CustomEvent('ndu-theme', { detail: current() })); };
+		const paint = () => {
+			label.textContent = current() === 'dark' ? '밝은 테마' : '어두운 테마';
+			btn.title = label.textContent;
+			window.dispatchEvent(new CustomEvent('ndu-theme', { detail: current() }));
+		};
 		btn.addEventListener('click', () => {
 			const next = current() === 'dark' ? 'light' : 'dark';
 			root.dataset.theme = next;
@@ -642,6 +762,113 @@ html:has(.ask[open]) { overflow: hidden; }
 		});
 	})();
 </script>
+<script>
+	// 히어로 스크롤: 진행도(0~1)를 계산해 글은 한 줄씩 올려 보내고, 3D 쪽은 window.heroProgress를 읽는다
+	(() => {
+		const track = document.querySelector('.hero-track'), hero = track.querySelector('.hero'), top = document.querySelector('.top'), stage = document.getElementById('stage');
+		const lines = [...hero.querySelectorAll('h1 .headline-line, .wrap > div > p, .actions')];
+		const still = matchMedia('(prefers-reduced-motion: reduce)');
+		const clamp = v => Math.min(1, Math.max(0, v));
+		const viewer = hero.querySelector('.viewer');
+		let queued = false, dx = 0;
+		// 기체를 히어로 가운데로 옮길 거리: 옮기기 전 위치로 잰다
+		const measure = () => {
+			viewer.style.transform = '';
+			const h = hero.getBoundingClientRect(), st = stage.getBoundingClientRect();
+			dx = (h.left + h.width / 2) - (st.left + st.width / 2);
+		};
+		const update = () => {
+			queued = false;
+			if (still.matches) {
+				window.heroProgress = 0;
+				lines.forEach(l => { l.style.transform = l.style.opacity = l.style.pointerEvents = ''; });
+				viewer.style.transform = '';
+				return;
+			}
+			const r = track.getBoundingClientRect();
+			const pinned = getComputedStyle(hero).position === 'sticky';
+			// 고정하지 않는 좁은 화면: 기체 영역 윗변이 머리글 아래에 닿을 때 끝(이륙이 화면 안에서 보이게)
+			const span = pinned ? r.height - hero.offsetHeight : stage.getBoundingClientRect().top - r.top;
+			const p = clamp((top.offsetHeight - r.top) / Math.max(span, 1));
+			window.heroProgress = p;
+			lines.forEach((l, i) => {
+				const t = clamp((p - i * 0.07) / 0.3);
+				l.style.transform = t ? `translateY(${(-64 * t).toFixed(1)}px) scale(${(1 - 0.14 * t).toFixed(3)})` : '';
+				l.style.opacity = t ? (1 - t).toFixed(3) : '';
+				l.style.pointerEvents = t > 0.85 ? 'none' : '';
+			});
+			// 글이 빠지는 동안 기체가 가운데로 온다(넓은 화면만)
+			const c = pinned ? clamp((p - 0.12) / 0.4) : 0;
+			const k = c * c * (3 - 2 * c);
+			viewer.style.transform = k ? `translateX(${(dx * k).toFixed(1)}px)` : '';
+		};
+		const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+		addEventListener('scroll', ask, { passive: true });
+		addEventListener('resize', () => { measure(); ask(); });
+		still.addEventListener('change', ask);
+
+		// 넓은 화면(히어로 고정)에서는 히어로 구간을 한 페이지처럼 넘긴다: 중간에 멈춰 빈 화면이 보이지 않게
+		const pinnedNow = () => getComputedStyle(hero).position === 'sticky';
+		const endY = () => track.getBoundingClientRect().top + scrollY + track.offsetHeight - top.offsetHeight;
+		const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+		let moving = false, quietUntil = 0;
+		const run = (to, ms) => new Promise(done => {
+			const from = scrollY, t0 = performance.now();
+			const step = now => {
+				const k = Math.min(1, (now - t0) / ms);
+				scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' });
+				if (k < 1) requestAnimationFrame(step); else done();
+			};
+			requestAnimationFrame(step);
+		});
+		const wait = ms => new Promise(r => setTimeout(r, ms));
+		// 여러 구간을 이어서 움직이는 동안은 다른 입력을 받지 않는다
+		const glide = async (...legs) => {
+			moving = true;
+			for (const leg of legs) await (typeof leg === 'number' ? wait(leg) : run(leg[0], leg[1]));
+			moving = false; quietUntil = performance.now() + 450;
+		};
+		// 내려가면 다음 영역까지, 올라가면 맨 위까지. 이미 그 방향 끝이면 false
+		const page = dir => {
+			if (!pinnedNow()) return false;
+			const y = scrollY, end = endY();
+			// 내려갈 때: 고정 구간 끝(글 빠짐·가운데 이동·이륙 시작)까지 → 이륙을 잠깐 보여 주고 → 다음 영역으로
+			const pinEnd = end - hero.offsetHeight;
+			if (dir > 0 && y < pinEnd - 2) { glide([pinEnd, 1100], 120, [end, 650]); return true; }
+			if (dir > 0 && y < end - 2) { glide([end, 750]); return true; }
+			if (dir < 0 && y > 2 && y <= end + 2) { glide([0, 1500]); return true; }
+			return false;
+		};
+		const inZone = () => pinnedNow() && scrollY <= endY() + 2;
+		addEventListener('wheel', e => {
+			if (e.ctrlKey || !inZone()) return;
+			if (moving || performance.now() < quietUntil) { e.preventDefault(); return; }
+			if (Math.abs(e.deltaY) < 2) return;
+			if (page(Math.sign(e.deltaY))) e.preventDefault();
+		}, { passive: false });
+		addEventListener('keydown', e => {
+			if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !inZone()) return;
+			if (e.target.closest('input, textarea, select, button, dialog, [contenteditable]')) return;
+			const down = ['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key) && !(e.key === ' ' && e.shiftKey);
+			const up = ['ArrowUp', 'PageUp', 'Home'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+			if (!down && !up) return;
+			if (moving) { e.preventDefault(); return; }
+			if (page(down ? 1 : -1)) e.preventDefault();
+		});
+		// 스크롤바를 끌다 중간에 놓으면 가까운 쪽으로 붙인다
+		let settle;
+		addEventListener('scroll', () => {
+			clearTimeout(settle);
+			settle = setTimeout(() => {
+				if (moving || !pinnedNow()) return;
+				const y = scrollY, end = endY();
+				if (y > 2 && y < end - 2) glide([y < end / 2 ? 0 : end, 900]);
+			}, 180);
+		}, { passive: true });
+		measure();
+		update();
+	})();
+</script>
 <script type="module">
 	// 특수드론 3D 모형: 끌어서 돌리고, 손을 떼면 천천히 돈다. 3D를 못 쓰면 사진을 그대로 둔다
 	import * as THREE from 'three';
@@ -649,16 +876,18 @@ html:has(.ask[open]) { overflow: hidden; }
 	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 	const stage = document.getElementById('stage');
-	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const motion = matchMedia('(prefers-reduced-motion: reduce)');
+	const rotate = document.getElementById('rotate');
 	const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	const LOOKS = {
-		light: { body: 0xeef0ed, edge: 0x1d2120, key: 1.6, fill: 0.9 },
-		dark: { body: 0x45494c, edge: 0xc9cfcb, key: 2.2, fill: 0.7 },
+		light: { wire: 0x505962, wireA: 0.32, body: 0xc3c9ce, edge: 0x1d2120, key: 1.6, fill: 0.9, grid: 0x1d2120, gridA: 0.3, pad: 0x912c42, shade: 0.22 },
+		dark: { wire: 0xa2aba6, wireA: 0.26, body: 0x636b74, edge: 0xe7ebe8, key: 2.2, fill: 0.7, grid: 0xe7ebe8, gridA: 0.2, pad: 0xd9738a, shade: 0.55 },
 	};
 
 	try {
 		const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 		renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+		renderer.domElement.setAttribute('aria-hidden', 'true');
 		stage.appendChild(renderer.domElement);
 		const scene = new THREE.Scene();
 		const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
@@ -667,38 +896,111 @@ html:has(.ask[open]) { overflow: hidden; }
 		const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(-3, 1.5, -2);
 		scene.add(hemi, key, rim);
 
-		const bodyMat = new THREE.MeshStandardMaterial({ color: 0xeef0ed, roughness: 0.82, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-		const edgeMat = new THREE.LineBasicMaterial({ color: 0x1d2120, transparent: true, opacity: 0.55 });
+		// 와이어프레임: 몸체는 칠하지 않고 깊이만 남겨 뒤쪽 선을 가린다(도면처럼 앞면 선만 보임)
+		const bodyMat = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+		const wireMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.3 });
+		const edgeMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.9 });
+		const gridMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false });
+		const padMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+		const padLineMat = new THREE.LineBasicMaterial({ transparent: true, depthWrite: false });
+		let shadeBase = 0.3, drone = null, shade = null, droneY = 0, droneR = 1;
+		const shadeMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, depthWrite: false });
 		const look = (name) => {
 			const L = LOOKS[name] || LOOKS.light;
-			bodyMat.color.setHex(L.body); edgeMat.color.setHex(L.edge); key.intensity = L.key; hemi.intensity = L.fill;
+			wireMat.color.setHex(L.wire); wireMat.opacity = L.wireA; edgeMat.color.setHex(L.edge); key.intensity = L.key; hemi.intensity = L.fill;
+			gridMat.color.setHex(L.grid); gridMat.opacity = L.gridA;
+			padMat.color.setHex(L.pad); padLineMat.color.setHex(L.pad); shadeBase = L.shade; shadeMat.opacity = L.shade;
+		};
+		// 바닥: 멀어질수록 흐려지는 격자, 이착륙 원, 기체 그림자
+		const makeGround = (r) => {
+			const R = r * 3.4, step = r * 0.3, seg = r * 0.08, pos = [], col = [];
+			const fade = (x, z) => Math.max(0, 1 - Math.hypot(x, z) / R) ** 2;
+			for (let k = -Math.floor(R / step) * step; k <= R; k += step) {
+				for (let t = -R; t < R; t += seg) {
+					for (const [x1, z1, x2, z2] of [[k, t, k, t + seg], [t, k, t + seg, k]]) {
+						const a1 = fade(x1, z1), a2 = fade(x2, z2);
+						if (!a1 && !a2) continue;
+						pos.push(x1, 0, z1, x2, 0, z2); col.push(1, 1, 1, a1, 1, 1, 1, a2);
+					}
+				}
+			}
+			const g = new THREE.BufferGeometry();
+			g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+			g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+			const ground = new THREE.Group();
+			ground.add(new THREE.LineSegments(g, gridMat));
+			const ring = new THREE.Mesh(new THREE.RingGeometry(r * 0.5, r * 0.512, 128), padMat);
+			ring.rotation.x = -Math.PI / 2; ring.position.y = r * 0.002;
+			const ticks = [];
+			for (let i = 0; i < 4; i++) {
+				const a = i * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+				ticks.push(c * r * 0.44, 0, s * r * 0.44, c * r * 0.58, 0, s * r * 0.58);
+			}
+			const tg = new THREE.BufferGeometry();
+			tg.setAttribute('position', new THREE.Float32BufferAttribute(ticks, 3));
+			const tick = new THREE.LineSegments(tg, padLineMat); tick.position.y = r * 0.002;
+			const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+			const cx = cv.getContext('2d'), gr = cx.createRadialGradient(64, 64, 0, 64, 64, 64);
+			gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+			cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+			shadeMat.map = new THREE.CanvasTexture(cv);
+			shade = new THREE.Mesh(new THREE.PlaneGeometry(r * 1.3, r * 1.3), shadeMat);
+			shade.rotation.x = -Math.PI / 2; shade.position.y = r * 0.001;
+			ground.add(shade, ring, tick);
+			return ground;
 		};
 		look(themeNow());
 		addEventListener('ndu-theme', (e) => look(e.detail));
 
 		const controls = new OrbitControls(camera, renderer.domElement);
-		controls.enableDamping = true; controls.enablePan = false;
-		controls.autoRotate = !reduce; controls.autoRotateSpeed = 1.2;
-		controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.75;
+		controls.enablePan = false;
+		controls.enableZoom = false; // 휠은 페이지 스크롤에 양보한다
+		renderer.domElement.style.touchAction = 'pan-y'; // 세로로 밀면 스크롤, 가로로 밀면 회전
+		controls.autoRotateSpeed = 0.8;
+		const setRotation = enabled => {
+			controls.autoRotate = enabled;
+			controls.enableDamping = enabled && !motion.matches;
+			rotate.textContent = enabled ? '자동 회전 멈춤' : '자동 회전 시작';
+		};
+		setRotation(!motion.matches);
+		motion.addEventListener('change', () => setRotation(!motion.matches));
+		rotate.addEventListener('click', () => setRotation(!controls.autoRotate));
+		stage.addEventListener('keydown', event => {
+			if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+			event.preventDefault();
+			setRotation(false);
+			camera.position.sub(controls.target)
+				.applyAxisAngle(camera.up, event.key === 'ArrowLeft' ? -0.2 : 0.2)
+				.add(controls.target);
+			controls.update();
+		});
+		controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.45;
 
 		new GLTFLoader().load('model/ndu_drone.glb', (gltf) => {
 			const root = gltf.scene;
 			root.traverse((o) => {
 				if (!o.isMesh) return;
 				o.material = bodyMat;
-				o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), edgeMat));
+				o.add(new THREE.LineSegments(new THREE.WireframeGeometry(o.geometry), wireMat));
+				o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 24), edgeMat));
 			});
 			// 모형 크기에 맞춰 가운데 놓고 카메라 거리를 잡는다
 			const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
 			root.position.sub(center);
 			scene.add(root);
 			const r = size.length() / 2;
+			// 기체는 바닥에서 조금 떠 있게 둔다
+			const ground = makeGround(r); ground.position.y = -size.y / 2 - r * 0.28; scene.add(ground);
 			camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
-			controls.minDistance = r * 1.4; controls.maxDistance = r * 4.5;
-			camera.position.set(r * 1.6, r * 0.95, r * 2.05);
-			controls.target.set(0, -r * 0.05, 0);
+			controls.minDistance = r * 1.6; controls.maxDistance = r * 4.5;
+			camera.position.set(r * 1.85, r * 1.0, r * 2.35);
+			controls.target.set(0, -r * 0.24, 0);
 			root.traverse((o) => { if (/^Prop_\d/.test(o.name)) props.push(o); });
+			stage.tabIndex = 0;
+			stage.setAttribute('role', 'group');
+			stage.setAttribute('aria-label', '특수드론 3D 모형. 끌거나 좌우 방향키로 회전');
 			stage.classList.add('live');
+			drone = root; droneY = root.position.y; droneR = r;
 			stage.dataset.ready = '1';
 		}, undefined, () => { stage.dataset.ready = 'fail'; });
 
@@ -706,8 +1008,29 @@ html:has(.ask[open]) { overflow: hidden; }
 		const props = [];
 		const DIRS = [1, -1, 1, -1];
 		const MAX = 24, UP = 1.1, DOWN = 2.4;
-		const spin = { phase: 'idle', t: 0, wait: 2.5, hold: 2, v: 0 };		const stepProps = (dt) => {
-			if (reduce || !props.length) return;
+		const spin = { phase: 'idle', t: 0, wait: 2.5, hold: 2, v: 0 };
+		const RUN = 46, TAKEOFF = 0.62, RISE = 1.1, LAND = 1.5;
+		const lift = { t: 0 };
+		let clockT = 0;
+		const stepProps = (dt) => {
+			if (!props.length) return;
+			const p = motion.matches ? 0 : (window.heroProgress || 0);
+			const s = Math.min(p / 0.58, 1);
+			const run = lift.t > 0 ? RUN : RUN * s * s;
+			if (controls.autoRotate) idleSpin(dt);
+			const v = Math.max(controls.autoRotate ? spin.v : 0, run);
+			if (v) props.forEach((q, i) => { q.rotation.y += DIRS[i % 4] * v * dt; });
+			// 이륙: 올라갈수록 빨라지고, 되돌리면 같은 길로 내려와 땅 가까이서 천천히 멈춘다
+			clockT += dt;
+			lift.t = p > TAKEOFF ? Math.min(1, lift.t + dt / RISE) : Math.max(0, lift.t - dt / LAND);
+			const up = droneR * 6 * Math.pow(lift.t, 2.4);
+			const shake = lift.t === 0 && s > 0.45 ? droneR * 0.0025 * s * Math.sin(clockT * 70) : 0;
+			drone.position.y = droneY + up + shake;
+			const away = Math.min(1, up / (droneR * 1.2));
+			shadeMat.opacity = shadeBase * (1 - away);
+			shade.scale.setScalar(1 + away * 0.6);
+		};
+		const idleSpin = (dt) => {
 			spin.t += dt;
 			if (spin.phase === 'idle' && spin.t >= spin.wait) Object.assign(spin, { phase: 'up', t: 0 });
 			if (spin.phase === 'up') {
@@ -721,7 +1044,6 @@ html:has(.ask[open]) { overflow: hidden; }
 				spin.v = MAX * (1 - k) * (1 - k);
 				if (k === 1) Object.assign(spin, { phase: 'idle', t: 0, v: 0, wait: 6 + Math.random() * 6 });
 			}
-			if (spin.v) props.forEach((p, i) => { p.rotation.y += DIRS[i % 4] * spin.v * dt; });
 		};
 
 		const fit = () => {
@@ -737,10 +1059,143 @@ html:has(.ask[open]) { overflow: hidden; }
 			const dt = Math.min(clock.getDelta(), 0.05);
 			if (!seen) return;
 			stepProps(dt);
-			controls.update(); renderer.render(scene, camera);
+			controls.update(dt); renderer.render(scene, camera);
 		});
 	} catch (err) {
 		stage.dataset.ready = 'fail';
+	}
+</script>
+<script type="module">
+	// 케이스형 관제 장비 3D 모형: 기체 모형과 같은 선 그림. 뚜껑 화면에는 관제 화면을 띄운다. 3D를 못 쓰면 칸을 숨긴다
+	import * as THREE from 'three';
+	import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+	const stage = document.getElementById('caseStage');
+	const rotate = document.getElementById('caseRotate');
+	const motion = matchMedia('(prefers-reduced-motion: reduce)');
+	const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+	const LOOKS = {
+		light: { wire: 0x505962, wireA: 0.32, edge: 0x1d2120, grid: 0x1d2120, gridA: 0.3, shade: 0.22, shot: 'img/gcs_light.jpg?v=20261215' },
+		dark: { wire: 0xa2aba6, wireA: 0.26, edge: 0xe7ebe8, grid: 0xe7ebe8, gridA: 0.2, shade: 0.55, shot: 'img/gcs_dark.jpg?v=20261215' },
+	};
+	const fail = () => { stage.dataset.ready = 'fail'; document.getElementById('kit').hidden = true; };
+
+	try {
+		const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+		renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+		renderer.domElement.setAttribute('aria-hidden', 'true');
+		stage.appendChild(renderer.domElement);
+		const scene = new THREE.Scene();
+		const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+		const bodyMat = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+		const wireMat = new THREE.LineBasicMaterial({ transparent: true });
+		const edgeMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.9 });
+		const gridMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false });
+		const shadeMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, depthWrite: false });
+		const screenMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+		const shots = {};
+		const look = (name) => {
+			const L = LOOKS[name] || LOOKS.light;
+			wireMat.color.setHex(L.wire); wireMat.opacity = L.wireA; edgeMat.color.setHex(L.edge);
+			gridMat.color.setHex(L.grid); gridMat.opacity = L.gridA; shadeMat.opacity = L.shade;
+			shots[name] ||= new THREE.TextureLoader().load(L.shot, (t) => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; });
+			screenMat.map = shots[name]; screenMat.needsUpdate = true;
+		};
+		look(themeNow());
+		addEventListener('ndu-theme', (e) => look(e.detail));
+		// 바닥: 멀어질수록 흐려지는 격자와 그림자
+		const makeGround = (r) => {
+			const R = r * 3, step = r * 0.3, seg = r * 0.08, pos = [], col = [];
+			const fade = (x, z) => Math.max(0, 1 - Math.hypot(x, z) / R) ** 2;
+			for (let k = -Math.floor(R / step) * step; k <= R; k += step) {
+				for (let t = -R; t < R; t += seg) {
+					for (const [x1, z1, x2, z2] of [[k, t, k, t + seg], [t, k, t + seg, k]]) {
+						const a1 = fade(x1, z1), a2 = fade(x2, z2);
+						if (!a1 && !a2) continue;
+						pos.push(x1, 0, z1, x2, 0, z2); col.push(1, 1, 1, a1, 1, 1, 1, a2);
+					}
+				}
+			}
+			const g = new THREE.BufferGeometry();
+			g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+			g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+			const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+			const cx = cv.getContext('2d'), gr = cx.createRadialGradient(64, 64, 0, 64, 64, 64);
+			gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+			cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+			shadeMat.map = new THREE.CanvasTexture(cv);
+			const shade = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), shadeMat);
+			shade.rotation.x = -Math.PI / 2; shade.position.y = r * 0.001;
+			const ground = new THREE.Group();
+			ground.add(new THREE.LineSegments(g, gridMat), shade);
+			return ground;
+		};
+
+		const controls = new OrbitControls(camera, renderer.domElement);
+		controls.enablePan = false;
+		controls.enableZoom = false;
+		renderer.domElement.style.touchAction = 'pan-y';
+		controls.autoRotateSpeed = 0.6;
+		controls.minPolarAngle = 0.5; controls.maxPolarAngle = 1.45;
+		const setRotation = enabled => {
+			controls.autoRotate = enabled;
+			controls.enableDamping = enabled && !motion.matches;
+			rotate.textContent = enabled ? '자동 회전 멈춤' : '자동 회전 시작';
+		};
+		setRotation(!motion.matches);
+		motion.addEventListener('change', () => setRotation(!motion.matches));
+		rotate.addEventListener('click', () => setRotation(!controls.autoRotate));
+		stage.addEventListener('keydown', event => {
+			if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+			event.preventDefault();
+			setRotation(false);
+			camera.position.sub(controls.target).applyAxisAngle(camera.up, event.key === 'ArrowLeft' ? -0.2 : 0.2).add(controls.target);
+			controls.update();
+		});
+
+		new GLTFLoader().load('model/ndu_gcs_case.glb', (gltf) => {
+			const root = gltf.scene;
+			root.traverse((o) => {
+				if (!o.isMesh) return;
+				if (o.name === 'Screen') { o.material = screenMat; return; }
+				o.material = bodyMat;
+				o.add(new THREE.LineSegments(new THREE.WireframeGeometry(o.geometry), wireMat));
+				o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 24), edgeMat));
+			});
+			const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+			root.position.sub(center);
+			scene.add(root);
+			const r = size.length() / 2;
+			const ground = makeGround(r); ground.position.y = -size.y / 2; scene.add(ground);
+			camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
+			controls.minDistance = r * 1.6; controls.maxDistance = r * 4.5;
+			camera.position.set(r * 1.25, r * 1.15, r * 2.6);
+			controls.target.set(0, -r * 0.08, 0);
+			stage.tabIndex = 0;
+			stage.setAttribute('role', 'group');
+			stage.setAttribute('aria-label', '케이스형 관제 장비 3D 모형. 끌거나 좌우 방향키로 회전');
+			stage.classList.add('live');
+			stage.dataset.ready = '1';
+		}, undefined, fail);
+
+		const fit = () => {
+			const w = stage.clientWidth, h = stage.clientHeight;
+			if (!w || !h) return;
+			renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+		};
+		new ResizeObserver(fit).observe(stage); fit();
+		let seen = false;
+		new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(stage);
+		controls.addEventListener('start', () => { document.getElementById('caseHint').hidden = true; });
+		const clock = new THREE.Clock();
+		renderer.setAnimationLoop(() => {
+			const dt = Math.min(clock.getDelta(), 0.05);
+			if (!seen) return;
+			controls.update(dt); renderer.render(scene, camera);
+		});
+	} catch (err) {
+		fail();
 	}
 </script>
 </body>
