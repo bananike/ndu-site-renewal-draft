@@ -1179,7 +1179,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 			controls.update();
 		});
 
-		new GLTFLoader().load('model/ndu_gcs_case.glb', (gltf) => {
+		new GLTFLoader().load('model/ndu_gcs_case.glb?v=1450', (gltf) => {
 			const root = gltf.scene;
 			root.traverse((o) => {
 				if (!o.isMesh) return;
