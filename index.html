@@ -192,6 +192,13 @@ figcaption, .chain-note { color: var(--muted); font-size: 14px; margin-top: 12px
 .chain .sub { font-weight: 400; font-size: 18px; fill: var(--muted); }
 .chain .warn { fill: var(--brand); font-weight: 600; }
 .chain .relay { fill: var(--brand); font-weight: 600; }
+.chain .for-dark { display: none; }
+:root[data-theme="dark"] .chain .for-dark { display: inline; }
+:root[data-theme="dark"] .chain .for-light { display: none; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .chain .for-dark { display: inline; }
+	:root:not([data-theme="light"]) .chain .for-light { display: none; }
+}
 .shot .for-dark { display: none; }
 :root[data-theme="dark"] .shot .for-dark { display: block; }
 :root[data-theme="dark"] .shot .for-light { display: none; }
@@ -459,36 +466,19 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		<path class="bld" d="M558.7 210.2L611.1 210.2M611.1 210.2L607.5 190.4M558.7 75.7L611.1 75.7M611.1 75.7L607.5 63.7M607.5 63.7L558.2 63.9M558.2 63.9L558.7 75.7M558.7 210.2L558.7 75.7M611.1 210.2L611.1 75.7M607.5 190.4L607.5 63.7"/>
 		<path class="bld-hid" d="M607.5 190.4L558.2 190.6M558.2 190.6L558.7 210.2M558.2 190.6L558.2 63.9"/>
 		<path class="bld-grid" d="M558.7 191.0L611.1 191.0L607.5 172.3M558.7 171.7L611.1 171.7L607.5 154.2M558.7 152.5L611.1 152.5L607.5 136.1M558.7 133.3L611.1 133.3L607.5 118.0M558.7 114.1L611.1 114.1L607.5 99.9M558.7 94.9L611.1 94.9L607.5 81.8M576.2 210.3L576.2 75.8M593.6 210.3L593.6 75.8"/>
-		<path class="gap" d="M130.7 211.2L584.9 140.2"/>
+		<path class="gap" d="M164.3 202.8L584.9 140.2"/>
 		<path class="gap gap-far" d="M584.9 140.2L852.6 98.4"/>
 		<path class="block" d="M577.9 133.2L591.9 147.2M591.9 133.2L577.9 147.2"/>
-		<path class="gcsbox-fill" d="M86.1 257.3L160.7 256.9L163.7 226.0L89.1 226.4Z"/>
-		<path class="gcsbox" d="M86.1 257.3L88.8 229.4Q89.1 226.4 92.1 226.4L160.7 226.0Q163.7 226.0 163.4 229.0L160.7 256.9"/>
-		<path class="case-seam" d="M89.6 255.0L91.6 230.1Q91.8 228.6 93.3 228.6L159.6 228.3Q161.1 228.3 160.9 229.8L158.8 254.6"/>
-		<path class="case-screen" d="M93.0 252.2L95.2 231.4L158.5 231.0L156.6 251.8Z"/>
-		<path class="case-ui" d="M96.0 246.2L155.0 245.7 M97.0 238.0L156.0 237.5"/>
-		<path class="case-route" d="M100.5 246.5L112.0 240.5L127.0 243.0L141.5 236.0"/>
-		<circle class="case-ui-dot" cx="112.0" cy="240.5" r="1.4"/><circle class="case-ui-dot" cx="127.0" cy="243.0" r="1.4"/><circle class="case-ui-dot" cx="141.5" cy="236.0" r="1.4"/>
-		<path class="case-hinge" d="M95.5 257.2V254.4H103.5V257.2 M143.5 257.0V254.2H151.5V257.0"/>
-		<path class="gcsbox-fill" d="M66.4 309.6L144.2 309.0L160.7 287.1L160.7 256.9L86.1 257.3L66.4 278.1Z"/>
-		<path class="gcsbox" d="M69.4 309.6L141.2 309.0Q144.2 309.0 144.2 306.0L144.2 280.5Q144.2 277.5 141.2 277.5L69.4 278.1Q66.4 278.1 66.4 281.1L66.4 306.6Q66.4 309.6 69.4 309.6Z M144.2 306.6L160.7 285.1L160.7 256.9 M141.6 277.5L160.7 256.9 M86.1 257.3L160.7 256.9 M86.1 257.3L67.4 277.4"/>
-		<path class="gcsbox-hid" d="M160.7 287.1L86.1 287.5M86.1 287.5L66.4 309.6M86.1 287.5L86.1 257.3"/>
-		<path class="case-seam" d="M66.4 282.6L144.2 282.1L160.7 261.4"/>
-		<path class="case-rib" d="M149.6 283.6L149.6 300.2 M155.3 276.4L155.3 292.9 M70.0 300.0L70.0 286.5 M140.6 299.6L140.6 286.0"/>
-		<g class="case-latch"><rect x="78.5" y="281.2" width="10" height="11" rx="1.6"/><path d="M80.5 288.6H86.5"/><rect x="121.5" y="280.9" width="10" height="11" rx="1.6"/><path d="M123.5 288.3H129.5"/></g>
-		<path class="case-handle" d="M96.0 286.4Q96.0 289.8 99.4 289.8L111.1 289.7Q114.5 289.7 114.5 286.3 M98.6 283.6V286.4 M111.9 283.5V286.3"/>
-		<circle class="case-valve" cx="75.6" cy="301.4" r="2.4"/>
-		<path class="case-foot" d="M70.4 309.6V312.2H78.4V309.6 M132.2 309.1V311.7H140.2V309.1"/>
-		<path class="mast" d="M130.7 226.2L130.7 211.2"/>
-		<rect class="case-mount" x="127.2" y="223.4" width="7" height="3.2" rx="1"/>
-		<path class="wave" d="M136.2 203.2A10 10 0 0 1 136.2 219.2"/>
-		<path class="wave" d="M140.0 197.6A17 17 0 0 1 140.0 224.8"/>
-		<path class="wire-glow" d="M130.7 211.2L366.1 231.3L721.0 184.9L852.6 98.4"/>
-		<path class="wire" id="relayPath" d="M130.7 211.2L366.1 231.3L721.0 184.9L852.6 98.4"/>
-		<path class="wire-glow" d="M130.7 211.2L262.0 96.0"/>
-		<path class="wire direct" id="link4" d="M130.7 211.2L262.0 96.0"/>
-		<path class="wire-glow" d="M130.7 211.2L482.0 300.0"/>
-		<path class="wire direct" id="link5" d="M130.7 211.2L482.0 300.0"/>
+		<image class="case-img for-light" href="img/gcs_case_light.webp" x="39.4" y="155" width="150" height="158.9"/>
+		<image class="case-img for-dark" href="img/gcs_case_dark.webp" x="39.4" y="155" width="150" height="158.9"/>
+		<path class="wave" d="M169.8 194.8A10 10 0 0 1 169.8 210.8"/>
+		<path class="wave" d="M173.6 189.2A17 17 0 0 1 173.6 216.4"/>
+		<path class="wire-glow" d="M164.3 202.8L366.1 231.3L721.0 184.9L852.6 98.4"/>
+		<path class="wire" id="relayPath" d="M164.3 202.8L366.1 231.3L721.0 184.9L852.6 98.4"/>
+		<path class="wire-glow" d="M164.3 202.8L262.0 96.0"/>
+		<path class="wire direct" id="link4" d="M164.3 202.8L262.0 96.0"/>
+		<path class="wire-glow" d="M164.3 202.8L482.0 300.0"/>
+		<path class="wire direct" id="link5" d="M164.3 202.8L482.0 300.0"/>
 		<circle class="packet" r="5"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite"><mpath href="#relayPath"/></animateMotion></circle>
 		<circle class="packet" r="5"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#relayPath"/></animateMotion></circle>
 		<circle class="packet back" r="3.5"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#relayPath"/></animateMotion></circle>
