@@ -856,7 +856,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		};
 		// 사용자가 직접 움직이는 중이면 자동 이동을 거둔다(둘이 겹치면 화면이 위아래로 튄다)
 		const yieldToUser = () => { if (moving) { turn++; moving = false; } };
-		// 내려가면 다음 영역까지, 올라가면 맨 위까지. 이미 그 방향 끝이면 false
+		// 내려가면 다음 영역까지 넘긴다. 올라갈 때는 손을 따라가고 settleSoon이 마무리한다
 		const page = dir => {
 			if (!pinnedNow()) return false;
 			const y = scrollY, end = endY();
@@ -864,7 +864,6 @@ html:has(.ask[open]) { overflow-y: hidden; }
 			const pinEnd = end - hero.offsetHeight;
 			if (dir > 0 && y < pinEnd - 2) { glide([pinEnd, 1100], 120, [end, 650]); return true; }
 			if (dir > 0 && y < end - 2) { glide([end, 750]); return true; }
-			if (dir < 0 && y > 2 && y <= end + 2) { glide([0, 1500]); return true; }
 			return false;
 		};
 		const inZone = () => pinnedNow() && scrollY <= endY() + 2;
@@ -874,7 +873,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 			if (!e.cancelable) { yieldToUser(); settleSoon(); return; }
 			if (moving || performance.now() < quietUntil) { e.preventDefault(); return; }
 			if (Math.abs(e.deltaY) < 2) return;
-			if (page(Math.sign(e.deltaY))) e.preventDefault();
+			if (page(Math.sign(e.deltaY))) e.preventDefault(); else settleSoon();
 		}, { passive: false });
 		addEventListener('keydown', e => {
 			if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !inZone()) return;
@@ -885,7 +884,9 @@ html:has(.ask[open]) { overflow-y: hidden; }
 			if (moving) { e.preventDefault(); return; }
 			if (page(down ? 1 : -1)) e.preventDefault();
 		});
-		// 중간에서 손을 떼면 가던 방향으로 마저 넘긴다
+		// 중간에서 손을 떼면 가던 방향으로 마저 넘긴다.
+		// 올라갈 때는 여유 구간(히어로 높이의 40%)을 지나서 멈췄을 때만, 한 박자 쉬고 천천히 올린다
+		const SLACK = 0.4, UP_DELAY = 350, DOWN_DELAY = 140;
 		let settle, lastY = scrollY, dir = 0, touching = false, jumpUntil = 0;
 		const settleSoon = () => {
 			clearTimeout(settle);
@@ -894,9 +895,9 @@ html:has(.ask[open]) { overflow-y: hidden; }
 				if (performance.now() < jumpUntil) { settleSoon(); return; }
 				const y = scrollY, end = endY();
 				if (y <= 2 || y >= end - 2) return;
-				const to = dir < 0 ? 0 : end;
-				glide([to, 450 + 750 * Math.abs(to - y) / end, easeOut]);
-			}, 140);
+				if (dir >= 0) glide([end, 450 + 750 * (end - y) / end, easeOut]);
+				else if (y < end - hero.offsetHeight * SLACK) glide([0, 900 + 800 * y / end]);
+			}, dir < 0 ? UP_DELAY : DOWN_DELAY);
 		};
 		addEventListener('scroll', () => {
 			if (scrollY !== lastY) dir = Math.sign(scrollY - lastY);
