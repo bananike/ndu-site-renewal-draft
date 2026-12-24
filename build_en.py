@@ -36,8 +36,8 @@ TEXT = [
     ("끌어서 회전", "Drag to rotate"),
     ("자동 회전 멈춤", "Pause rotation"),
     ("자동 회전 시작", "Resume rotation"),
-    ("특수 임무 드론", "Special‑mission drone"),
-    ("특수 임무 드론. 실물 사진을 보고 만든 참고 모형(설계 도면 아님).",
+    ("특수임무 드론", "Special‑mission drone"),
+    ("특수임무 드론. 실물 사진을 보고 만든 참고 모형(설계 도면 아님).",
      "Special‑mission drone. Reference model built from photos of the real drone (not an engineering drawing)."),
     ("드론쇼코리아 2027", "Drone Show Korea 2027"),
     ("출품 예정", "exhibitor (planned)"),
@@ -203,7 +203,7 @@ TEXT = [
     ("앤듀소프트는 공공 안전·재난 대응·시설 경비 현장을 위한 드론 기체, 다중 드론 관제 소프트웨어, 기체 간 데이터링크를 함께 개발합니다.",
      "NDUSOFT develops drones, multi-drone ground control software and a drone-to-drone data link for public safety, disaster response and facility security."),
     ("주 메뉴", "Main menu"),
-    ("특수 임무 드론 참고 이미지", "Reference image of the special‑mission drone"),
+    ("특수임무 드론 참고 이미지", "Reference image of the special‑mission drone"),
     ("건물에 막혀 관제 장비와 직접 닿지 않는 기체 3에, 기체 1과 기체 2가 신호를 이어 전달하는 개념도",
      "Concept diagram: drones 1 and 2 relay the signal to drone 3, which buildings block from the ground station"),
     ("밝은 테마의 관제 화면. 비스듬히 기운 지도 위에 여러 기체가 고도와 함께 3D로 떠 있고 왼쪽에 기체 목록, 오른쪽에 기체별 상태 기록, 아래에 고른 기체의 정보와 명령 버튼이 있다",
@@ -217,7 +217,7 @@ TEXT = [
     ("예: 경기 남부 산림 지역", "e.g. forest area in southern Gyeonggi"),
     ("예: 기존 드론 2대, 관제 노트북", "e.g. two existing drones, a control laptop"),
     ("운용 목적, 희망 일정 등", "Purpose, preferred schedule, etc."),
-    ("특수 임무 드론 3D 모형. 끌거나 좌우 방향키로 회전",
+    ("특수임무 드론 3D 모형. 끌거나 좌우 방향키로 회전",
      "3D model of the special‑mission drone. Drag or use the left and right arrow keys to rotate"),
 ]
 

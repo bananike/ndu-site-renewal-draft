@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: brand · redesign: full · draw: 246e9a
- * paper: #edf0f2 · accent: #912c42 · display: Pretendard · body: Pretendard · hero: Stage · nav: balanced · footer: mast · signature: 특수 임무 드론 회전 모형
+ * paper: #edf0f2 · accent: #912c42 · display: Pretendard · body: Pretendard · hero: Stage · nav: balanced · footer: mast · signature: 특수임무 드론 회전 모형
  * axes: light/grotesk-sans/warm · posture: Stage · brand: 앤듀소프트 · fold: unverified · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V4 · weakest: E, place rotation controls outside the moving canvas */
 /* Hallmark · hero-review: in-thread, source only · finish-review: recapture needed, Chrome unavailable */
@@ -248,7 +248,7 @@ main > section:not(.hero) { padding-block: clamp(72px, 8vw, 128px); }
 	.kit-view figcaption { grid-row: 3; font-size: 13px; }
 }
 
-/* 특수 임무 드론 */
+/* 특수임무 드론 */
 .drone .wrap {
 	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	grid-template-areas: "intro photo" "details photo";
@@ -421,14 +421,14 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		</div>
 	</div>
 	<figure class="viewer">
-		<div class="stage" id="stage" role="img" aria-label="특수 임무 드론 참고 이미지">
+		<div class="stage" id="stage" role="img" aria-label="특수임무 드론 참고 이미지">
 			<img class="fallback" src="img/drone_photo.webp" alt="" width="1600" height="1066">
 		</div>
 		<div class="rotation">
 			<span class="hint" id="hint">끌어서 회전</span>
 			<button id="rotate" type="button" aria-controls="stage">자동 회전 멈춤</button>
 		</div>
-		<figcaption>특수 임무 드론. 실물 사진을 보고 만든 참고 모형(설계 도면 아님).</figcaption>
+		<figcaption>특수임무 드론. 실물 사진을 보고 만든 참고 모형(설계 도면 아님).</figcaption>
 	</figure>
 </div></section></div>
 
@@ -518,7 +518,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	<p class="chain-note">중계 연결 개념도. 실제 연결은 배치·전파 환경에 따라 다름.</p>
 	<div class="trio">
 		<div>
-			<h3>특수 임무 드론</h3>
+			<h3>특수임무 드론</h3>
 			<p class="kind">기체</p>
 			<p>적외선 영상 센서와 임무 컴퓨터를 실은 10인치급 쿼드콥터.</p>
 		</div>
@@ -576,7 +576,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 
 <section class="drone"><div class="wrap">
 	<div class="head">
-		<h2>특수 임무 드론</h2>
+		<h2>특수임무 드론</h2>
 		<p>공공 현장 임무에 맞춘 기체. 관제 소프트웨어·데이터링크와 함께 개발.</p>
 	</div>
 	<figure>
@@ -917,7 +917,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	})();
 </script>
 <script type="module">
-	// 특수 임무 드론 3D 모형: 끌어서 돌리고, 손을 떼면 천천히 돈다. 3D를 못 쓰면 사진을 그대로 둔다
+	// 특수임무 드론 3D 모형: 끌어서 돌리고, 손을 떼면 천천히 돈다. 3D를 못 쓰면 사진을 그대로 둔다
 	import * as THREE from 'three';
 	import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -1045,7 +1045,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 			root.traverse((o) => { if (/^Prop_\d/.test(o.name)) props.push(o); });
 			stage.tabIndex = 0;
 			stage.setAttribute('role', 'group');
-			stage.setAttribute('aria-label', '특수 임무 드론 3D 모형. 끌거나 좌우 방향키로 회전');
+			stage.setAttribute('aria-label', '특수임무 드론 3D 모형. 끌거나 좌우 방향키로 회전');
 			stage.classList.add('live');
 			drone = root; droneY = root.position.y; droneR = r;
 			stage.dataset.ready = '1';
