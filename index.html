@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: brand · redesign: full · draw: 246e9a
- * paper: #edf0f2 · accent: #912c42 · display: Pretendard · body: Pretendard · hero: Stage · nav: balanced · footer: mast · signature: 특수드론 회전 모형
+ * paper: #edf0f2 · accent: #912c42 · display: Pretendard · body: Pretendard · hero: Stage · nav: balanced · footer: mast · signature: 특수 임무 드론 회전 모형
  * axes: light/grotesk-sans/warm · posture: Stage · brand: 앤듀소프트 · fold: unverified · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V4 · weakest: E, place rotation controls outside the moving canvas */
 /* Hallmark · hero-review: in-thread, source only · finish-review: recapture needed, Chrome unavailable */
@@ -248,7 +248,7 @@ main > section:not(.hero) { padding-block: clamp(72px, 8vw, 128px); }
 	.kit-view figcaption { grid-row: 3; font-size: 13px; }
 }
 
-/* 특수드론 */
+/* 특수 임무 드론 */
 .drone .wrap {
 	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	grid-template-areas: "intro photo" "details photo";
@@ -270,16 +270,16 @@ main > section:not(.hero) { padding-block: clamp(72px, 8vw, 128px); }
 	aspect-ratio: 4 / 3;
 	overflow: clip;
 	background: radial-gradient(ellipse at 50% 40%,
-		color-mix(in srgb, var(--panel) 30%, var(--on-brand)),
-		color-mix(in srgb, var(--paper) 44%, var(--on-brand)) 72%,
-		color-mix(in srgb, var(--rule) 70%, var(--on-brand)));
+		color-mix(in srgb, var(--panel) 6%, var(--on-brand)),
+		color-mix(in srgb, var(--paper) 16%, var(--on-brand)) 72%,
+		color-mix(in srgb, var(--rule) 48%, var(--on-brand)));
 }
 .drone .product img {
-	/* 투명 여백만 잘라내고 네 프로펠러 끝은 모두 보인다. */
-	width: 124%;
+	/* 흰 배경은 바탕에 스미고 실제 그림자만 남는다. 네 프로펠러 끝은 모두 보인다. */
+	width: 116%;
 	max-width: none;
 	grid-area: 1 / 1;
-	filter: drop-shadow(0 12px 12px color-mix(in srgb, var(--ground) 70%, transparent));
+	mix-blend-mode: multiply;
 }
 .drone figcaption { text-wrap: pretty; }
 .spec, .contact dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin-block: 32px 16px; border-top: 1px solid var(--ink); }
@@ -318,13 +318,13 @@ footer .wrap { border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap
 	.drone .wrap { grid-template-areas: "intro" "photo" "details"; row-gap: 24px; }
 	.drone .head p { max-width: none; }
 	.drone .product { aspect-ratio: 16 / 9; }
-	.drone .product img { width: 92%; }
+	.drone .product img { width: 88%; }
 	footer .wrap { flex-direction: column; }
 	.copyright { margin: 0; }
 }
 @media (max-width: 720px) {
 	.drone .product { aspect-ratio: 4 / 3; }
-	.drone .product img { width: 124%; }
+	.drone .product img { width: 116%; }
 	.drone dt { align-content: start; font-size: 16px; }
 	.chain-wrap { display: none; }
 	.chain-mobile { display: block; padding: 0; list-style: none; }
@@ -421,14 +421,14 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		</div>
 	</div>
 	<figure class="viewer">
-		<div class="stage" id="stage" role="img" aria-label="특수드론 참고 이미지">
-			<img class="fallback" src="img/drone_front.jpg" alt="" width="1600" height="1066">
+		<div class="stage" id="stage" role="img" aria-label="특수 임무 드론 참고 이미지">
+			<img class="fallback" src="img/drone_photo.webp" alt="" width="1600" height="1066">
 		</div>
 		<div class="rotation">
 			<span class="hint" id="hint">끌어서 회전</span>
 			<button id="rotate" type="button" aria-controls="stage">자동 회전 멈춤</button>
 		</div>
-		<figcaption>특수드론 <span class="check">(정식 명칭 확인)</span>. 실물 사진을 보고 만든 참고 모형(설계 도면 아님).</figcaption>
+		<figcaption>특수 임무 드론. 실물 사진을 보고 만든 참고 모형(설계 도면 아님).</figcaption>
 	</figure>
 </div></section></div>
 
@@ -437,7 +437,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	<span>2027년 2월 24일~26일, 부산 벡스코 제1전시장. 부스에서 관제 화면 직접 조작 체험.</span>
 </div></div>
 
-<div class="draftbar"><div class="wrap">리뉴얼 초안. 점선 밑줄은 회사 확인 필요. 기체 사진은 AI 보정 참고 이미지(실물과 질감·윤곽 차이 있음), 관제 화면은 가상 기체 테스트 화면.</div></div>
+<div class="draftbar"><div class="wrap">리뉴얼 초안. 점선 밑줄은 회사 확인 필요. 기체 사진은 실물 촬영본(배경·색조 정리), 관제 화면은 가상 기체 테스트 화면.</div></div>
 <section class="link" id="system"><div class="wrap">
 	<div class="head">
 		<h2>기체·관제·통신, 한 회사에서</h2>
@@ -486,16 +486,16 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		<circle class="packet back" r="3.5"><animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link4"/></animateMotion></circle>
 		<circle class="packet" r="5"><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite"><mpath href="#link5"/></animateMotion></circle>
 		<circle class="packet back" r="3.5"><animateMotion dur="1.8s" begin="1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link5"/></animateMotion></circle>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=3" x="231.7" y="61.2" width="64.4" height="69.5"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=3" x="231.7" y="61.2" width="64.4" height="69.5"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=3" x="446.5" y="259.2" width="75.6" height="81.6"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=3" x="446.5" y="259.2" width="75.6" height="81.6"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=3" x="331.6" y="191.7" width="73.5" height="79.3"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=3" x="331.6" y="191.7" width="73.5" height="79.3"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=3" x="686.8" y="145.6" width="72.8" height="78.6"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=3" x="686.8" y="145.6" width="72.8" height="78.6"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=3" x="820.7" y="61.8" width="67.9" height="73.3"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=3" x="820.7" y="61.8" width="67.9" height="73.3"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="218.2" y="66.0" width="91.4" height="59.9"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="218.2" y="66.0" width="91.4" height="59.9"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="430.6" y="264.9" width="107.4" height="70.3"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="430.6" y="264.9" width="107.4" height="70.3"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="316.2" y="197.2" width="104.4" height="68.3"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="316.2" y="197.2" width="104.4" height="68.3"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="671.5" y="151.1" width="103.4" height="67.7"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="671.5" y="151.1" width="103.4" height="67.7"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="806.4" y="66.9" width="96.4" height="63.1"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="806.4" y="66.9" width="96.4" height="63.1"/>
 		<text x="114.4" y="332.5" text-anchor="middle">NDU GCS</text>
 		<text class="sub" x="114.4" y="352.5" text-anchor="middle">관제 장비 한 대로 여러 기체</text>
 		<text x="262.0" y="53.2" text-anchor="middle">기체 4</text>
@@ -518,7 +518,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	<p class="chain-note">중계 연결 개념도. 실제 연결은 배치·전파 환경에 따라 다름.</p>
 	<div class="trio">
 		<div>
-			<h3>특수드론</h3>
+			<h3>특수 임무 드론</h3>
 			<p class="kind">기체</p>
 			<p>적외선 영상 센서와 임무 컴퓨터를 실은 10인치급 쿼드콥터.</p>
 		</div>
@@ -576,14 +576,14 @@ html:has(.ask[open]) { overflow-y: hidden; }
 
 <section class="drone"><div class="wrap">
 	<div class="head">
-		<h2>특수드론</h2>
+		<h2>특수 임무 드론</h2>
 		<p>공공 현장 임무에 맞춘 기체. 관제 소프트웨어·데이터링크와 함께 개발.</p>
 	</div>
 	<figure>
 		<div class="product">
-			<img src="img/drone_cutout.png" alt="검은 몸체와 X자형 팔, 프로펠러 네 개, 안테나가 보이는 쿼드콥터" width="1600" height="1066" loading="lazy">
+			<img src="img/drone_photo_white.webp" alt="둥근 돔 모양의 검은 몸체에 팔 네 개와 아래로 향한 프로펠러가 달린 쿼드콥터" width="1600" height="1066" loading="lazy">
 		</div>
-		<figcaption>실물 촬영본을 바탕으로 AI로 만든 참고 이미지. 프로펠러 등 세부 형상은 실물과 일부 다름.</figcaption>
+		<figcaption>실물 촬영 사진. 배경과 색조만 정리.</figcaption>
 	</figure>
 	<div class="details">
 		<dl class="spec">
@@ -917,7 +917,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 	})();
 </script>
 <script type="module">
-	// 특수드론 3D 모형: 끌어서 돌리고, 손을 떼면 천천히 돈다. 3D를 못 쓰면 사진을 그대로 둔다
+	// 특수 임무 드론 3D 모형: 끌어서 돌리고, 손을 떼면 천천히 돈다. 3D를 못 쓰면 사진을 그대로 둔다
 	import * as THREE from 'three';
 	import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -944,7 +944,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		scene.add(hemi, key, rim);
 
 		// 와이어프레임: 몸체는 칠하지 않고 깊이만 남겨 뒤쪽 선을 가린다(도면처럼 앞면 선만 보임)
-		const bodyMat = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+		const bodyMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 		const wireMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.3 });
 		const edgeMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.9 });
 		const gridMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false });
@@ -1023,7 +1023,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		});
 		controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.45;
 
-		new GLTFLoader().load('model/ndu_drone.glb', (gltf) => {
+		new GLTFLoader().load('model/ndu_drone.glb?v=3', (gltf) => {
 			const root = gltf.scene;
 			root.traverse((o) => {
 				if (!o.isMesh) return;
@@ -1040,12 +1040,12 @@ html:has(.ask[open]) { overflow-y: hidden; }
 			const ground = makeGround(r); ground.position.y = -size.y / 2 - r * 0.28; scene.add(ground);
 			camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
 			controls.minDistance = r * 1.6; controls.maxDistance = r * 4.5;
-			camera.position.set(r * 1.85, r * 1.0, r * 2.35);
+			camera.position.set(r * 2.5, r * 0.98, r * -0.86); // 실물 사진과 같은 방향에서 시작
 			controls.target.set(0, -r * 0.24, 0);
 			root.traverse((o) => { if (/^Prop_\d/.test(o.name)) props.push(o); });
 			stage.tabIndex = 0;
 			stage.setAttribute('role', 'group');
-			stage.setAttribute('aria-label', '특수드론 3D 모형. 끌거나 좌우 방향키로 회전');
+			stage.setAttribute('aria-label', '특수 임무 드론 3D 모형. 끌거나 좌우 방향키로 회전');
 			stage.classList.add('live');
 			drone = root; droneY = root.position.y; droneR = r;
 			stage.dataset.ready = '1';
