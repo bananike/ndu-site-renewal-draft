@@ -34,6 +34,7 @@
 	--brand-hover: #6f2032;
 	--on-brand: #ffffff;
 	--check: #a06a10;
+	--glow: #eff2f4;
 	--note-bg: #f7f5f1;
 	--note-ink: #645846;
 	--sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -43,13 +44,13 @@
 	:root:not([data-theme="light"]) {
 		--paper: #141617; --panel: #1b1e20; --ink: #e7ebe8; --muted: #a2aba6; --rule: #30363a;
 		--brand: #d9738a; --brand-fill: #a3374f; --brand-hover: #b84862; --on-brand: #ffffff;
-		--check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; --ground: rgb(0 0 0 / .65); color-scheme: dark;
+		--check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; --ground: rgb(0 0 0 / .65); --glow: #a9b1b6; color-scheme: dark;
 	}
 }
 :root[data-theme="dark"] {
 	--paper: #141617; --panel: #1b1e20; --ink: #e7ebe8; --muted: #a2aba6; --rule: #30363a;
 	--brand: #d9738a; --brand-fill: #a3374f; --brand-hover: #b84862; --on-brand: #ffffff;
-	--check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; --ground: rgb(0 0 0 / .65); color-scheme: dark;
+	--check: #e0b45c; --note-bg: #2e2716; --note-ink: #f0d9a8; --ground: rgb(0 0 0 / .65); --glow: #a9b1b6; color-scheme: dark;
 }
 :root[data-theme="dark"] .logo img { filter: brightness(1.6) saturate(.9); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo img { filter: brightness(1.6) saturate(.9); } }
@@ -268,11 +269,16 @@ main > section:not(.hero) { padding-block: clamp(72px, 8vw, 128px); }
 	place-items: center;
 	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 	aspect-ratio: 4 / 3;
-	overflow: clip;
-	background: radial-gradient(ellipse at 50% 40%,
-		color-mix(in srgb, var(--panel) 6%, var(--on-brand)),
-		color-mix(in srgb, var(--paper) 16%, var(--on-brand)) 72%,
-		color-mix(in srgb, var(--rule) 48%, var(--on-brand)));
+}
+/* 네모 칸 없이 가운데 빛이 바깥으로 갈수록 페이지 배경에 풀린다. */
+.drone .product::before {
+	content: "";
+	grid-area: 1 / 1;
+	place-self: stretch;
+	margin: -9% -17%;
+	background: radial-gradient(closest-side,
+		var(--glow), color-mix(in srgb, var(--glow) 94%, transparent) 30%, color-mix(in srgb, var(--glow) 78%, transparent) 50%,
+		color-mix(in srgb, var(--glow) 52%, transparent) 67%, color-mix(in srgb, var(--glow) 25%, transparent) 82%, color-mix(in srgb, var(--glow) 7%, transparent) 93%, transparent);
 }
 .drone .product img {
 	/* 흰 배경은 바탕에 스미고 실제 그림자만 남는다. 네 프로펠러 끝은 모두 보인다. */
