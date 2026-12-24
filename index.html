@@ -492,16 +492,16 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		<circle class="packet back" r="3.5"><animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link4"/></animateMotion></circle>
 		<circle class="packet" r="5"><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite"><mpath href="#link5"/></animateMotion></circle>
 		<circle class="packet back" r="3.5"><animateMotion dur="1.8s" begin="1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link5"/></animateMotion></circle>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="218.2" y="66.0" width="91.4" height="59.9"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="218.2" y="66.0" width="91.4" height="59.9"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="430.6" y="264.9" width="107.4" height="70.3"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="430.6" y="264.9" width="107.4" height="70.3"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="316.2" y="197.2" width="104.4" height="68.3"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="316.2" y="197.2" width="104.4" height="68.3"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="671.5" y="151.1" width="103.4" height="67.7"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="671.5" y="151.1" width="103.4" height="67.7"/>
-		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=4" x="806.4" y="66.9" width="96.4" height="63.1"/>
-		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=4" x="806.4" y="66.9" width="96.4" height="63.1"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=5" x="218.2" y="66.0" width="91.4" height="59.9"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=5" x="218.2" y="66.0" width="91.4" height="59.9"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=5" x="430.6" y="264.9" width="107.4" height="70.3"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=5" x="430.6" y="264.9" width="107.4" height="70.3"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=5" x="316.2" y="197.2" width="104.4" height="68.3"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=5" x="316.2" y="197.2" width="104.4" height="68.3"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=5" x="671.5" y="151.1" width="103.4" height="67.7"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=5" x="671.5" y="151.1" width="103.4" height="67.7"/>
+		<image class="drone-img for-light" href="img/drone_icon_light.webp?v=5" x="806.4" y="66.9" width="96.4" height="63.1"/>
+		<image class="drone-img for-dark" href="img/drone_icon_dark.webp?v=5" x="806.4" y="66.9" width="96.4" height="63.1"/>
 		<text x="114.4" y="332.5" text-anchor="middle">NDU GCS</text>
 		<text class="sub" x="114.4" y="352.5" text-anchor="middle">관제 장비 한 대로 여러 기체</text>
 		<text x="262.0" y="53.2" text-anchor="middle">기체 4</text>
@@ -1029,7 +1029,7 @@ html:has(.ask[open]) { overflow-y: hidden; }
 		});
 		controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.45;
 
-		new GLTFLoader().load('model/ndu_drone.glb?v=3', (gltf) => {
+		new GLTFLoader().load('model/ndu_drone.glb?v=4', (gltf) => {
 			const root = gltf.scene;
 			root.traverse((o) => {
 				if (!o.isMesh) return;
